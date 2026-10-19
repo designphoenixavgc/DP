@@ -132,7 +132,7 @@ function Index() {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Ambient atmospheric studio lighting */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(255,90,31,0.14),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(72,202,228,0.14),transparent_70%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(91,110,99,0.1),transparent_50%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-cinema to-transparent" />
 
@@ -152,7 +152,7 @@ function Index() {
                   key={a.abbr}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70"
                 >
-                  <Shield className="size-3.5 text-coral" />
+                  <Shield className="size-3.5 text-coral-text" />
                   {a.name}
                 </li>
               ))}
@@ -176,7 +176,7 @@ function Index() {
                 </span>{" "}
                 <span className="block overflow-hidden pb-[0.04em]">
                   <motion.span
-                    className="block text-coral"
+                    className="block text-coral-text"
                     variants={lineIn}
                     initial="hidden"
                     animate="show"
@@ -248,7 +248,7 @@ function Index() {
                 <div className="mt-6 flex flex-wrap items-center gap-4 pt-4 border-t border-white/10">
                   <div className="flex items-center gap-3">
                     <div className="flex -space-x-2">
-                      <div className="grid size-7 place-items-center rounded-full bg-coral text-[9px] font-bold text-white ring-2 ring-black">
+                      <div className="grid size-7 place-items-center rounded-full bg-coral text-[9px] font-bold text-paper ring-2 ring-black">
                         AK
                       </div>
                       <div className="grid size-7 place-items-center rounded-full bg-emerald-600 text-[9px] font-bold text-white ring-2 ring-black">
@@ -272,7 +272,7 @@ function Index() {
                   </div>
 
                   <div className="hidden sm:flex items-center gap-2 border-l border-white/10 pl-4 text-xs text-white/70">
-                    <UserCheck className="size-3.5 text-coral shrink-0" />
+                    <UserCheck className="size-3.5 text-coral-text shrink-0" />
                     <span>Critiques from DNEG, Prana &amp; Swiggy leads</span>
                   </div>
                 </div>
@@ -332,7 +332,7 @@ function Index() {
       <section className="bg-ink-2 px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="text-sm font-semibold text-coral">
+            <p className="text-sm font-semibold text-coral-text">
               <span>✦ Sound familiar?</span>
             </p>
             <h2 className="mt-3 font-cine text-5xl font-extrabold leading-[0.95] text-paper sm:text-6xl">
@@ -352,7 +352,7 @@ function Index() {
                   key={item.title}
                   className="group grid grid-cols-[auto_1fr] gap-5 border-b border-paper/15 py-7 sm:gap-7"
                 >
-                  <span className="grid size-12 place-items-center rounded-lg bg-white text-paper ring-1 ring-paper/10 transition-colors duration-300 group-hover:bg-coral group-hover:text-white group-hover:ring-coral">
+                  <span className="grid size-12 place-items-center rounded-lg bg-white text-paper ring-1 ring-paper/10 transition-colors duration-300 group-hover:bg-coral group-hover:text-paper group-hover:ring-coral">
                     <IconComponent className="size-5 stroke-[1.75]" />
                   </span>
                   <div>
@@ -377,7 +377,7 @@ function Index() {
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <p className="text-sm font-semibold text-coral">1:1 Studio Programs</p>
+              <p className="text-sm font-semibold text-coral-text">1:1 Studio Programs</p>
               <h2 className="mt-3 font-cine text-5xl font-extrabold leading-[0.95] sm:text-7xl">
                 Industry-Ready 1:1 Programs
               </h2>
@@ -438,7 +438,7 @@ function Index() {
                     <span className="rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
                       {c.track}
                     </span>
-                    <span className="flex items-center gap-1.5 rounded-full bg-coral px-2.5 py-1 text-xs font-semibold text-white">
+                    <span className="flex items-center gap-1.5 rounded-full bg-coral px-2.5 py-1 text-xs font-semibold text-paper">
                       <UserCheck className="size-3" />
                       <span>1:1 Live</span>
                     </span>
@@ -470,7 +470,7 @@ function Index() {
 
                 <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                   <span className="font-cine text-2xl font-bold">{c.price}</span>
-                  <span className="flex items-center gap-1 text-sm font-semibold text-coral transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="flex items-center gap-1 text-sm font-semibold text-coral-text transition-transform duration-300 group-hover:translate-x-1">
                     View Syllabus
                     <ArrowUpRight className="size-4" />
                   </span>
@@ -497,7 +497,7 @@ function Index() {
       <section className="bg-white px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-coral">
+            <p className="text-sm font-semibold text-coral-text">
               Why Choose Us · Complete Transparency
             </p>
             <h2 className="mt-3 font-cine text-5xl font-extrabold leading-[0.95] text-paper sm:text-7xl">
@@ -557,7 +557,9 @@ function Index() {
               <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-coral/25 blur-[90px]" />
               <div className="relative flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <span className="text-sm font-medium text-coral">Dedicated 1:1 Live Studio</span>
+                  <span className="text-sm font-medium text-coral-text">
+                    Dedicated 1:1 Live Studio
+                  </span>
                   <h3 className="mt-1 font-cine text-4xl font-bold">The DesignPhoenix Method</h3>
                 </div>
                 <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
@@ -579,7 +581,7 @@ function Index() {
               <div className="relative mt-8 grid grid-cols-2 gap-6">
                 <div>
                   <span className="block text-xs text-white/50">Mentorship</span>
-                  <span className="mt-1 block font-cine text-2xl font-bold text-coral">
+                  <span className="mt-1 block font-cine text-2xl font-bold text-coral-text">
                     1:1 Dedicated Leads
                   </span>
                 </div>
@@ -601,7 +603,7 @@ function Index() {
       <section className="bg-ink-2 px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold text-coral">Studio Production Roadmap</p>
+            <p className="text-sm font-semibold text-coral-text">Studio Production Roadmap</p>
             <h2 className="mt-3 font-cine text-5xl font-extrabold leading-[0.95] text-paper sm:text-7xl">
               How you learn, build, and ship to industry
             </h2>
@@ -621,7 +623,9 @@ function Index() {
               <li key={step.title} className="relative flex flex-col">
                 <span className="relative z-10 block size-[15px] rounded-full border-[3px] border-ink-2 bg-coral ring-1 ring-coral" />
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <span className="font-cine text-2xl font-bold text-coral">Phase 0{idx + 1}</span>
+                  <span className="font-cine text-2xl font-bold text-coral-text">
+                    Phase 0{idx + 1}
+                  </span>
                   <span className="rounded bg-white px-2 py-0.5 text-xs text-steel ring-1 ring-paper/10">
                     {(step.module.split(":")[0] ?? "").trim()}
                   </span>
@@ -653,11 +657,11 @@ function Index() {
               ISO 9001:2015 Quality Certified
             </span>
             <span className="flex items-center gap-2 font-medium">
-              <GraduationCap className="size-4 text-coral" />
+              <GraduationCap className="size-4 text-coral-text" />
               NSDC Approved Vocational Diplomas
             </span>
             <span className="flex items-center gap-2 font-medium">
-              <Sparkles className="size-4 text-amber-500" />
+              <Sparkles className="size-4 text-coral-text" />
               150+ Direct Studio Hiring Partners
             </span>
           </div>
@@ -671,7 +675,7 @@ function Index() {
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-sm font-semibold text-coral">Testimonials</p>
+              <p className="text-sm font-semibold text-coral-text">Testimonials</p>
               <h2 className="mt-3 font-cine text-5xl font-extrabold leading-[0.95] sm:text-7xl">
                 What our students say
               </h2>
@@ -691,7 +695,7 @@ function Index() {
                 key={t.name}
                 className={cn(
                   "relative flex w-[82%] shrink-0 snap-start flex-col justify-between rounded-2xl p-7 ring-1 ring-white/10 sm:w-[60%] md:w-auto",
-                  i % 3 === 1 ? "bg-coral text-white ring-0" : "bg-white/[0.04]",
+                  i % 3 === 1 ? "bg-coral text-paper ring-0" : "bg-white/[0.04]",
                 )}
               >
                 <div>
@@ -701,7 +705,7 @@ function Index() {
                         key={j}
                         className={cn(
                           "size-4",
-                          i % 3 === 1 ? "fill-white text-white" : "fill-amber-400 text-amber-400",
+                          i % 3 === 1 ? "fill-paper text-paper" : "fill-amber-400 text-amber-400",
                         )}
                       />
                     ))}
@@ -712,7 +716,7 @@ function Index() {
                   <div
                     className={cn(
                       "grid size-11 shrink-0 place-items-center rounded-full font-cine text-lg font-bold",
-                      i % 3 === 1 ? "bg-white text-coral" : "bg-coral text-white",
+                      i % 3 === 1 ? "bg-white text-coral-deep" : "bg-coral text-paper",
                     )}
                   >
                     {t.name
@@ -725,7 +729,7 @@ function Index() {
                     <p
                       className={cn(
                         "truncate text-xs",
-                        i % 3 === 1 ? "text-white/75" : "text-white/50",
+                        i % 3 === 1 ? "text-paper/75" : "text-white/50",
                       )}
                     >
                       {t.course} → {t.outcome}
@@ -744,7 +748,7 @@ function Index() {
       <section className="bg-white px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[4fr_8fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="text-sm font-semibold text-coral">FAQs</p>
+            <p className="text-sm font-semibold text-coral-text">FAQs</p>
             <h2 className="mt-3 font-cine text-6xl font-extrabold leading-[0.95] text-paper sm:text-7xl">
               Got questions?
             </h2>
@@ -757,7 +761,7 @@ function Index() {
           FINAL CTA — back to the screen
          ========================================================================= */}
       <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#141211] via-[#0E0D0C] to-[#0A0908] px-5 py-28 text-white md:px-10 md:py-36">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(255,90,31,0.12),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(72,202,228,0.12),transparent_70%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(91,110,99,0.1),transparent_60%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
 

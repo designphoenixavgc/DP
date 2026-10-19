@@ -317,7 +317,7 @@ function ContactPage() {
                   key={item.label}
                   className="flex gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm hover:shadow-md hover:border-coral/20 transition-all duration-300"
                 >
-                  <div className="flex items-center justify-center size-11 rounded-xl bg-coral/8 text-coral shrink-0">
+                  <div className="flex items-center justify-center size-11 rounded-xl bg-coral/8 text-coral-text shrink-0">
                     <item.Icon className="size-5" />
                   </div>
                   <div>
@@ -329,7 +329,7 @@ function ContactPage() {
                         href={item.href}
                         target={item.href.startsWith("http") ? "_blank" : undefined}
                         rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="text-sm font-semibold text-paper hover:text-coral transition-colors"
+                        className="text-sm font-semibold text-paper hover:text-coral-text transition-colors"
                       >
                         {item.value}
                       </a>
@@ -342,14 +342,14 @@ function ContactPage() {
               ))}
 
               {/* Office hours */}
-              <div className="rounded-2xl bg-gradient-to-br from-coral to-coral-deep p-6 text-white">
+              <div className="rounded-2xl bg-gradient-to-br from-coral to-coral-deep p-6 text-paper">
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="size-4" />
                   <p className="text-sm font-semibold">Office Hours</p>
                 </div>
-                <p className="text-sm text-white/80">Monday – Saturday</p>
+                <p className="text-sm text-paper/80">Monday – Saturday</p>
                 <p className="text-lg font-bold">9:00 AM – 7:00 PM</p>
-                <p className="text-xs text-white/60 mt-2">Sunday: Closed</p>
+                <p className="text-xs text-paper/70 mt-2">Sunday: Closed</p>
               </div>
             </div>
           </Reveal>

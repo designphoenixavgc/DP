@@ -1,17 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  UserCheck,
-  CheckCircle2,
-  ChevronLeft,
-  Quote,
-} from "lucide-react";
-import {
-  domainPortfolios,
-  courses,
-  legacySlugAliases,
-  DomainPortfolio,
-} from "@/lib/site-data";
+import { ArrowUpRight, UserCheck, CheckCircle2, ChevronLeft, Quote } from "lucide-react";
+import { domainPortfolios, courses, legacySlugAliases, DomainPortfolio } from "@/lib/site-data";
 import { Accent, Eyebrow, PillLink, Reveal, SectionHeading } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/portfolio/$slug")({
@@ -72,16 +61,16 @@ function DomainPortfolioPage() {
             Portfolio
           </Link>
           <span>/</span>
-          <span className="text-coral font-medium">{domain.worksTitle}</span>
+          <span className="text-coral-text font-medium">{domain.worksTitle}</span>
         </div>
 
         <Reveal>
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="rounded-full bg-coral/10 border border-coral/20 px-3.5 py-1 text-xs font-semibold text-coral uppercase tracking-wider">
+            <span className="rounded-full bg-coral/10 border border-coral/20 px-3.5 py-1 text-xs font-semibold text-coral-text uppercase tracking-wider">
               {domain.discipline}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-2 border border-line px-3 py-1 text-xs text-bone/70">
-              <UserCheck className="size-3 text-coral" />
+              <UserCheck className="size-3 text-coral-text" />
               1:1 Mentor Guided Projects
             </span>
             <span className="rounded-full bg-white/70 border border-line px-3 py-1 text-xs text-bone/60">
@@ -110,7 +99,7 @@ function DomainPortfolioPage() {
               <div className="text-xs font-medium text-bone/50 uppercase tracking-wider">
                 Guidance
               </div>
-              <div className="mt-1 text-2xl font-bold text-coral font-poppins">1:1 Mentor</div>
+              <div className="mt-1 text-2xl font-bold text-coral-text font-poppins">1:1 Mentor</div>
             </div>
             <div className="rounded-xl border border-line bg-white/80 p-4 shadow-sm">
               <div className="text-xs font-medium text-bone/50 uppercase tracking-wider">
@@ -144,7 +133,8 @@ function DomainPortfolioPage() {
                 Projects built by our <Accent>students</Accent>
               </h2>
               <p className="mt-2 text-sm text-bone/65 max-w-xl font-light">
-                Here are the real projects created by students in {domain.domainName} with one-on-one help from their mentor.
+                Here are the real projects created by students in {domain.domainName} with
+                one-on-one help from their mentor.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -184,7 +174,7 @@ function DomainPortfolioPage() {
                       By {work.student}
                     </span>
                     {work.placement ? (
-                      <span className="rounded-full bg-coral px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-sm">
+                      <span className="rounded-full bg-coral px-2.5 py-0.5 text-[10px] font-semibold text-paper shadow-sm">
                         {work.placement}
                       </span>
                     ) : null}
@@ -194,7 +184,7 @@ function DomainPortfolioPage() {
                 {/* Content */}
                 <div className="flex flex-1 flex-col p-6 justify-between">
                   <div>
-                    <h3 className="display text-xl font-bold text-paper group-hover:text-coral transition-colors">
+                    <h3 className="display text-xl font-bold text-paper group-hover:text-coral-text transition-colors">
                       {work.title}
                     </h3>
                     <p className="mt-3 text-xs sm:text-sm leading-relaxed text-bone/70 font-light">
@@ -236,7 +226,8 @@ function DomainPortfolioPage() {
             Skills learned in <Accent>{domain.domainName}</Accent>
           </h2>
           <p className="mt-2 text-sm text-bone/65 max-w-xl font-light">
-            Every student learns practical, hands-on skills that employers and freelance clients look for.
+            Every student learns practical, hands-on skills that employers and freelance clients
+            look for.
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -245,7 +236,7 @@ function DomainPortfolioPage() {
                 key={skill}
                 className="flex items-center gap-3.5 rounded-xl border border-line bg-white/90 p-4 shadow-sm"
               >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-coral/10 text-xs font-bold text-coral">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-coral/10 text-xs font-bold text-coral-text">
                   0{idx + 1}
                 </span>
                 <span className="text-sm font-semibold text-paper">{skill}</span>
@@ -265,7 +256,7 @@ function DomainPortfolioPage() {
                 "{domain.featuredQuote}"
               </blockquote>
               <div className="mt-6 flex items-center justify-center gap-3">
-                <div className="size-9 rounded-full bg-coral/15 flex items-center justify-center text-sm font-bold text-coral">
+                <div className="size-9 rounded-full bg-coral/15 flex items-center justify-center text-sm font-bold text-coral-text">
                   {domain.featuredStudent.charAt(0)}
                 </div>
                 <div className="text-left">
@@ -287,7 +278,8 @@ function DomainPortfolioPage() {
             Want to build projects like these in <Accent>{domain.domainName}</Accent>?
           </SectionHeading>
           <p className="mt-4 text-base text-bone/65 max-w-lg mx-auto font-light">
-            Learn how to make projects like these with friendly 1-on-1 guidance from experienced mentors.
+            Learn how to make projects like these with friendly 1-on-1 guidance from experienced
+            mentors.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">

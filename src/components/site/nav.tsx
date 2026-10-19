@@ -138,7 +138,7 @@ export function SiteNav() {
                       <div className="grid grid-cols-2 gap-6">
                         {Object.entries(coursesByTrack).map(([track, trackCourses]) => (
                           <div key={track}>
-                            <p className="eyebrow text-coral mb-3">{track}</p>
+                            <p className="eyebrow text-coral-text mb-3">{track}</p>
                             <ul className="space-y-1.5">
                               {trackCourses.map((c) => (
                                 <li key={c.slug}>
@@ -149,7 +149,7 @@ export function SiteNav() {
                                     className="group flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-bone/70 hover:bg-coral/5 hover:text-paper transition-colors"
                                   >
                                     <span className="flex-1">{c.name}</span>
-                                    <span className="text-[10px] text-bone/40 group-hover:text-coral">
+                                    <span className="text-[10px] text-bone/40 group-hover:text-coral-text">
                                       {c.duration}
                                     </span>
                                   </Link>
@@ -163,7 +163,7 @@ export function SiteNav() {
                         <Link
                           to="/services"
                           onClick={() => setCoursesOpen(false)}
-                          className="text-sm font-medium text-coral hover:text-coral-deep transition-colors"
+                          className="text-sm font-medium text-coral-text hover:text-coral-deep transition-colors"
                         >
                           View all programs →
                         </Link>
@@ -256,7 +256,7 @@ export function SiteNav() {
                     <div className="pl-4 pb-2 space-y-3">
                       {Object.entries(coursesByTrack).map(([track, trackCourses]) => (
                         <div key={track}>
-                          <p className="eyebrow text-coral mb-2 px-4">{track}</p>
+                          <p className="eyebrow text-coral-text mb-2 px-4">{track}</p>
                           {trackCourses.map((c) => (
                             <Link
                               key={c.slug}
@@ -279,7 +279,7 @@ export function SiteNav() {
                           setMobileOpen(false);
                           setMobileCoursesOpen(false);
                         }}
-                        className="block rounded-lg px-4 py-2 text-sm font-medium text-coral"
+                        className="block rounded-lg px-4 py-2 text-sm font-medium text-coral-text"
                       >
                         View all programs →
                       </Link>

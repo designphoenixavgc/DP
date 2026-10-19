@@ -58,7 +58,7 @@ function ServicesPage() {
               className={cn(
                 "shrink-0 rounded-full border px-5 py-2 text-xs font-semibold transition-all duration-300",
                 active === t
-                  ? "border-coral bg-coral text-white shadow-md shadow-coral/20"
+                  ? "border-coral bg-coral text-paper shadow-md shadow-coral/20"
                   : "border-line bg-white/70 text-bone/70 hover:border-coral/40 hover:text-paper",
               )}
             >
@@ -98,10 +98,10 @@ function ServicesPage() {
                 <div className="flex flex-1 flex-col p-6 justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="display text-xl font-bold text-paper group-hover:text-coral transition-colors">
+                      <h2 className="display text-xl font-bold text-paper group-hover:text-coral-text transition-colors">
                         {c.name}
                       </h2>
-                      <ArrowUpRight className="size-5 shrink-0 text-bone/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral" />
+                      <ArrowUpRight className="size-5 shrink-0 text-bone/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral-text" />
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-bone/65 line-clamp-2">
                       {c.hook}
@@ -127,7 +127,7 @@ function ServicesPage() {
 
                   <div className="mt-6 flex items-center justify-between border-t border-line/60 pt-4 text-xs">
                     <div className="flex items-center gap-1.5 text-bone/60">
-                      <UserCheck className="size-3.5 text-coral" />
+                      <UserCheck className="size-3.5 text-coral-text" />
                       <span>1:1 Mentorship</span>
                     </div>
                     <span className="font-bold text-paper">{c.price}</span>

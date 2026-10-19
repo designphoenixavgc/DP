@@ -44,7 +44,7 @@ export function SiteFooter() {
                   key={a.abbr}
                   className="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs text-white/70"
                 >
-                  <span className="font-bold text-coral text-[10px]">{a.abbr}</span>
+                  <span className="font-bold text-coral-text text-[10px]">{a.abbr}</span>
                   <span className="text-[10px]">{a.name}</span>
                 </div>
               ))}
@@ -54,7 +54,7 @@ export function SiteFooter() {
             <div className="mt-6 space-y-2.5">
               <a
                 href={`tel:+${STUDIO.whatsappNumber}`}
-                className="flex items-center gap-2 text-sm text-white/60 hover:text-coral transition-colors"
+                className="flex items-center gap-2 text-sm text-white/60 hover:text-coral-text transition-colors"
               >
                 <Phone className="size-3.5" />
                 {STUDIO.phone}
@@ -70,7 +70,7 @@ export function SiteFooter() {
               </a>
               <a
                 href={`mailto:${STUDIO.email}`}
-                className="flex items-center gap-2 text-sm text-white/60 hover:text-coral transition-colors"
+                className="flex items-center gap-2 text-sm text-white/60 hover:text-coral-text transition-colors"
               >
                 <Mail className="size-3.5" />
                 {STUDIO.email}
@@ -93,7 +93,7 @@ export function SiteFooter() {
                   <Link
                     to="/services/$slug"
                     params={{ slug: c.slug }}
-                    className="text-sm text-white/50 hover:text-coral transition-colors"
+                    className="text-sm text-white/50 hover:text-coral-text transition-colors"
                   >
                     {c.name}
                   </Link>
@@ -113,7 +113,7 @@ export function SiteFooter() {
                   <Link
                     to="/services/$slug"
                     params={{ slug: c.slug }}
-                    className="text-sm text-white/50 hover:text-coral transition-colors"
+                    className="text-sm text-white/50 hover:text-coral-text transition-colors"
                   >
                     {c.name}
                   </Link>
@@ -138,7 +138,7 @@ export function SiteFooter() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-sm text-white/50 hover:text-coral transition-colors"
+                    className="text-sm text-white/50 hover:text-coral-text transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -170,7 +170,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex items-center justify-center size-9 rounded-full bg-white/10 text-white/60 hover:bg-coral hover:text-white transition-all duration-300"
+                  className="flex items-center justify-center size-9 rounded-full bg-white/10 text-white/60 hover:bg-coral hover:text-paper transition-all duration-300"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -266,7 +266,7 @@ function NewsletterForm() {
         <button
           type="submit"
           aria-label="Subscribe"
-          className="flex items-center justify-center size-8 rounded-full bg-coral text-white hover:bg-coral-deep transition-colors shrink-0"
+          className="flex items-center justify-center size-8 rounded-full bg-coral text-paper hover:bg-coral-deep transition-colors shrink-0"
         >
           <ArrowRight className="size-3.5" />
         </button>

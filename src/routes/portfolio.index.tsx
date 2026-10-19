@@ -17,7 +17,8 @@ export const Route = createFileRoute("/portfolio/")({
       { property: "og:title", content: "Student Projects & Portfolios — DesignPhoenix Academy" },
       {
         property: "og:description",
-        content: "Explore real student projects, 3D models, video edits, and designs across all courses.",
+        content:
+          "Explore real student projects, 3D models, video edits, and designs across all courses.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://designphoenixavgc.netlify.app/portfolio" },
@@ -56,7 +57,8 @@ function PortfolioPage() {
             Real projects made by our <Accent>students.</Accent>
           </SectionHeading>
           <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-bone/70 font-light">
-            No fake exercises or theory-only lessons. Every project below was built from scratch by our students with personal 1-on-1 mentor guidance.
+            No fake exercises or theory-only lessons. Every project below was built from scratch by
+            our students with personal 1-on-1 mentor guidance.
           </p>
         </Reveal>
 
@@ -70,7 +72,7 @@ function PortfolioPage() {
               className={cn(
                 "shrink-0 rounded-full border px-5 py-2 text-xs font-semibold transition-all duration-300",
                 active === cat
-                  ? "border-coral bg-coral text-white shadow-md shadow-coral/20"
+                  ? "border-coral bg-coral text-paper shadow-md shadow-coral/20"
                   : "border-line bg-white/70 text-bone/70 hover:border-coral/40 hover:text-paper",
               )}
             >
@@ -86,7 +88,7 @@ function PortfolioPage() {
               <Link
                 to="/portfolio/$slug"
                 params={{ slug: item.slug }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#111116] shadow-xl hover:border-coral/60 hover:shadow-[0_20px_45px_rgba(255,107,74,0.16)] hover:-translate-y-1.5 transition-all duration-400 h-full"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#111116] shadow-xl hover:border-coral/60 hover:shadow-[0_20px_45px_rgba(72,202,228,0.16)] hover:-translate-y-1.5 transition-all duration-400 h-full"
               >
                 {/* Artwork Media Frame */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-ink-2">
@@ -101,7 +103,7 @@ function PortfolioPage() {
                   {/* Top Bar on Image */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white border border-white/15">
-                      <Film className="size-3 text-coral" />
+                      <Film className="size-3 text-coral-text" />
                       {item.discipline}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-coral/90 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-white shadow-md">
@@ -124,11 +126,11 @@ function PortfolioPage() {
                 <div className="flex flex-1 flex-col p-6 justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="display text-xl sm:text-2xl font-bold text-white group-hover:text-coral transition-colors">
+                      <h2 className="display text-xl sm:text-2xl font-bold text-white group-hover:text-coral-text transition-colors">
                         {item.worksTitle}
                       </h2>
                       <div className="size-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-coral group-hover:border-coral transition-colors shrink-0 mt-0.5">
-                        <ArrowUpRight className="size-4 text-white/70 group-hover:text-white transition-colors" />
+                        <ArrowUpRight className="size-4 text-white/70 group-hover:text-paper transition-colors" />
                       </div>
                     </div>
                     <p className="mt-2.5 text-xs leading-relaxed text-white/65 line-clamp-2">
@@ -137,14 +139,21 @@ function PortfolioPage() {
 
                     {/* Inside this Gallery - Mini Project Previews */}
                     <div className="mt-4 rounded-xl bg-white/[0.04] border border-white/10 p-3 space-y-1.5">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-coral flex items-center gap-1">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-coral-text flex items-center gap-1">
                         <Sparkles className="size-3" /> Featured Projects:
                       </div>
                       {item.studentWorks.slice(0, 3).map((work) => (
-                        <div key={work.title} className="text-[11px] text-white/80 flex items-center gap-1.5">
+                        <div
+                          key={work.title}
+                          className="text-[11px] text-white/80 flex items-center gap-1.5"
+                        >
                           <span className="size-1 rounded-full bg-coral/80 shrink-0" />
-                          <span className="truncate">{(work.title.split("—")[0] ?? "").trim()}</span>
-                          <span className="text-[10px] text-white/40 ml-auto shrink-0">by {work.student}</span>
+                          <span className="truncate">
+                            {(work.title.split("—")[0] ?? "").trim()}
+                          </span>
+                          <span className="text-[10px] text-white/40 ml-auto shrink-0">
+                            by {work.student}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -164,7 +173,7 @@ function PortfolioPage() {
                       ))}
                     </div>
 
-                    <span className="font-semibold text-coral group-hover:underline flex items-center gap-1 shrink-0">
+                    <span className="font-semibold text-coral-text group-hover:underline flex items-center gap-1 shrink-0">
                       View Projects →
                     </span>
                   </div>

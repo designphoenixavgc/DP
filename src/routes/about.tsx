@@ -49,7 +49,7 @@ function AboutPage() {
                 {accreditations.map((a) => (
                   <span
                     key={a.abbr}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-coral/8 border border-coral/15 px-4 py-2 text-xs font-medium text-coral"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-coral/8 border border-coral/15 px-4 py-2 text-xs font-medium text-coral-text"
                   >
                     <Shield className="size-3.5" />
                     {a.name}
@@ -100,7 +100,7 @@ function AboutPage() {
             return (
               <Reveal key={v.title} delay={i * 80}>
                 <div className="flex gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm hover:shadow-lg hover:border-coral/20 transition-all duration-300">
-                  <div className="flex items-center justify-center size-12 rounded-xl bg-coral/8 text-coral shrink-0">
+                  <div className="flex items-center justify-center size-12 rounded-xl bg-coral/8 text-coral-text shrink-0">
                     <Icon className="size-5" />
                   </div>
                   <div>
@@ -137,7 +137,7 @@ function AboutPage() {
                     <div className="size-2 rounded-full bg-white" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-coral">{t.year}</p>
+                    <p className="text-sm font-bold text-coral-text">{t.year}</p>
                     <p className="mt-1 text-sm text-bone/65 leading-relaxed">{t.event}</p>
                   </div>
                 </li>

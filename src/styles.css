@@ -23,6 +23,7 @@
   --color-line-dark: var(--line-dark);
   --color-coral: var(--coral);
   --color-coral-deep: var(--coral-deep);
+  --color-coral-text: var(--coral-text);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -77,9 +78,11 @@
   --line: rgba(0, 0, 0, 0.12);
   --line-dark: rgba(0, 0, 0, 0.05);
 
-  /* Vibrant accent — signature Phoenix flame coral */
-  --coral: #ff5a1f;
-  --coral-deep: #d84315;
+  /* Vibrant accent — signature Phoenix sky blue (token names kept as "coral") */
+  --coral: #48cae4;
+  --coral-deep: #0096c7;
+  /* Accent text: deeper blue on light backgrounds, bright blue inside dark sections */
+  --coral-text: var(--coral-deep);
 
   --radius: 20px;
   --background: var(--ink);
@@ -101,6 +104,18 @@
   --border: var(--line);
   --input: var(--line);
   --ring: var(--accent-warm);
+}
+
+/* Dark surfaces switch accent text back to the bright blue */
+footer,
+.bg-paper,
+.bg-night,
+.bg-cinema,
+.bg-black,
+.bg-bone,
+.bg-\[\#111116\],
+.from-\[\#141211\] {
+  --coral-text: var(--coral);
 }
 
 @layer base {

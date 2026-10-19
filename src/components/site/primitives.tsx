@@ -68,11 +68,11 @@ export function Eyebrow({
         "eyebrow flex items-center gap-3",
         tone === "bone" && "text-bone/70",
         tone === "sage" && "text-paper/80",
-        tone === "warm" && "text-coral",
+        tone === "warm" && "text-coral-text",
         className,
       )}
     >
-      {index ? <span className="text-coral">{index}</span> : null}
+      {index ? <span className="text-coral-text">{index}</span> : null}
       <span className="h-px w-8 bg-current opacity-40" />
       {children}
     </p>
@@ -104,8 +104,8 @@ const BasicPillLink = forwardRef<
           pillBase,
           variant === "primary" && "bg-paper text-ink",
           variant === "ghost" && "hairline text-paper hover:text-ink",
-          variant === "coral" && "bg-coral text-white shadow-lg shadow-coral/25",
-          variant === "red" && "bg-coral text-white shadow-lg shadow-coral/25",
+          variant === "coral" && "bg-coral text-paper shadow-lg shadow-coral/25",
+          variant === "red" && "bg-coral text-paper shadow-lg shadow-coral/25",
           className,
         )}
         {...props}
@@ -144,8 +144,8 @@ export function PillButton({
         pillBase,
         variant === "primary" && "bg-paper text-ink",
         variant === "ghost" && "hairline text-paper hover:text-ink",
-        variant === "coral" && "bg-coral text-white shadow-lg shadow-coral/25",
-        variant === "red" && "bg-coral text-white shadow-lg shadow-coral/25",
+        variant === "coral" && "bg-coral text-paper shadow-lg shadow-coral/25",
+        variant === "red" && "bg-coral text-paper shadow-lg shadow-coral/25",
         className,
       )}
       {...props}
@@ -156,7 +156,7 @@ export function PillButton({
           variant === "primary" && "bg-bone",
           variant === "ghost" && "bg-paper",
           variant === "coral" && "bg-coral-deep",
-          variant === "red" && "bg-[#c9392a]",
+          variant === "red" && "bg-coral-deep",
         )}
       />
       <span className="relative z-10 flex items-center gap-2">{children as ReactNode}</span>
@@ -304,7 +304,7 @@ export function SectionHeading({
 }
 
 export function Accent({ children }: { children: ReactNode }) {
-  return <em className="font-normal italic text-coral">{children}</em>;
+  return <em className="font-normal italic text-coral-text">{children}</em>;
 }
 
 /* ---------------- Announcement Bar ---------------- */
@@ -331,7 +331,7 @@ export function AnnouncementBar() {
       ref={barRef}
       initial={{ y: -40 }}
       animate={{ y: 0 }}
-      className="sticky top-0 z-[60] flex items-center justify-center gap-3 bg-gradient-to-r from-coral to-coral-deep px-4 py-2.5 text-center text-xs sm:text-sm text-white"
+      className="sticky top-0 z-[60] flex items-center justify-center gap-3 bg-gradient-to-r from-coral to-coral-deep px-4 py-2.5 text-center text-xs sm:text-sm text-paper"
     >
       <span>🎉</span>
       <span className="font-medium">
@@ -345,7 +345,7 @@ export function AnnouncementBar() {
       </span>
       <button
         onClick={() => setVisible(false)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-paper/70 hover:text-paper hover:bg-black/10 transition-colors"
         aria-label="Close announcement"
       >
         <X className="size-3.5" />
@@ -389,7 +389,7 @@ export function StatCard({
 }) {
   return (
     <Reveal delay={delay} className="flex flex-col items-center text-center px-4">
-      <p className="display text-4xl md:text-5xl text-coral font-medium">
+      <p className="display text-4xl md:text-5xl text-coral-text font-medium">
         <CountUp value={value} suffix={suffix} />
       </p>
       <p className="mt-2 text-xs sm:text-sm text-bone/60 font-medium tracking-wide">{label}</p>
@@ -412,7 +412,7 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
           >
             <span>{item.q}</span>
             {openIndex === i ? (
-              <ChevronUp className="size-4 text-coral shrink-0" />
+              <ChevronUp className="size-4 text-coral-text shrink-0" />
             ) : (
               <ChevronDown className="size-4 text-bone/40 shrink-0" />
             )}

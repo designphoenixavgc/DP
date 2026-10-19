@@ -48,7 +48,8 @@ export const Route = createFileRoute("/success-stories")({
       },
       {
         property: "og:description",
-        content: "5000+ Alumni placed in industry. Discover our student career journeys and salary jumps.",
+        content:
+          "5000+ Alumni placed in industry. Discover our student career journeys and salary jumps.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://designphoenixavgc.netlify.app/success-stories" },
@@ -68,7 +69,7 @@ function SuccessStoriesPage() {
       {/* ---------- Hero & Section Header ---------- */}
       <section className="mx-auto max-w-[1400px] px-5 pt-8 pb-12 md:px-10 text-center flex flex-col items-center">
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-coral/30 bg-coral/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-coral mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-coral/30 bg-coral/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-coral-text mb-4 shadow-sm">
             <Sparkles className="size-3.5" />
             <span>Student Success Stories</span>
           </div>
@@ -109,7 +110,7 @@ function SuccessStoriesPage() {
                   <div className="flex items-center justify-between gap-3 w-full">
                     {/* Avatar & Details */}
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="relative size-12 rounded-xl bg-gradient-to-br from-coral to-coral-deep flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-sm">
+                      <div className="relative size-12 rounded-xl bg-gradient-to-br from-coral to-coral-deep flex items-center justify-center text-paper font-bold text-sm shrink-0 shadow-sm">
                         {s.initials}
                         {/* Verified Badge */}
                         <div className="absolute -bottom-1 -right-1 flex items-center justify-center size-4 rounded-full bg-emerald-500 text-white ring-2 ring-white">
@@ -121,13 +122,14 @@ function SuccessStoriesPage() {
                         <h4
                           className={cn(
                             "display text-base font-bold text-paper truncate transition-colors",
-                            isSelected && "text-coral",
+                            isSelected && "text-coral-text",
                           )}
                         >
                           {s.name}
                         </h4>
                         <p className="text-xs text-bone/60 truncate">
-                          {s.role} <span className="font-semibold text-coral">@{s.company}</span>
+                          {s.role}{" "}
+                          <span className="font-semibold text-coral-text">@{s.company}</span>
                         </p>
                       </div>
                     </div>
@@ -153,7 +155,7 @@ function SuccessStoriesPage() {
                       {s.skills.slice(0, 4).map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-md bg-coral/8 border border-coral/15 px-2 py-0.5 text-[10px] font-semibold text-coral"
+                          className="rounded-md bg-coral/8 border border-coral/15 px-2 py-0.5 text-[10px] font-semibold text-coral-text"
                         >
                           {skill}
                         </span>
@@ -185,7 +187,7 @@ function SuccessStoriesPage() {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-8 border-b border-line/70">
                   <div className="flex items-start gap-4 sm:gap-5">
                     {/* Large Avatar Badge */}
-                    <div className="size-16 sm:size-20 rounded-2xl bg-gradient-to-br from-coral to-coral-deep flex items-center justify-center text-white font-bold text-2xl shrink-0 shadow-lg shadow-coral/20">
+                    <div className="size-16 sm:size-20 rounded-2xl bg-gradient-to-br from-coral to-coral-deep flex items-center justify-center text-paper font-bold text-2xl shrink-0 shadow-lg shadow-coral/20">
                       {activeStory.initials}
                     </div>
 
@@ -202,11 +204,11 @@ function SuccessStoriesPage() {
 
                       <p className="text-base text-bone/75 font-medium mt-1">
                         {activeStory.role}{" "}
-                        <span className="font-bold text-coral">@{activeStory.company}</span>
+                        <span className="font-bold text-coral-text">@{activeStory.company}</span>
                       </p>
 
                       <p className="flex items-center gap-1.5 text-xs text-bone/50 mt-1.5">
-                        <MapPin className="size-3.5 text-coral" />
+                        <MapPin className="size-3.5 text-coral-text" />
                         {activeStory.location}
                       </p>
                     </div>
@@ -240,7 +242,7 @@ function SuccessStoriesPage() {
                 <div className="grid sm:grid-cols-2 gap-4 py-6 border-b border-line/70">
                   <div className="rounded-2xl border border-line bg-ink-2/40 p-4">
                     <span className="flex items-center gap-2 text-[11px] uppercase font-bold tracking-wider text-bone/50 mb-1">
-                      <TrendingUp className="size-3.5 text-coral" />
+                      <TrendingUp className="size-3.5 text-coral-text" />
                       Career Journey
                     </span>
                     <span className="display text-base sm:text-lg font-bold text-paper block">
@@ -250,7 +252,7 @@ function SuccessStoriesPage() {
 
                   <div className="rounded-2xl border border-line bg-ink-2/40 p-4">
                     <span className="flex items-center gap-2 text-[11px] uppercase font-bold tracking-wider text-bone/50 mb-1">
-                      <Clock className="size-3.5 text-coral" />
+                      <Clock className="size-3.5 text-coral-text" />
                       Program Duration
                     </span>
                     <span className="display text-base sm:text-lg font-bold text-paper block">
@@ -296,7 +298,7 @@ function SuccessStoriesPage() {
 
                     {/* Middle Transition Indicator */}
                     <div className="flex justify-center">
-                      <div className="size-12 rounded-full bg-gradient-to-r from-coral to-coral-deep text-white flex items-center justify-center shadow-lg shadow-coral/25">
+                      <div className="size-12 rounded-full bg-gradient-to-r from-coral to-coral-deep text-paper flex items-center justify-center shadow-lg shadow-coral/25">
                         <ArrowRight className="size-5" />
                       </div>
                     </div>
@@ -332,7 +334,7 @@ function SuccessStoriesPage() {
                     <span className="text-[11px] uppercase font-bold tracking-wider text-bone/50 block">
                       Key Milestone / Achievement
                     </span>
-                    <span className="display text-base font-bold text-coral mt-1 block">
+                    <span className="display text-base font-bold text-coral-text mt-1 block">
                       {activeStory.achievement}
                     </span>
                   </div>
@@ -347,7 +349,7 @@ function SuccessStoriesPage() {
       <section className="border-y border-line bg-white py-12 md:py-16">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <div className="text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-coral mb-2 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-coral-text mb-2 block">
               Proven Track Record
             </span>
             <h3 className="display text-3xl sm:text-4xl font-bold text-paper">
@@ -357,7 +359,7 @@ function SuccessStoriesPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-ink-2/30 border border-line">
-              <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral mb-3">
+              <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral-text mb-3">
                 <GraduationCap className="size-6" />
               </div>
               <span className="display text-3xl sm:text-4xl font-extrabold text-paper">
@@ -377,7 +379,7 @@ function SuccessStoriesPage() {
             </div>
 
             <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-ink-2/30 border border-line">
-              <div className="flex items-center justify-center size-12 rounded-xl bg-amber-50 text-amber-600 mb-3">
+              <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral-deep mb-3">
                 <TrendingUp className="size-6" />
               </div>
               <span className="display text-3xl sm:text-4xl font-extrabold text-paper">
@@ -433,7 +435,7 @@ function SuccessStoriesPage() {
                 <div>
                   <div className="flex items-center justify-between gap-3 pb-4 border-b border-line/60 mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="size-10 rounded-xl bg-gradient-to-br from-coral to-coral-deep text-white font-bold text-xs flex items-center justify-center">
+                      <div className="size-10 rounded-xl bg-gradient-to-br from-coral to-coral-deep text-paper font-bold text-xs flex items-center justify-center">
                         {a.photo}
                       </div>
                       <div>
@@ -453,7 +455,7 @@ function SuccessStoriesPage() {
                     </div>
                     <div className="flex items-center justify-between text-bone/60">
                       <span>Placed Role:</span>
-                      <span className="font-bold text-coral">{a.currentRole}</span>
+                      <span className="font-bold text-coral-text">{a.currentRole}</span>
                     </div>
                     <div className="flex items-center justify-between text-bone/60">
                       <span>Hiring Studio:</span>
@@ -476,12 +478,12 @@ function SuccessStoriesPage() {
       <section className="relative px-5 py-24 md:py-32 text-center md:px-10 bg-gradient-to-br from-coral to-coral-deep overflow-hidden">
         <div className="relative mx-auto max-w-[1400px]">
           <Reveal>
-            <h2 className="display text-4xl sm:text-5xl md:text-6xl text-white font-bold leading-[1.05] tracking-tight">
+            <h2 className="display text-4xl sm:text-5xl md:text-6xl text-paper font-bold leading-[1.05] tracking-tight">
               Start Your Creative
               <br />
               Journey Today
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-base sm:text-lg text-white/80 font-light">
+            <p className="mx-auto mt-5 max-w-lg text-base sm:text-lg text-paper/80 font-light">
               Join 5000+ students who accelerated their creative careers. Book your free 1:1 demo
               and portfolio evaluation with a studio mentor.
             </p>
@@ -489,7 +491,7 @@ function SuccessStoriesPage() {
               <PillLink
                 to="/contact"
                 variant="primary"
-                className="!bg-white !text-coral hover:!bg-white/90 font-semibold px-8 py-3.5 shadow-xl"
+                className="!bg-white !text-coral-deep hover:!bg-white/90 font-semibold px-8 py-3.5 shadow-xl"
               >
                 Start Your Journey <ArrowUpRight className="size-4 ml-1" />
               </PillLink>
@@ -497,7 +499,7 @@ function SuccessStoriesPage() {
                 href={STUDIO.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-paper/40 px-7 py-3.5 text-sm font-medium text-paper hover:bg-black/10 transition-colors"
               >
                 <MessageCircle className="size-4" />
                 Chat on WhatsApp (+91 8220779312)

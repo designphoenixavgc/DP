@@ -36,7 +36,9 @@ function SyllabusPage() {
       <article className="mx-auto max-w-[820px] px-5 pb-20 pt-8 md:px-10 print:max-w-none print:px-0 print:pb-0 print:pt-0">
         <header className="flex items-start justify-between gap-4 border-b-2 border-paper pb-6 sm:gap-6">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-coral">{STUDIO.name} · Program Syllabus</p>
+            <p className="text-sm font-semibold text-coral-text">
+              {STUDIO.name} · Program Syllabus
+            </p>
             <h1 className="mt-1 display text-3xl font-bold tracking-tight break-words sm:text-4xl">
               {course.name}
             </h1>
@@ -81,7 +83,7 @@ function SyllabusPage() {
                   key={m.week}
                   className="grid gap-1 py-4 sm:grid-cols-[130px_1fr] break-inside-avoid print:grid-cols-[130px_1fr] print:py-3"
                 >
-                  <span className="text-sm font-semibold text-coral">{m.week}</span>
+                  <span className="text-sm font-semibold text-coral-text">{m.week}</span>
                   <div>
                     <h3 className="font-semibold">{m.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-bone/80">{m.body}</p>
@@ -124,7 +126,7 @@ function SyllabusPage() {
           <a
             href={`/downloads/syllabus/${course.slug}.pdf`}
             download
-            className="rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white hover:bg-coral-deep"
+            className="rounded-full bg-coral px-6 py-3 text-sm font-semibold text-paper hover:bg-coral-deep"
           >
             Download PDF
           </a>

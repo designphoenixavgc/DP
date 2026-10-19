@@ -69,7 +69,7 @@ function CoursePage() {
             Courses
           </Link>
           <span>/</span>
-          <span className="text-coral font-medium">{course.name}</span>
+          <span className="text-coral-text font-medium">{course.name}</span>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-start">
@@ -77,11 +77,11 @@ function CoursePage() {
           <div>
             <Reveal>
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="rounded-full bg-coral/10 border border-coral/20 px-3 py-1 text-xs font-semibold text-coral uppercase tracking-wider">
+                <span className="rounded-full bg-coral/10 border border-coral/20 px-3 py-1 text-xs font-semibold text-coral-text uppercase tracking-wider">
                   {course.track}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-2 border border-line px-3 py-1 text-xs text-bone/70">
-                  <Clock className="size-3 text-coral" />
+                  <Clock className="size-3 text-coral-text" />
                   {course.duration}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-2 border border-line px-3 py-1 text-xs text-bone/70">
@@ -120,7 +120,9 @@ function CoursePage() {
                   <span className="block text-[10px] uppercase font-semibold tracking-wider text-bone/45">
                     Mentorship
                   </span>
-                  <span className="text-sm font-bold text-coral mt-0.5 block">1:1 Dedicated</span>
+                  <span className="text-sm font-bold text-coral-text mt-0.5 block">
+                    1:1 Dedicated
+                  </span>
                 </div>
                 <div>
                   <span className="block text-[10px] uppercase font-semibold tracking-wider text-bone/45">
@@ -175,7 +177,7 @@ function CoursePage() {
                   <span className="text-xs font-bold text-paper block">{course.name}</span>
                   <span className="text-[11px] text-bone/60 block">{course.hook}</span>
                 </div>
-                <span className="rounded-md bg-coral/10 text-coral font-bold text-xs px-2.5 py-1 shrink-0">
+                <span className="rounded-md bg-coral/10 text-coral-text font-bold text-xs px-2.5 py-1 shrink-0">
                   {course.duration}
                 </span>
               </div>
@@ -209,7 +211,7 @@ function CoursePage() {
                   className={cn(
                     "flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 shadow-sm",
                     activeSplit === "split1"
-                      ? "bg-coral text-white shadow-coral/25 shadow-md scale-105"
+                      ? "bg-coral text-paper shadow-coral/25 shadow-md scale-105"
                       : "bg-white border border-line text-paper hover:border-coral/40",
                   )}
                 >
@@ -218,7 +220,7 @@ function CoursePage() {
                   <span
                     className={cn(
                       "text-xs px-2 py-0.5 rounded-full",
-                      activeSplit === "split1" ? "bg-white/20 text-white" : "bg-ink-2 text-bone/60",
+                      activeSplit === "split1" ? "bg-black/10 text-paper" : "bg-ink-2 text-bone/60",
                     )}
                   >
                     {course.splits.split1.duration}
@@ -230,7 +232,7 @@ function CoursePage() {
                   className={cn(
                     "flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 shadow-sm",
                     activeSplit === "split2"
-                      ? "bg-coral text-white shadow-coral/25 shadow-md scale-105"
+                      ? "bg-coral text-paper shadow-coral/25 shadow-md scale-105"
                       : "bg-white border border-line text-paper hover:border-coral/40",
                   )}
                 >
@@ -239,7 +241,7 @@ function CoursePage() {
                   <span
                     className={cn(
                       "text-xs px-2 py-0.5 rounded-full",
-                      activeSplit === "split2" ? "bg-white/20 text-white" : "bg-ink-2 text-bone/60",
+                      activeSplit === "split2" ? "bg-black/10 text-paper" : "bg-ink-2 text-bone/60",
                     )}
                   >
                     {course.splits.split2.duration}
@@ -264,7 +266,7 @@ function CoursePage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="size-2 rounded-full bg-coral animate-pulse" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-coral">
+                        <span className="text-xs font-bold uppercase tracking-wider text-coral-text">
                           Active Syllabus View
                         </span>
                       </div>
@@ -296,7 +298,7 @@ function CoursePage() {
                         <div>
                           {/* Module Header */}
                           <div className="flex items-center justify-between gap-3 mb-3">
-                            <span className="rounded-lg bg-coral/10 text-coral font-bold text-xs px-2.5 py-1">
+                            <span className="rounded-lg bg-coral/10 text-coral-text font-bold text-xs px-2.5 py-1">
                               {m.week}
                             </span>
                             <span className="text-[11px] font-medium text-bone/45">
@@ -304,7 +306,7 @@ function CoursePage() {
                             </span>
                           </div>
 
-                          <h4 className="display text-xl text-paper font-bold group-hover:text-coral transition-colors mb-2">
+                          <h4 className="display text-xl text-paper font-bold group-hover:text-coral-text transition-colors mb-2">
                             {m.title}
                           </h4>
 
@@ -371,7 +373,7 @@ function CoursePage() {
               <Reveal delay={0}>
                 <div className="flex flex-col justify-between h-full rounded-2xl border border-line bg-ink-2/30 p-7 shadow-sm hover:shadow-md hover:border-coral/30 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral mb-5">
+                    <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral-text mb-5">
                       <Briefcase className="size-6" />
                     </div>
                     <h4 className="display text-2xl text-paper font-bold mb-2">
@@ -402,7 +404,7 @@ function CoursePage() {
               <Reveal delay={100}>
                 <div className="flex flex-col justify-between h-full rounded-2xl border border-line bg-ink-2/30 p-7 shadow-sm hover:shadow-md hover:border-coral/30 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral mb-5">
+                    <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral-text mb-5">
                       <Layers className="size-6" />
                     </div>
                     <h4 className="display text-2xl text-paper font-bold mb-2">
@@ -430,7 +432,7 @@ function CoursePage() {
               <Reveal delay={200}>
                 <div className="flex flex-col justify-between h-full rounded-2xl border border-line bg-ink-2/30 p-7 shadow-sm hover:shadow-md hover:border-coral/30 transition-all duration-300">
                   <div>
-                    <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral mb-5">
+                    <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral-text mb-5">
                       <Award className="size-6" />
                     </div>
                     <h4 className="display text-2xl text-paper font-bold mb-2">
@@ -449,7 +451,7 @@ function CoursePage() {
                         </span>
                       </div>
                       <div className="rounded-xl border border-line bg-white p-3.5">
-                        <span className="text-xs font-bold text-coral block">
+                        <span className="text-xs font-bold text-coral-text block">
                           12-Month Studio Placement Pipeline
                         </span>
                         <span className="text-[11px] text-bone/60 block mt-0.5">
@@ -503,16 +505,16 @@ function CoursePage() {
                     />
                   </div>
                   <div className="p-5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-coral">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-coral-text">
                       {cs.discipline}
                     </span>
-                    <h5 className="display text-lg text-paper font-bold mt-1 group-hover:text-coral transition-colors">
+                    <h5 className="display text-lg text-paper font-bold mt-1 group-hover:text-coral-text transition-colors">
                       {cs.title}
                     </h5>
                     <p className="text-xs text-bone/55 mt-2 line-clamp-2">{cs.brief}</p>
                     <div className="mt-4 pt-3 border-t border-line/60 flex items-center justify-between text-xs text-bone/50">
                       <span>Featured: {cs.student}</span>
-                      <span className="font-semibold text-coral group-hover:underline transition-colors flex items-center gap-1">
+                      <span className="font-semibold text-coral-text group-hover:underline transition-colors flex items-center gap-1">
                         View student works <ChevronRight className="size-3" />
                       </span>
                     </div>
@@ -527,7 +529,7 @@ function CoursePage() {
       {/* ---------- Enrollment & 1:1 CTA ---------- */}
       <section className="border-t border-line bg-white px-5 py-20 text-center md:px-10">
         <div className="mx-auto max-w-[800px]">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 border border-coral/20 px-3.5 py-1 text-xs font-semibold text-coral mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 border border-coral/20 px-3.5 py-1 text-xs font-semibold text-coral-text mb-4">
             <UserCheck className="size-3.5" />
             1:1 Mentorship Admissions Open — Start Anytime
           </span>
