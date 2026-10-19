@@ -1,42 +1,99 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Linkedin, Youtube, ArrowRight } from "lucide-react";
-import { courses, STUDIO } from "@/lib/site-data";
-import { Eyebrow } from "./primitives";
+import {
+  Instagram,
+  Linkedin,
+  Youtube,
+  ArrowRight,
+  Phone,
+  Mail,
+  MapPin,
+  MessageCircle,
+  CheckCircle2,
+} from "lucide-react";
+import { useState } from "react";
+import { courses, STUDIO, accreditations } from "@/lib/site-data";
+import { checkEmail } from "@/lib/validation";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/40 bg-white/30 backdrop-blur-3xl shadow-[0_-8px_32px_rgba(0,0,0,0.02)] px-5 pb-10 pt-20 md:px-10">
+    <footer className="border-t border-line bg-paper text-ink px-5 pb-8 pt-16 md:px-10">
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        {/* Main footer grid */}
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_0.8fr_0.8fr_1.2fr]">
+          {/* Brand & Contact */}
           <div>
-            <div className="flex items-center gap-3">
-              <img src="/logo.png" alt={STUDIO.name} className="h-12 w-auto object-contain" />
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-bone/60">
-              A studio-run academy for ten creative crafts. Taught by people still doing the work.
+            <Link to="/" className="inline-flex items-center gap-3 group mb-4">
+              <img
+                src={STUDIO.logo}
+                alt={STUDIO.name}
+                className="size-9 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="display text-2xl tracking-tight text-white font-bold">
+                {STUDIO.name}
+              </span>
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-white/50">
+              India's Leading Creative Arts & AVGC Academy. 18 creative disciplines, taught by
+              industry professionals on a working studio floor.
             </p>
-            <div className="mt-6 flex gap-4 text-bone/60">
-              <a href="https://instagram.com" aria-label="Instagram" className="hover:text-warm">
-                <Instagram className="size-5" />
+
+            {/* Accreditation badges */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {accreditations.map((a) => (
+                <div
+                  key={a.abbr}
+                  className="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs text-white/70"
+                >
+                  <span className="font-bold text-coral text-[10px]">{a.abbr}</span>
+                  <span className="text-[10px]">{a.name}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Contact info */}
+            <div className="mt-6 space-y-2.5">
+              <a
+                href={`tel:+${STUDIO.whatsappNumber}`}
+                className="flex items-center gap-2 text-sm text-white/60 hover:text-coral transition-colors"
+              >
+                <Phone className="size-3.5" />
+                {STUDIO.phone}
               </a>
-              <a href="https://linkedin.com" aria-label="LinkedIn" className="hover:text-warm">
-                <Linkedin className="size-5" />
+              <a
+                href={STUDIO.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-white/60 hover:text-[#25D366] transition-colors"
+              >
+                <MessageCircle className="size-3.5 text-[#25D366]" />
+                WhatsApp: {STUDIO.phone}
               </a>
-              <a href="https://youtube.com" aria-label="YouTube" className="hover:text-warm">
-                <Youtube className="size-5" />
+              <a
+                href={`mailto:${STUDIO.email}`}
+                className="flex items-center gap-2 text-sm text-white/60 hover:text-coral transition-colors"
+              >
+                <Mail className="size-3.5" />
+                {STUDIO.email}
               </a>
+              <p className="flex items-center gap-2 text-sm text-white/60">
+                <MapPin className="size-3.5 shrink-0" />
+                {STUDIO.address}
+              </p>
             </div>
           </div>
 
+          {/* Programs column 1 */}
           <div>
-            <Eyebrow tone="sage">Courses</Eyebrow>
-            <ul className="mt-5 space-y-2.5">
-              {courses.slice(0, 6).map((c) => (
+            <h6 className="text-xs font-semibold uppercase tracking-wider text-white/80 mb-4">
+              Programs
+            </h6>
+            <ul className="space-y-2">
+              {courses.slice(0, 5).map((c) => (
                 <li key={c.slug}>
                   <Link
                     to="/services/$slug"
                     params={{ slug: c.slug }}
-                    className="text-sm text-bone/70 hover:text-paper"
+                    className="text-sm text-white/50 hover:text-coral transition-colors"
                   >
                     {c.name}
                   </Link>
@@ -45,17 +102,44 @@ export function SiteFooter() {
             </ul>
           </div>
 
+          {/* Programs column 2 */}
           <div>
-            <Eyebrow tone="sage">Company</Eyebrow>
-            <ul className="mt-5 space-y-2.5">
+            <h6 className="text-xs font-semibold uppercase tracking-wider text-white/80 mb-4">
+              More Programs
+            </h6>
+            <ul className="space-y-2">
+              {courses.slice(5).map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: c.slug }}
+                    className="text-sm text-white/50 hover:text-coral transition-colors"
+                  >
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company links */}
+          <div>
+            <h6 className="text-xs font-semibold uppercase tracking-wider text-white/80 mb-4">
+              Company
+            </h6>
+            <ul className="space-y-2">
               {[
-                { to: "/about", label: "About" },
-                { to: "/portfolio", label: "Portfolio" },
-                { to: "/services", label: "All programs" },
-                { to: "/contact", label: "Contact" },
+                { to: "/about", label: "About Us" },
+                { to: "/portfolio", label: "Student Work" },
+                { to: "/success-stories", label: "Success Stories" },
+                { to: "/services", label: "All Programs" },
+                { to: "/contact", label: "Contact Us" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-bone/70 hover:text-paper">
+                  <Link
+                    to={l.to}
+                    className="text-sm text-white/50 hover:text-coral transition-colors"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -63,50 +147,131 @@ export function SiteFooter() {
             </ul>
           </div>
 
+          {/* Newsletter */}
           <div>
-            <Eyebrow tone="sage">Newsletter</Eyebrow>
-            <p className="mt-5 text-sm text-bone/60">
-              One email a month: student work, open seats, nothing else.
+            <h6 className="text-xs font-semibold uppercase tracking-wider text-white/80 mb-4">
+              Stay Updated
+            </h6>
+            <p className="text-sm text-white/50 mb-4">
+              Get notified about new courses, student work spotlights, and 1:1 mentor openings.
             </p>
-            <form
-              className="mt-4 flex items-center gap-2 border-b border-line pb-2"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                required
-                placeholder="you@email.com"
-                className="w-full bg-transparent text-sm text-paper outline-none placeholder:text-bone/35"
-              />
-              <button aria-label="Subscribe" className="text-warm">
-                <ArrowRight className="size-4" />
-              </button>
-            </form>
-            <p className="mt-6 text-xs leading-relaxed text-bone/45">
-              {STUDIO.address}
-              <br />
-              {STUDIO.email}
-            </p>
+            <NewsletterForm />
+
+            {/* Social */}
+            <div className="mt-6 flex gap-3">
+              {[
+                { href: STUDIO.socials.instagram, label: "Instagram", Icon: Instagram },
+                { href: STUDIO.socials.linkedin, label: "LinkedIn", Icon: Linkedin },
+                { href: STUDIO.socials.youtube, label: "YouTube", Icon: Youtube },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex items-center justify-center size-9 rounded-full bg-white/10 text-white/60 hover:bg-coral hover:text-white transition-all duration-300"
+                >
+                  <Icon className="size-4" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-line pt-6 text-xs text-bone/40 sm:flex-row">
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/30 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {STUDIO.name}. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="/privacy" className="hover:text-bone">
-              Privacy
-            </a>
-            <a href="/terms" className="hover:text-bone">
-              Terms
-            </a>
-            <a href="/refunds" className="hover:text-bone">
-              Refund policy
-            </a>
+            <Link to="/privacy" className="hover:text-white/60 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-white/60 transition-colors">
+              Terms of Use
+            </Link>
+            <Link to="/refunds" className="hover:text-white/60 transition-colors">
+              Refund Policy
+            </Link>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+/* Sign-up for course updates. The site has no backend, so — like the contact form —
+   the request is sent to admissions as a pre-filled WhatsApp message. */
+function NewsletterForm() {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [sentUrl, setSentUrl] = useState("");
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const problem = checkEmail(email);
+    setError(problem);
+    if (problem) return;
+    const text = `Hi DesignPhoenix, please add me to course updates and 1:1 mentor openings.\nEmail: ${email.trim()}`;
+    const url = `https://api.whatsapp.com/send?phone=${STUDIO.whatsappNumber}&text=${encodeURIComponent(text)}`;
+    setSentUrl(url);
+    window.open(url, "_blank", "noopener");
+  };
+
+  if (sentUrl) {
+    return (
+      <div
+        role="status"
+        className="flex items-start gap-2.5 rounded-xl bg-emerald-500/10 p-3.5 text-sm text-emerald-200 ring-1 ring-emerald-400/30"
+      >
+        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+        <p>
+          Almost done — send the WhatsApp message that just opened to confirm your sign-up.{" "}
+          <a
+            href={sentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline"
+          >
+            Open WhatsApp again
+          </a>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form noValidate onSubmit={onSubmit}>
+      <div
+        className={`flex items-center gap-2 rounded-full border bg-white/5 px-4 py-1.5 ${error ? "border-red-400" : "border-white/20"}`}
+      >
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) setError("");
+          }}
+          placeholder="you@email.com"
+          aria-label="Email address for course updates"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? "newsletter-error" : undefined}
+          className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30"
+        />
+        <button
+          type="submit"
+          aria-label="Subscribe"
+          className="flex items-center justify-center size-8 rounded-full bg-coral text-white hover:bg-coral-deep transition-colors shrink-0"
+        >
+          <ArrowRight className="size-3.5" />
+        </button>
+      </div>
+      {error && (
+        <p id="newsletter-error" role="alert" className="mt-2 px-1 text-xs text-red-300">
+          {error}
+        </p>
+      )}
+    </form>
   );
 }

@@ -1,28 +1,37 @@
-import { Link } from "@tanstack/react-router";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-  forwardRef,
-} from "react";
+import { Link, createLink } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode, forwardRef } from "react";
 import { cn } from "@/lib/utils";
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, type HTMLMotionProps } from "motion/react";
+import { X, ChevronDown, ChevronUp, MessageCircle } from "lucide-react";
 
 /* ---------------- Reveal ---------------- */
+const motionComponentCache = new Map<React.ElementType, any>();
+
+function getMotionComponent(as: React.ElementType = "div") {
+  if (as === "div") return motion.div;
+  if (as === "span") return motion.span;
+  if (as === "p") return motion.p;
+  if (as === "section") return motion.section;
+  if (as === "article") return motion.article;
+  if (!motionComponentCache.has(as)) {
+    motionComponentCache.set(as, motion.create(as));
+  }
+  return motionComponentCache.get(as)!;
+}
+
 export function Reveal({
   children,
   delay = 0,
   className,
   as = "div",
+  ...props
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
   as?: React.ElementType;
-}) {
-  const Component = motion.create(as as React.ElementType);
+} & HTMLMotionProps<"div">) {
+  const Component = getMotionComponent(as);
   return (
     <Component
       initial={{ opacity: 0, y: 30 }}
@@ -34,8 +43,9 @@ export function Reveal({
         ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
+      {...props}
     >
-      {children}
+      {children as ReactNode}
     </Component>
   );
 }
@@ -58,11 +68,11 @@ export function Eyebrow({
         "eyebrow flex items-center gap-3",
         tone === "bone" && "text-bone/70",
         tone === "sage" && "text-paper/80",
-        tone === "warm" && "text-paper",
+        tone === "warm" && "text-coral",
         className,
       )}
     >
-      {index ? <span className="text-paper">{index}</span> : null}
+      {index ? <span className="text-coral">{index}</span> : null}
       <span className="h-px w-8 bg-current opacity-40" />
       {children}
     </p>
@@ -73,22 +83,29 @@ export function Eyebrow({
 const pillBase =
   "group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-7 py-4 text-sm font-medium transition-[transform,color] duration-300 ease-out";
 
-export function PillLink({
-  children,
-  variant = "primary",
-  className,
-  ...props
-}: Omit<ComponentProps<typeof Link>, "children"> & {
-  variant?: "primary" | "ghost";
-  children?: ReactNode;
-}) {
+const BasicPillLink = forwardRef<
+  HTMLAnchorElement,
+  React.ComponentProps<"a"> & {
+    variant?: "primary" | "ghost" | "coral" | "red";
+    wrapperClassName?: string;
+  }
+>(({ children, variant = "primary", className, wrapperClassName, ...props }, ref) => {
+  const isFull = className?.includes("w-full");
   return (
-    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
-      <Link
+    <motion.div
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className={cn("inline-block", isFull && "w-full", wrapperClassName)}
+    >
+      <a
+        ref={ref}
         data-cursor="hover"
         className={cn(
           pillBase,
-          variant === "primary" ? "bg-paper text-ink" : "hairline text-paper hover:text-ink",
+          variant === "primary" && "bg-paper text-ink",
+          variant === "ghost" && "hairline text-paper hover:text-ink",
+          variant === "coral" && "bg-coral text-white shadow-lg shadow-coral/25",
+          variant === "red" && "bg-coral text-white shadow-lg shadow-coral/25",
           className,
         )}
         {...props}
@@ -96,21 +113,26 @@ export function PillLink({
         <span
           className={cn(
             "absolute inset-0 -z-0 translate-y-full transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0",
-            variant === "primary" ? "bg-warm-deep" : "bg-paper",
+            variant === "primary" && "bg-bone",
+            variant === "ghost" && "bg-paper",
+            variant === "coral" && "bg-coral-deep",
+            variant === "red" && "bg-coral-deep",
           )}
         />
-        <span className="relative z-10 flex items-center gap-2">{children}</span>
-      </Link>
+        <span className="relative z-10 flex items-center justify-center gap-2">{children as ReactNode}</span>
+      </a>
     </motion.div>
   );
-}
+});
+
+export const PillLink = createLink(BasicPillLink);
 
 export function PillButton({
   children,
   variant = "primary",
   className,
   ...props
-}: ComponentProps<"button"> & { variant?: "primary" | "ghost" }) {
+}: HTMLMotionProps<"button"> & { variant?: "primary" | "ghost" | "coral" | "red" }) {
   return (
     <motion.button
       whileHover={{ scale: 1.02 }}
@@ -118,13 +140,24 @@ export function PillButton({
       data-cursor="hover"
       className={cn(
         pillBase,
-        variant === "primary" ? "bg-paper text-ink" : "hairline text-paper hover:text-ink",
+        variant === "primary" && "bg-paper text-ink",
+        variant === "ghost" && "hairline text-paper hover:text-ink",
+        variant === "coral" && "bg-coral text-white shadow-lg shadow-coral/25",
+        variant === "red" && "bg-coral text-white shadow-lg shadow-coral/25",
         className,
       )}
       {...props}
     >
-      <span className="absolute inset-0 -z-0 translate-y-full bg-bone transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
+      <span
+        className={cn(
+          "absolute inset-0 -z-0 translate-y-full transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0",
+          variant === "primary" && "bg-bone",
+          variant === "ghost" && "bg-paper",
+          variant === "coral" && "bg-coral-deep",
+          variant === "red" && "bg-[#c9392a]",
+        )}
+      />
+      <span className="relative z-10 flex items-center gap-2">{children as ReactNode}</span>
     </motion.button>
   );
 }
@@ -153,7 +186,7 @@ export function Marquee({
             key={`${item}-${i}`}
             className="flex shrink-0 items-center gap-6 px-6 text-sm text-bone/60"
           >
-            <span className="size-1 rounded-full bg-paper" />
+            <span className="size-1 rounded-full bg-coral" />
             {item}
           </span>
         ))}
@@ -269,5 +302,165 @@ export function SectionHeading({
 }
 
 export function Accent({ children }: { children: ReactNode }) {
-  return <em className="font-normal italic text-paper/70">{children}</em>;
+  return <em className="font-normal italic text-coral">{children}</em>;
+}
+
+/* ---------------- Announcement Bar ---------------- */
+export function AnnouncementBar() {
+  const [visible, setVisible] = useState(true);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (visible && barRef.current) {
+      const h = barRef.current.offsetHeight;
+      document.documentElement.style.setProperty("--announcement-h", `${h}px`);
+    } else {
+      document.documentElement.style.setProperty("--announcement-h", "0px");
+    }
+    return () => {
+      document.documentElement.style.setProperty("--announcement-h", "0px");
+    };
+  }, [visible]);
+
+  if (!visible) return null;
+
+  return (
+    <motion.div
+      ref={barRef}
+      initial={{ y: -40 }}
+      animate={{ y: 0 }}
+      className="sticky top-0 z-[60] flex items-center justify-center gap-3 bg-gradient-to-r from-coral to-coral-deep px-4 py-2.5 text-center text-xs sm:text-sm text-white"
+    >
+      <span>🎉</span>
+      <span className="font-medium">
+        1:1 Mentorship Admissions are Open — Start Anytime!{" "}
+        <Link
+          to="/contact"
+          className="underline underline-offset-2 hover:no-underline font-semibold"
+        >
+          Book a free demo →
+        </Link>
+      </span>
+      <button
+        onClick={() => setVisible(false)}
+        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+        aria-label="Close announcement"
+      >
+        <X className="size-3.5" />
+      </button>
+    </motion.div>
+  );
+}
+
+/* ---------------- Floating WhatsApp Button ---------------- */
+export function FloatingWhatsApp({ href }: { href: string }) {
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with DesignPhoenix admissions on WhatsApp +91 8220779312"
+      title="Chat on WhatsApp: +91 8220779312"
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ delay: 1.5, duration: 0.4, ease: "easeOut" }}
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-[#25D366] px-5 py-3.5 text-white shadow-xl shadow-[#25D366]/30 wa-pulse hover:shadow-2xl hover:shadow-[#25D366]/40 transition-shadow duration-300"
+      data-cursor="hover"
+    >
+      <MessageCircle className="size-5" />
+      <span className="text-sm font-medium hidden sm:inline">Chat with us</span>
+    </motion.a>
+  );
+}
+
+/* ---------------- Stat Card (for stats bar) ---------------- */
+export function StatCard({
+  value,
+  suffix,
+  label,
+  delay = 0,
+}: {
+  value: number;
+  suffix: string;
+  label: string;
+  delay?: number;
+}) {
+  return (
+    <Reveal delay={delay} className="flex flex-col items-center text-center px-4">
+      <p className="display text-4xl md:text-5xl text-coral font-medium">
+        <CountUp value={value} suffix={suffix} />
+      </p>
+      <p className="mt-2 text-xs sm:text-sm text-bone/60 font-medium tracking-wide">{label}</p>
+    </Reveal>
+  );
+}
+
+/* ---------------- FAQ Accordion ---------------- */
+export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <div className="divide-y divide-line rounded-2xl border border-line bg-white overflow-hidden shadow-sm">
+      {items.map((item, i) => (
+        <div key={i}>
+          <button
+            onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-sm font-medium text-paper hover:bg-ink-2/50 transition-colors"
+            data-cursor="hover"
+          >
+            <span>{item.q}</span>
+            {openIndex === i ? (
+              <ChevronUp className="size-4 text-coral shrink-0" />
+            ) : (
+              <ChevronDown className="size-4 text-bone/40 shrink-0" />
+            )}
+          </button>
+          <AnimatePresence>
+            {openIndex === i && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className="overflow-hidden"
+              >
+                <p className="px-6 pb-5 text-sm leading-relaxed text-bone/60">{item.a}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------- Track Tabs (program category switcher) ---------------- */
+export function TrackTabs({
+  tracks,
+  active,
+  onSelect,
+}: {
+  tracks: string[];
+  active: string;
+  onSelect: (track: string) => void;
+}) {
+  return (
+    <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-ink-2 p-1.5 border border-line">
+      {tracks.map((t) => (
+        <button
+          key={t}
+          onClick={() => onSelect(t)}
+          data-cursor="hover"
+          className={cn(
+            "relative shrink-0 rounded-full px-5 py-2.5 text-xs font-medium transition-all duration-300",
+            active === t
+              ? "bg-coral text-white shadow-md shadow-coral/20"
+              : "text-bone/60 hover:text-paper hover:bg-white/60",
+          )}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
 }

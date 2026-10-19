@@ -4,15 +4,18 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { motion, AnimatePresence } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { SiteNav } from "@/components/site/nav";
 import { SiteFooter } from "@/components/site/footer";
-import { StudioCursor } from "@/components/site/primitives";
+import { StudioCursor, AnnouncementBar, FloatingWhatsApp } from "@/components/site/primitives";
+import { STUDIO } from "@/lib/site-data";
 
 function NotFoundComponent() {
   return (
@@ -83,12 +86,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "A studio-run academy for ten creative crafts — animation, VFX, CAD, UI/UX and more.",
+          "India's Leading Creative Arts & AVGC Academy. 18 creative disciplines — animation, VFX, CAD, UI/UX, game dev, fashion, and more. 98% placement rate.",
       },
       { name: "author", content: "DesignPhoenix" },
       { property: "og:site_name", content: "DesignPhoenix" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "/logo.png" },
+      { name: "twitter:image", content: "/logo.png" },
+      {
+        name: "robots",
+        content: "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+      },
     ],
     links: [
       {
@@ -99,9 +107,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,15 +136,29 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const routerState = useRouterState();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="grain min-h-screen bg-ink">
+      <div className="grain min-h-screen flex flex-col bg-ink">
         <StudioCursor />
+        <AnnouncementBar />
         <SiteNav />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={routerState.location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="flex-1 flex flex-col"
+          >
+            <Outlet />
+          </motion.main>
+        </AnimatePresence>
         <SiteFooter />
+        <FloatingWhatsApp href={STUDIO.whatsapp} />
       </div>
     </QueryClientProvider>
   );

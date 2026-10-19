@@ -1,18 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { STUDIO, values, timeline } from "@/lib/site-data";
-import { SiteNav } from "@/components/site/nav";
-import { SectionHeading, Eyebrow } from "@/components/site/primitives";
+import { STUDIO, values, timeline, accreditations, stats } from "@/lib/site-data";
+import { SectionHeading, Eyebrow, Accent, Reveal, StatCard } from "@/components/site/primitives";
+import { Shield, Users, Sparkles, Briefcase, GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About the Studio — DesignPhoenix" },
+      { title: "About Us — DesignPhoenix Creative Arts Academy" },
       {
         name: "description",
-        content: "A working animation and design studio that teaches on its own floor.",
+        content:
+          "India's Leading Creative Arts & AVGC Academy. ISO 9001:2015 Certified, NSDC Approved. Building creative careers since 2020.",
       },
-      { property: "og:title", content: "About the Studio — DesignPhoenix" },
-      { property: "og:description", content: "A working studio that teaches on its own floor." },
+      { property: "og:title", content: "About Us — DesignPhoenix Academy" },
+      {
+        property: "og:description",
+        content: "India's Leading Creative Arts Academy. Building creative careers since 2020.",
+      },
     ],
   }),
   component: AboutPage,
@@ -20,34 +24,128 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <div className="min-h-screen bg-ink">
-      <SiteNav />
-      <main className="mx-auto max-w-[1000px] px-5 pb-24 pt-36 md:px-10">
-        <Eyebrow tone="sage">Studio</Eyebrow>
-        <SectionHeading className="mt-4">{STUDIO.name}</SectionHeading>
-        <p className="mt-5 max-w-2xl text-lg text-bone/70">
-          {STUDIO.tagline}. We teach in the same rooms we ship client work from — critique happens
-          over the shoulder, not over a forum thread.
-        </p>
+    <main className="pt-24 md:pt-28">
+      {/* Hero */}
+      <section className="mx-auto max-w-[1400px] px-5 pb-16 pt-8 md:px-10">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div>
+            <Reveal>
+              <Eyebrow tone="warm" className="mb-4">
+                About Us
+              </Eyebrow>
+              <SectionHeading className="max-w-2xl">
+                Building Creative <Accent>Careers Since 2020</Accent>
+              </SectionHeading>
+              <p className="mt-6 max-w-2xl text-lg text-bone/65 font-light leading-relaxed">
+                {STUDIO.tagline}. We teach in the same rooms we ship client work from — critique
+                happens over the shoulder, not over a forum thread. Eighteen creative disciplines,
+                fifty mentors, and a relentless focus on portfolio-ready output.
+              </p>
+            </Reveal>
 
-        <ul className="mt-14 grid gap-6 md:grid-cols-2">
-          {values.map((v) => (
-            <li key={v.title} className="hairline rounded-lg p-6">
-              <p className="text-lg text-paper">{v.title}</p>
-              <p className="mt-2 text-sm text-bone/60">{v.body}</p>
-            </li>
-          ))}
-        </ul>
+            {/* Trust badges */}
+            <Reveal delay={100}>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {accreditations.map((a) => (
+                  <span
+                    key={a.abbr}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-coral/8 border border-coral/15 px-4 py-2 text-xs font-medium text-coral"
+                  >
+                    <Shield className="size-3.5" />
+                    {a.name}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+          </div>
 
-        <ol className="mt-16 space-y-5 border-l border-line pl-6">
-          {timeline.map((t) => (
-            <li key={t.year}>
-              <p className="eyebrow text-warm">{t.year}</p>
-              <p className="mt-1 text-sm text-bone/70">{t.event}</p>
-            </li>
+          <Reveal delay={150} className="shrink-0 flex items-center justify-center">
+            <div className="relative size-32 md:size-44 rounded-full p-4 border border-line bg-white shadow-xl shadow-black/5 flex items-center justify-center">
+              <img src={STUDIO.logo} alt={STUDIO.name} className="size-full object-contain" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-line bg-ink-2 py-12">
+        <div className="mx-auto max-w-[1400px] grid grid-cols-2 md:grid-cols-5 gap-8 px-5 md:px-10">
+          {stats.map((s, i) => (
+            <StatCard
+              key={s.label}
+              value={s.value}
+              suffix={s.suffix}
+              label={s.label}
+              delay={i * 80}
+            />
           ))}
-        </ol>
-      </main>
-    </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10">
+        <Reveal>
+          <Eyebrow tone="warm" className="mb-4">
+            What Sets Us Apart
+          </Eyebrow>
+          <SectionHeading className="mb-12">
+            Our <Accent>Core Values</Accent>
+          </SectionHeading>
+        </Reveal>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {values.map((v, i) => {
+            const icons = [Briefcase, Users, GraduationCap, Sparkles, Shield];
+            const Icon = icons[i] || Briefcase;
+            return (
+              <Reveal key={v.title} delay={i * 80}>
+                <div className="flex gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm hover:shadow-lg hover:border-coral/20 transition-all duration-300">
+                  <div className="flex items-center justify-center size-12 rounded-xl bg-coral/8 text-coral shrink-0">
+                    <Icon className="size-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-base font-semibold text-paper">{v.title}</h4>
+                    <p className="mt-2 text-sm text-bone/55 leading-relaxed">{v.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="mx-auto max-w-[800px] px-5 pb-24 md:px-10">
+        <Reveal>
+          <Eyebrow tone="warm" className="mb-4">
+            Our Journey
+          </Eyebrow>
+          <SectionHeading className="mb-12">
+            The <Accent>DesignPhoenix</Accent> Story
+          </SectionHeading>
+        </Reveal>
+
+        <div className="relative">
+          {/* Vertical line */}
+          <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-coral via-coral/30 to-transparent" />
+
+          <ol className="space-y-8">
+            {timeline.map((t, i) => (
+              <Reveal key={t.year} delay={i * 80}>
+                <li className="relative flex gap-6 pl-4">
+                  <div className="relative z-10 flex items-center justify-center size-5 rounded-full bg-coral shrink-0 mt-1">
+                    <div className="size-2 rounded-full bg-white" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-coral">{t.year}</p>
+                    <p className="mt-1 text-sm text-bone/65 leading-relaxed">{t.event}</p>
+                  </div>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </main>
   );
 }
