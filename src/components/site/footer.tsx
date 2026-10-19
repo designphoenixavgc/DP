@@ -183,6 +183,10 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/30 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {STUDIO.name}. All rights reserved.
+            <span className="mt-1 block text-[10px] text-white/25">
+              Hero animation clip: Big Buck Bunny © Blender Foundation (peach.blender.org), CC BY
+              3.0. Stock footage via Pexels.
+            </span>
           </p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-white/60 transition-colors">

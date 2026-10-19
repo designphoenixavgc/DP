@@ -36,7 +36,7 @@ import {
 } from "@/lib/site-data";
 import { CountUp, PillLink, FAQAccordion } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
-import { HeroVideoReel } from "@/components/site/hero-video-reel";
+import { HeroBackgroundVideo } from "@/components/site/hero-background-video";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -125,6 +125,12 @@ function Index() {
           HERO — 1:1 Creative Arts & AVGC Academy
          ========================================================================= */}
       <section className="relative isolate flex min-h-[calc(100svh-var(--announcement-h,0px))] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#141211] via-[#0E0D0C] to-[#0A0908] text-white">
+        {/* Background reel: VFX, animation, editing and designing clips, crossfading */}
+        <HeroBackgroundVideo />
+        {/* Darken the left side so the copy stays readable over any frame */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/50 lg:via-black/60 lg:to-black/25" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
+
         {/* Ambient atmospheric studio lighting */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(255,90,31,0.14),transparent_70%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(91,110,99,0.1),transparent_50%)]" />
@@ -272,16 +278,6 @@ function Index() {
                 </div>
               </motion.div>
             </div>
-
-            {/* Right Column: Hero Cinema Video Showcase Reel */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 xl:col-span-7 w-full"
-            >
-              <HeroVideoReel />
-            </motion.div>
           </div>
         </div>
       </section>
