@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   useRouterState,
   HeadContent,
@@ -77,7 +76,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -135,31 +134,28 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const routerState = useRouterState();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <div className="grain min-h-screen flex flex-col bg-ink">
-        <StudioCursor />
-        <AnnouncementBar />
-        <SiteNav />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <AnimatePresence mode="wait">
-          <motion.main
-            key={routerState.location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 flex flex-col"
-          >
-            <Outlet />
-          </motion.main>
-        </AnimatePresence>
-        <SiteFooter />
-        <FloatingWhatsApp href={STUDIO.whatsapp} />
-      </div>
-    </QueryClientProvider>
+    <div className="grain min-h-screen flex flex-col bg-ink">
+      <StudioCursor />
+      <AnnouncementBar />
+      <SiteNav />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <AnimatePresence mode="wait">
+        <motion.main
+          key={routerState.location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="flex-1 flex flex-col"
+        >
+          <Outlet />
+        </motion.main>
+      </AnimatePresence>
+      <SiteFooter />
+      <FloatingWhatsApp href={STUDIO.whatsapp} />
+    </div>
   );
 }

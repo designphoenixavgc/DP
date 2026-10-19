@@ -14,8 +14,6 @@ import {
   Minimize2,
   SkipForward,
   SkipBack,
-  Layers,
-  CheckCircle2,
 } from "lucide-react";
 
 import portVfx from "@/assets/portfolio/port-vfx.webp";
@@ -122,11 +120,9 @@ export function HeroVideoReel({ className }: { className?: string }) {
   const [progress, setProgress] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isTheater, setIsTheater] = useState(false);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const currentClip = HERO_CLIPS[currentIndex] ?? HERO_CLIPS[0]!;
   const IconComponent = categoryIcons[currentClip.category] ?? Sparkles;
@@ -135,14 +131,12 @@ export function HeroVideoReel({ className }: { className?: string }) {
   const handleNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % HERO_CLIPS.length);
     setProgress(0);
-    setIsVideoLoaded(false);
   }, []);
 
   // Jump to previous video
   const handlePrev = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + HERO_CLIPS.length) % HERO_CLIPS.length);
     setProgress(0);
-    setIsVideoLoaded(false);
   }, []);
 
   // Select specific clip
@@ -150,7 +144,6 @@ export function HeroVideoReel({ className }: { className?: string }) {
     if (index === currentIndex) return;
     setCurrentIndex(index);
     setProgress(0);
-    setIsVideoLoaded(false);
   };
 
   // Toggle play / pause
@@ -365,7 +358,6 @@ export function HeroVideoReel({ className }: { className?: string }) {
             autoPlay
             loop
             preload="metadata"
-            onLoadedData={() => setIsVideoLoaded(true)}
             onEnded={handleNext}
             onClick={togglePlay}
             className="size-full object-cover transition-opacity duration-500 cursor-pointer"
@@ -541,9 +533,7 @@ export function HeroVideoReel({ className }: { className?: string }) {
                 {currentClip.courseName}
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-white/70 leading-relaxed">
-              {currentClip.subtitle}
-            </p>
+            <p className="mt-0.5 text-xs text-white/70 leading-relaxed">{currentClip.subtitle}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-1">
@@ -574,7 +564,11 @@ export function HeroVideoReel({ className }: { className?: string }) {
                 className="grid size-7 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
                 title={isPlaying ? "Pause" : "Play"}
               >
-                {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5 fill-white" />}
+                {isPlaying ? (
+                  <Pause className="size-3.5" />
+                ) : (
+                  <Play className="size-3.5 fill-white" />
+                )}
               </button>
               <button
                 onClick={handleNext}
@@ -628,9 +622,7 @@ export function HeroVideoReel({ className }: { className?: string }) {
                   <IconComponent className="size-3.5" />
                   {currentClip.category}
                 </span>
-                <span className="font-cine text-xl font-bold text-white">
-                  {currentClip.title}
-                </span>
+                <span className="font-cine text-xl font-bold text-white">{currentClip.title}</span>
               </div>
 
               <div className="flex items-center gap-3">
@@ -669,10 +661,7 @@ export function HeroVideoReel({ className }: { className?: string }) {
                 <p className="font-semibold text-white">{currentClip.subtitle}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {currentClip.tools.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded bg-white/10 px-2 py-0.5 text-xs text-white/80"
-                    >
+                    <span key={t} className="rounded bg-white/10 px-2 py-0.5 text-xs text-white/80">
                       {t}
                     </span>
                   ))}

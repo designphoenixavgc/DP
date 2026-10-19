@@ -1,4 +1,3 @@
-import studioCritique from "@/assets/studio-critique.webp";
 import logo from "@/assets/logo.webp";
 
 // Course Banner Assets
@@ -94,23 +93,19 @@ import projMktgSkincareAds from "@/assets/portfolio/projects/proj-mktg-skincare-
 import projMktgSeoRankings from "@/assets/portfolio/projects/proj-mktg-seo-rankings.webp";
 import projMktgProductLaunch from "@/assets/portfolio/projects/proj-mktg-product-launch.webp";
 
-import projMultiPodcastAudio from "@/assets/portfolio/port-multimedia.webp";
 import projMultiMuseumGuide from "@/assets/portfolio/projects/proj-multi-museum-guide.webp";
 import projMultiFestSocial from "@/assets/portfolio/projects/proj-multi-fest-social.webp";
 
-import projArchModernVilla from "@/assets/portfolio/port-archviz.webp";
 import projArchOfficeAtrium from "@/assets/portfolio/projects/proj-arch-office-atrium.webp";
 import projArchBrickLoft from "@/assets/portfolio/projects/proj-arch-brick-loft.webp";
 
 import projFashionStreetwear from "@/assets/portfolio/projects/proj-fashion-streetwear.webp";
-import projFashionKurta from "@/assets/portfolio/port-fashion.webp";
 import projFashionEveningGown from "@/assets/portfolio/projects/proj-fashion-evening-gown.webp";
 
 import projProdGamingMouse from "@/assets/portfolio/projects/proj-prod-gaming-mouse.webp";
 import projProdSmartKettle from "@/assets/portfolio/projects/proj-prod-smart-kettle.webp";
 import projProdBikeHelmet from "@/assets/portfolio/projects/proj-prod-bike-helmet.webp";
 
-import projArvrJewelTryon from "@/assets/portfolio/port-arvr.webp";
 import projArvrMachineRepair from "@/assets/portfolio/projects/proj-arvr-machine-repair.webp";
 import projArvrOceanRealm from "@/assets/portfolio/projects/proj-arvr-ocean-realm.webp";
 
@@ -134,10 +129,8 @@ export const STUDIO = {
   },
 };
 
-export const images = {
-  logo,
-  studioCritique,
-};
+const STANDARD_CERTIFICATION =
+  "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support";
 
 export type Track =
   | "Creative Design"
@@ -324,7 +317,7 @@ export const courses: Course[] = [
         "Deep Compositing & ACES",
         "Houdini Pyro & RBD Simulation",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -463,7 +456,7 @@ export const courses: Course[] = [
         "Facial Rigging & Lip Sync",
         "Mocap Retargeting & Layering",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -602,7 +595,7 @@ export const courses: Course[] = [
         "Behavior Trees & AI Navigation",
         "Network Replication & GAS",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -741,7 +734,7 @@ export const courses: Course[] = [
         "Anatomy & Micro-Detailing",
         "Real-Time Marmoset Rendering",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -880,7 +873,7 @@ export const courses: Course[] = [
         "MetaHuman & LiveLink Facial Capture",
         "Niagara Particle FX",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1019,7 +1012,7 @@ export const courses: Course[] = [
         "Interactive Micro-Interactions",
         "Framer No-Code Development",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1157,7 +1150,7 @@ export const courses: Course[] = [
         "Print Pre-Press & Dielines",
         "AI Visual Generation (Midjourney)",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1296,7 +1289,7 @@ export const courses: Course[] = [
         "Color Grading & Node Architecture",
         "Audio Post & Sound Design",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1435,7 +1428,7 @@ export const courses: Course[] = [
         "Redshift PBR Rendering & Multipass Comp",
         "Kinetic Typography & Audio Sync",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1574,7 +1567,7 @@ export const courses: Course[] = [
         "Actor Blocking & Shot Design",
         "On-Set DIT & Color Science",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1713,7 +1706,7 @@ export const courses: Course[] = [
         "Photoshop Frequency Separation & D&B",
         "Lightroom Color Science",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1852,7 +1845,7 @@ export const courses: Course[] = [
         "Casting Tolerances & Metal Shrinkage",
         "3D Wax Printing & CAM Preparation",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -1990,7 +1983,7 @@ export const courses: Course[] = [
         "Google Analytics 4 & Tag Manager",
         "Marketing Automation & AI Copy",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -2129,7 +2122,7 @@ export const courses: Course[] = [
         "Audio Engineering & Podcast Production",
         "Generative AI Multimedia Pipelines",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -2268,7 +2261,7 @@ export const courses: Course[] = [
         "Spatial UI & Ergonomics",
         "Mobile Performance & Lighting Bakes",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -2407,7 +2400,7 @@ export const courses: Course[] = [
         "Photorealistic Material & IES Lighting Setup",
         "Photoshop Architectural Retouching",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -2546,7 +2539,7 @@ export const courses: Course[] = [
         "Adobe Illustrator Fashion Flats",
         "Manufacturing Spec Pack Creation",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
   {
@@ -2685,7 +2678,7 @@ export const courses: Course[] = [
         "Design for Injection Molding & DFM",
         "Functional Prototyping & 3D Printing",
       ],
-      certification: "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support",
+      certification: STANDARD_CERTIFICATION,
     },
   },
 ];
@@ -2778,12 +2771,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Animation & VFX",
     coverImage: portAnimation,
     tagline: "Fun character movements, animal walks, and cartoon action scenes.",
-    overview: "Check out real 3D animation projects made by our students. They learn how to bring characters to life, animate believable body movements, and make characters talk naturally with personal 1-on-1 mentor guidance.",
+    overview:
+      "Check out real 3D animation projects made by our students. They learn how to bring characters to life, animate believable body movements, and make characters talk naturally with personal 1-on-1 mentor guidance.",
     tools: ["Maya", "Blender", "ZBrush"],
     studentWorksCount: 3,
     featuredStudent: "Ananya Rao",
-    featuredQuote: "Getting one-on-one help from my mentor made my character motion look completely natural. That helped me land a job right after my course.",
-    keySkills: ["Character Body Movement", "Facial Expressions & Lip Sync", "Animal & Walk Cycles", "Smooth Motion Timing", "Camera Angles & Scene Setup"],
+    featuredQuote:
+      "Getting one-on-one help from my mentor made my character motion look completely natural. That helped me land a job right after my course.",
+    keySkills: [
+      "Character Body Movement",
+      "Facial Expressions & Lip Sync",
+      "Animal & Walk Cycles",
+      "Smooth Motion Timing",
+      "Camera Angles & Scene Setup",
+    ],
     studentWorks: [
       {
         title: "Heavy Box Lift — Character Acting",
@@ -2791,7 +2792,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Placed at Technicolor",
         image: projAnimHeavyBox,
         tools: ["Maya", "Arnold"],
-        description: "A short animation showing a character trying hard to lift a heavy box, with realistic body weight and facial reactions.",
+        description:
+          "A short animation showing a character trying hard to lift a heavy box, with realistic body weight and facial reactions.",
         highlight: "Natural character motion and expressive facial reactions",
       },
       {
@@ -2800,7 +2802,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Placed at Maya Digital",
         image: projAnimRunningDog,
         tools: ["Maya", "ZBrush"],
-        description: "Realistic run cycle of a four-legged animal showing how muscles and paws move smoothly with speed.",
+        description:
+          "Realistic run cycle of a four-legged animal showing how muscles and paws move smoothly with speed.",
         highlight: "Believable balance and realistic animal running rhythm",
       },
       {
@@ -2809,7 +2812,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Studio Freelance",
         image: projAnimComicActing,
         tools: ["Blender"],
-        description: "Fun, energetic cartoon animation with expressive mouth shapes, quick hand gestures, and lively poses.",
+        description:
+          "Fun, energetic cartoon animation with expressive mouth shapes, quick hand gestures, and lively poses.",
         highlight: "Snappy cartoon timing and clear facial expressions",
       },
     ],
@@ -2823,12 +2827,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Animation & VFX",
     coverImage: portVfx,
     tagline: "Movie explosions, green screen cleanup, and adding 3D effects to live video.",
-    overview: "See how students add exciting Hollywood-style visual effects to real videos. They learn to remove green screens, add realistic smoke and fire, and blend 3D objects seamlessly into movie clips.",
+    overview:
+      "See how students add exciting Hollywood-style visual effects to real videos. They learn to remove green screens, add realistic smoke and fire, and blend 3D objects seamlessly into movie clips.",
     tools: ["Nuke", "After Effects", "Houdini", "Mocha"],
     studentWorksCount: 3,
     featuredStudent: "Farhan Qureshi",
-    featuredQuote: "I took a simple phone video and added realistic debris and smoke. That project helped me land interviews at major VFX studios.",
-    keySkills: ["Green Screen Background Removal", "Movie Explosions, Fire & Smoke", "Putting 3D Objects in Real Video", "Removing Wires & Background Objects", "Color & Lighting Matching"],
+    featuredQuote:
+      "I took a simple phone video and added realistic debris and smoke. That project helped me land interviews at major VFX studios.",
+    keySkills: [
+      "Green Screen Background Removal",
+      "Movie Explosions, Fire & Smoke",
+      "Putting 3D Objects in Real Video",
+      "Removing Wires & Background Objects",
+      "Color & Lighting Matching",
+    ],
     studentWorks: [
       {
         title: "Rooftop Damage — Building Collapse",
@@ -2836,7 +2848,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Placed at DNEG",
         image: projVfxRooftopCollapse,
         tools: ["Nuke", "Houdini"],
-        description: "Real phone video enhanced with falling building bricks, realistic dust clouds, and cinematic movie lighting.",
+        description:
+          "Real phone video enhanced with falling building bricks, realistic dust clouds, and cinematic movie lighting.",
         highlight: "Realistic dust and debris blended smoothly into video",
       },
       {
@@ -2845,7 +2858,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Placed at MPC",
         image: projVfxEnergyShield,
         tools: ["Houdini", "Nuke"],
-        description: "A glowing futuristic forcefield that deflects attacks with flying sparks and light glowing on the actor's face.",
+        description:
+          "A glowing futuristic forcefield that deflects attacks with flying sparks and light glowing on the actor's face.",
         highlight: "Bright light reflections that match the real actors",
       },
       {
@@ -2854,7 +2868,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Rotomaker Studio",
         image: projVfxAncientTemple,
         tools: ["Nuke", "Photoshop"],
-        description: "Replaced modern city streets behind actors with majestic ancient stone temples and removed safety wires.",
+        description:
+          "Replaced modern city streets behind actors with majestic ancient stone temples and removed safety wires.",
         highlight: "Clean background replacement with sharp natural edges",
       },
     ],
@@ -2868,12 +2883,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Gaming & Immersive",
     coverImage: portGameDev,
     tagline: "Playable video games, fun levels, and smooth player controls in Unity and Unreal.",
-    overview: "Playable video games built from scratch by our students. They learn how to program player controls, build exciting levels, create enemy behaviors, and launch games you can actually play.",
+    overview:
+      "Playable video games built from scratch by our students. They learn how to program player controls, build exciting levels, create enemy behaviors, and launch games you can actually play.",
     tools: ["Unity", "Unreal Engine", "C#", "Blender"],
     studentWorksCount: 3,
     featuredStudent: "Sana Fernandes",
-    featuredQuote: "Building a playable stealth game from scratch and publishing it online gave me proof of skills that game studios loved.",
-    keySkills: ["Player Movement & Controls", "Fun Level Layouts & Traps", "Enemy Logic & Boss Fights", "Sound Effects & Screen Shake", "Game Testing & Publishing"],
+    featuredQuote:
+      "Building a playable stealth game from scratch and publishing it online gave me proof of skills that game studios loved.",
+    keySkills: [
+      "Player Movement & Controls",
+      "Fun Level Layouts & Traps",
+      "Enemy Logic & Boss Fights",
+      "Sound Effects & Screen Shake",
+      "Game Testing & Publishing",
+    ],
     studentWorks: [
       {
         title: "Night Security — Sneak Past Guards",
@@ -2881,7 +2904,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "2,300+ itch.io plays",
         image: projGameStealthSecurity,
         tools: ["Unity", "C#"],
-        description: "A tense stealth game where the player sneaks through dark rooms, hides behind boxes, and avoids guard flashlight beams.",
+        description:
+          "A tense stealth game where the player sneaks through dark rooms, hides behind boxes, and avoids guard flashlight beams.",
         highlight: "Smart enemy guards that react to player footsteps",
       },
       {
@@ -2890,7 +2914,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Placed at Ubisoft India",
         image: projGameDungeonBoss,
         tools: ["Unreal Engine", "Blueprints"],
-        description: "Third-person action game featuring sword combos, dodge rolling to avoid attacks, and a giant boss with multiple attack moves.",
+        description:
+          "Third-person action game featuring sword combos, dodge rolling to avoid attacks, and a giant boss with multiple attack moves.",
         highlight: "Responsive sword strikes and smooth dodge roll controls",
       },
       {
@@ -2899,7 +2924,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Indie Game Developer",
         image: projGameTropicalIsland,
         tools: ["Unity", "Blender"],
-        description: "Relaxing adventure game where players explore sunny islands, climb rocky cliffs, and swim in clear water.",
+        description:
+          "Relaxing adventure game where players explore sunny islands, climb rocky cliffs, and swim in clear water.",
         highlight: "Smooth climbing mechanics and colorful day-night sky",
       },
     ],
@@ -2913,12 +2939,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Creative Design",
     coverImage: portModeling3d,
     tagline: "3D vehicles, weapons, game props, and realistic surface textures.",
-    overview: "See detailed 3D models made by our students for video games and films. They learn clean 3D shapes, digital clay sculpting, realistic paint and rust textures, and game-engine preparation.",
+    overview:
+      "See detailed 3D models made by our students for video games and films. They learn clean 3D shapes, digital clay sculpting, realistic paint and rust textures, and game-engine preparation.",
     tools: ["Maya", "ZBrush", "Substance Painter", "Blender"],
     studentWorksCount: 3,
     featuredStudent: "Manish Sharma",
-    featuredQuote: "Learning how to build clean 3D models without weird creases or dents helped me get hired by a top gaming studio.",
-    keySkills: ["Clean 3D Model Building", "Digital Clay Sculpting", "Realistic Paint, Rust & Leather Textures", "Low-Polygon Game Models", "Detail & Lighting Baking"],
+    featuredQuote:
+      "Learning how to build clean 3D models without weird creases or dents helped me get hired by a top gaming studio.",
+    keySkills: [
+      "Clean 3D Model Building",
+      "Digital Clay Sculpting",
+      "Realistic Paint, Rust & Leather Textures",
+      "Low-Polygon Game Models",
+      "Detail & Lighting Baking",
+    ],
     studentWorks: [
       {
         title: "Flying Combat Drone — Sci-Fi Model",
@@ -2926,7 +2960,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Placed at Rockstar Games",
         image: projModelCombatDrone,
         tools: ["Maya", "Substance Painter"],
-        description: "Futuristic military drone with moving thrusters, sleek metal panels, and glowing cockpit sensors ready for game engines.",
+        description:
+          "Futuristic military drone with moving thrusters, sleek metal panels, and glowing cockpit sensors ready for game engines.",
         highlight: "Clean curved surfaces with zero polygon stretching",
       },
       {
@@ -2935,7 +2970,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Freelance 3D Artist",
         image: projModelRustyGenerator,
         tools: ["ZBrush", "Substance Painter"],
-        description: "Detailed post-apocalyptic machine prop showing peeled yellow paint, weathered rust, and dirty rubber cables.",
+        description:
+          "Detailed post-apocalyptic machine prop showing peeled yellow paint, weathered rust, and dirty rubber cables.",
         highlight: "Realistic peeling paint and weathered rust details",
       },
       {
@@ -2944,7 +2980,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Character Artist @ Dhruva",
         image: projModelMythicalBeast,
         tools: ["ZBrush", "Photoshop"],
-        description: "Detailed 3D sculpture of a mythical creature with realistic skin pores, curved horns, and muscular anatomy.",
+        description:
+          "Detailed 3D sculpture of a mythical creature with realistic skin pores, curved horns, and muscular anatomy.",
         highlight: "Lifelike skin folds, horns, and facial details",
       },
     ],
@@ -2958,12 +2995,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Emerging Technology",
     coverImage: portUnreal,
     tagline: "Realistic 3D environments, natural lighting, and cinematic game cutscenes.",
-    overview: "Step into interactive 3D worlds created in Unreal Engine 5. Students learn to build large environments, set up natural sunlight and shadows, and create cinematic movie camera shots in real time.",
+    overview:
+      "Step into interactive 3D worlds created in Unreal Engine 5. Students learn to build large environments, set up natural sunlight and shadows, and create cinematic movie camera shots in real time.",
     tools: ["Unreal Engine 5", "Blueprints", "Quixel", "Substance"],
     studentWorksCount: 3,
     featuredStudent: "Devendra Singh",
-    featuredQuote: "Creating movie-quality 3D scenes that run smoothly in real time opened up incredible job opportunities for me.",
-    keySkills: ["Natural Sunlight & Room Lighting", "Building Realistic 3D Worlds", "Rain, Fire & Smoke Effects", "Cinematic Camera Paths", "Smooth Real-Time Performance"],
+    featuredQuote:
+      "Creating movie-quality 3D scenes that run smoothly in real time opened up incredible job opportunities for me.",
+    keySkills: [
+      "Natural Sunlight & Room Lighting",
+      "Building Realistic 3D Worlds",
+      "Rain, Fire & Smoke Effects",
+      "Cinematic Camera Paths",
+      "Smooth Real-Time Performance",
+    ],
     studentWorks: [
       {
         title: "Neon Rain Alley — Cyberpunk Scene",
@@ -2971,7 +3016,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Virtual Production Artist",
         image: projUnrealNeonAlley,
         tools: ["Unreal Engine 5", "Quixel"],
-        description: "Realistic wet city street with neon signs reflecting in rain puddles, soft fog, and smooth real-time performance.",
+        description:
+          "Realistic wet city street with neon signs reflecting in rain puddles, soft fog, and smooth real-time performance.",
         highlight: "Real-time wet puddle reflections and neon glow",
       },
       {
@@ -2980,7 +3026,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "ArchViz Specialist",
         image: projUnrealLuxuryApt,
         tools: ["Unreal Engine 5", "Blueprints"],
-        description: "Interactive apartment walkthrough where viewers can click to change floor tiles, turn lamps on and off, and explore rooms.",
+        description:
+          "Interactive apartment walkthrough where viewers can click to change floor tiles, turn lamps on and off, and explore rooms.",
         highlight: "Click to change furniture materials and wall colors",
       },
       {
@@ -2989,7 +3036,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Technical Artist @ EA",
         image: projUnrealAlienForest,
         tools: ["Unreal Engine 5", "Niagara"],
-        description: "Mystical night forest with glowing blue plants, floating spores, and grass that bends when the player walks through it.",
+        description:
+          "Mystical night forest with glowing blue plants, floating spores, and grass that bends when the player walks through it.",
         highlight: "Gentle floating spore particles and glowing flora",
       },
     ],
@@ -3003,12 +3051,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Creative Design",
     coverImage: portUiUx,
     tagline: "Clean mobile apps, simple website layouts, and clickable prototypes in Figma.",
-    overview: "Explore user-friendly digital products created by our students. From finding user needs and drawing quick wireframes to designing beautiful Figma screens and clickable app previews.",
+    overview:
+      "Explore user-friendly digital products created by our students. From finding user needs and drawing quick wireframes to designing beautiful Figma screens and clickable app previews.",
     tools: ["Figma", "FigJam", "Framer", "Protopie"],
     studentWorksCount: 3,
     featuredStudent: "Vikram Sethi",
-    featuredQuote: "Having an experienced designer review my app screens each week gave me the portfolio that helped me get hired at a top financial tech company.",
-    keySkills: ["Mobile App Screen Design", "Clear Menus & Navigation", "Clickable App Prototypes", "Clean Icons, Buttons & Colors", "User Testing & Feedback"],
+    featuredQuote:
+      "Having an experienced designer review my app screens each week gave me the portfolio that helped me get hired at a top financial tech company.",
+    keySkills: [
+      "Mobile App Screen Design",
+      "Clear Menus & Navigation",
+      "Clickable App Prototypes",
+      "Clean Icons, Buttons & Colors",
+      "User Testing & Feedback",
+    ],
     studentWorks: [
       {
         title: "EasyPay — Simple Money Transfer App",
@@ -3016,7 +3072,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Product Designer @ FinTech",
         image: projUiuxEasypay,
         tools: ["Figma", "Framer"],
-        description: "Money transfer app redesigned with big clear buttons and simple words so rural shopkeepers can send payments without errors.",
+        description:
+          "Money transfer app redesigned with big clear buttons and simple words so rural shopkeepers can send payments without errors.",
         highlight: "Clear step-by-step screens that anyone can use easily",
       },
       {
@@ -3025,7 +3082,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "UI Designer @ HealthPlus",
         image: projUiuxPulseHealth,
         tools: ["Figma"],
-        description: "Clean tablet dashboard for hospital nurses to see patient heart rates and alerts quickly without confusing clutter.",
+        description:
+          "Clean tablet dashboard for hospital nurses to see patient heart rates and alerts quickly without confusing clutter.",
         highlight: "High-contrast colors for emergency patient alerts",
       },
       {
@@ -3034,7 +3092,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "UX Consultant",
         image: projUiuxTravelbuddy,
         tools: ["Figma", "Framer"],
-        description: "Fun mobile app for friends planning a holiday together, voting on places to eat, and automatically splitting expenses.",
+        description:
+          "Fun mobile app for friends planning a holiday together, voting on places to eat, and automatically splitting expenses.",
         highlight: "Interactive screen preview with smooth tap animations",
       },
     ],
@@ -3048,12 +3107,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Creative Design",
     coverImage: portGraphic,
     tagline: "Brand logos, product packaging, posters, and print-ready designs.",
-    overview: "Eye-catching visual designs made for real companies. Students learn logo creation, color matching, product box and label packaging, and professional posters ready for print.",
+    overview:
+      "Eye-catching visual designs made for real companies. Students learn logo creation, color matching, product box and label packaging, and professional posters ready for print.",
     tools: ["Photoshop", "Illustrator", "InDesign"],
     studentWorksCount: 3,
     featuredStudent: "Imran Sheikh",
-    featuredQuote: "I created the full logo and packaging for an artisan food brand. The client loved it and printed it directly onto their product boxes.",
-    keySkills: ["Logo Design & Brand Guidelines", "Product Boxes & Label Packaging", "Posters, Banners & Flyers", "Easy-to-Read Fonts & Layouts", "Print-Ready File Preparation"],
+    featuredQuote:
+      "I created the full logo and packaging for an artisan food brand. The client loved it and printed it directly onto their product boxes.",
+    keySkills: [
+      "Logo Design & Brand Guidelines",
+      "Product Boxes & Label Packaging",
+      "Posters, Banners & Flyers",
+      "Easy-to-Read Fonts & Layouts",
+      "Print-Ready File Preparation",
+    ],
     studentWorks: [
       {
         title: "Aurora Goods — Complete Brand & Stationery Set",
@@ -3061,7 +3128,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Shipped 9 Products to Stores",
         image: projGraphicAuroraBrand,
         tools: ["Illustrator", "Photoshop"],
-        description: "Full brand look for a craft company including embossed gold logo, stationery paper, coffee cup labels, and luxury gift boxes.",
+        description:
+          "Full brand look for a craft company including embossed gold logo, stationery paper, coffee cup labels, and luxury gift boxes.",
         highlight: "Elegant gold foil logo and clean box packaging",
       },
       {
@@ -3070,7 +3138,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Brand Designer @ Studio 9",
         image: projGraphicBloomSkincare,
         tools: ["Illustrator", "Photoshop"],
-        description: "Minimalist brand identity with soft pastel labels and clean cardboard box designs for an organic beauty brand.",
+        description:
+          "Minimalist brand identity with soft pastel labels and clean cardboard box designs for an organic beauty brand.",
         highlight: "Complete 48-page brand guide with color palette and font rules",
       },
       {
@@ -3079,7 +3148,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Visual Design Lead",
         image: projGraphicMetroSigns,
         tools: ["InDesign", "Illustrator"],
-        description: "Redesigned city train map with distinct color lines and simple symbols so daily commuters can navigate stations with ease.",
+        description:
+          "Redesigned city train map with distinct color lines and simple symbols so daily commuters can navigate stations with ease.",
         highlight: "Simple color-coded signs that are clear from a distance",
       },
     ],
@@ -3093,12 +3163,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Film & Media",
     coverImage: portVideo,
     tagline: "Fast-paced YouTube cuts, commercials, color grading, and crisp sound effects.",
-    overview: "Watch engaging videos edited by our students. They learn story pacing, smooth cuts between scenes, cinematic color grading in DaVinci Resolve, and sound design that keeps viewers hooked.",
+    overview:
+      "Watch engaging videos edited by our students. They learn story pacing, smooth cuts between scenes, cinematic color grading in DaVinci Resolve, and sound design that keeps viewers hooked.",
     tools: ["Premiere Pro", "DaVinci Resolve", "After Effects", "Audition"],
     studentWorksCount: 3,
     featuredStudent: "Ritesh Patil",
-    featuredQuote: "Learning how to pace cuts and color grade scenes one-on-one transformed my videos. I now edit full-time for major creators.",
-    keySkills: ["Video Pacing & Rhythm", "Cinematic Color Correction", "Audio Cleanup & Sound Effects", "Social Media Reels & Shorts", "Multi-Camera Syncing"],
+    featuredQuote:
+      "Learning how to pace cuts and color grade scenes one-on-one transformed my videos. I now edit full-time for major creators.",
+    keySkills: [
+      "Video Pacing & Rhythm",
+      "Cinematic Color Correction",
+      "Audio Cleanup & Sound Effects",
+      "Social Media Reels & Shorts",
+      "Multi-Camera Syncing",
+    ],
     studentWorks: [
       {
         title: "Sports Runner — 60-Second High-Energy Ad",
@@ -3106,7 +3184,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Commercial Video Editor",
         image: projVideoSportsRunner,
         tools: ["Premiere Pro", "DaVinci Resolve"],
-        description: "Exciting sneaker commercial cut tightly to music beats, with energetic speed changes and punchy shoe impact sounds.",
+        description:
+          "Exciting sneaker commercial cut tightly to music beats, with energetic speed changes and punchy shoe impact sounds.",
         highlight: "Cuts synchronized perfectly to the music beat",
       },
       {
@@ -3115,7 +3194,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Documentary Colorist",
         image: projVideoMountainNature,
         tools: ["DaVinci Resolve Studio"],
-        description: "Peaceful travel film with cinematic warm colors, crisp nature sounds, and rich mountain sunset lighting.",
+        description:
+          "Peaceful travel film with cinematic warm colors, crisp nature sounds, and rich mountain sunset lighting.",
         highlight: "Warm cinematic movie colors with rich details",
       },
       {
@@ -3124,7 +3204,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Full-Time YouTube Editor",
         image: projVideoTechReview,
         tools: ["Premiere Pro", "After Effects"],
-        description: "Fast-moving YouTube gadget review with pop-up text cards, zoom-ins, and sound effects that keep viewers watching until the end.",
+        description:
+          "Fast-moving YouTube gadget review with pop-up text cards, zoom-ins, and sound effects that keep viewers watching until the end.",
         highlight: "High audience watch time with smooth visual popups",
       },
     ],
@@ -3138,12 +3219,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Animation & VFX",
     coverImage: portMotion,
     tagline: "Animated logo intros, moving titles, and colorful video graphics.",
-    overview: "Bring graphic designs to life with smooth motion. Students learn to animate text, create moving 3D logos in After Effects and Cinema 4D, and build animated promos for YouTube and TV.",
+    overview:
+      "Bring graphic designs to life with smooth motion. Students learn to animate text, create moving 3D logos in After Effects and Cinema 4D, and build animated promos for YouTube and TV.",
     tools: ["After Effects", "Cinema 4D", "Illustrator"],
     studentWorksCount: 3,
     featuredStudent: "Dhruv Pillai",
-    featuredQuote: "Making an animated intro package for a real film festival gave me a standout project that won me client contracts.",
-    keySkills: ["Moving Text & Titles", "Animated Logo Reveals", "3D Graphic Intros", "Social Media Motion Ads", "Music-Synced Animations"],
+    featuredQuote:
+      "Making an animated intro package for a real film festival gave me a standout project that won me client contracts.",
+    keySkills: [
+      "Moving Text & Titles",
+      "Animated Logo Reveals",
+      "3D Graphic Intros",
+      "Social Media Motion Ads",
+      "Music-Synced Animations",
+    ],
     studentWorks: [
       {
         title: "Orbit Film Fest — Animated Title & Logo Intro",
@@ -3151,7 +3240,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Motion Designer @ Studio Pulse",
         image: projMotionOrbitTitles,
         tools: ["After Effects", "Cinema 4D"],
-        description: "Complete moving graphics set for a film festival including spinning 3D logo, countdown clock, and event title banners.",
+        description:
+          "Complete moving graphics set for a film festival including spinning 3D logo, countdown clock, and event title banners.",
         highlight: "Smooth spinning 3D logo reveal with bright lights",
       },
       {
@@ -3160,7 +3250,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "SaaS Motion Specialist",
         image: projMotionFinsmartExpl,
         tools: ["After Effects", "Illustrator"],
-        description: "Friendly animated video with colorful 2D shapes that morph smoothly into coins and charts to explain savings.",
+        description:
+          "Friendly animated video with colorful 2D shapes that morph smoothly into coins and charts to explain savings.",
         highlight: "Shapes that morph smoothly into one another without cuts",
       },
       {
@@ -3169,7 +3260,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Broadcast Motion Artist",
         image: projMotionCyberShow,
         tools: ["Cinema 4D", "After Effects"],
-        description: "Futuristic opening title card featuring shiny metallic letters, soft fog, and rhythmic music beats.",
+        description:
+          "Futuristic opening title card featuring shiny metallic letters, soft fog, and rhythmic music beats.",
         highlight: "Reflective metallic 3D text synchronized to music",
       },
     ],
@@ -3183,12 +3275,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Film & Media",
     coverImage: portCinematography,
     tagline: "Short film scenes, dramatic movie lighting, and smooth camera movement.",
-    overview: "Experience visual storytelling through the lens. Students learn hands-on camera operation, 3-point movie lighting, guiding camera movement, and framing shots with real cinema equipment.",
+    overview:
+      "Experience visual storytelling through the lens. Students learn hands-on camera operation, 3-point movie lighting, guiding camera movement, and framing shots with real cinema equipment.",
     tools: ["Blackmagic Cameras", "DaVinci Resolve", "Movie Lights", "Gimbals"],
     studentWorksCount: 3,
     featuredStudent: "Ashwin Nambiar",
-    featuredQuote: "Understanding movie lighting ratios one-on-one helped my short film look like a big-budget movie on a small budget.",
-    keySkills: ["Dramatic Movie Lighting", "Camera Angles & Framing", "Smooth Gimbal & Dolly Movement", "Camera Settings & Focus", "Visual Storytelling"],
+    featuredQuote:
+      "Understanding movie lighting ratios one-on-one helped my short film look like a big-budget movie on a small budget.",
+    keySkills: [
+      "Dramatic Movie Lighting",
+      "Camera Angles & Framing",
+      "Smooth Gimbal & Dolly Movement",
+      "Camera Settings & Focus",
+      "Visual Storytelling",
+    ],
     studentWorks: [
       {
         title: "Golden Sunset — Emotional Drama Short",
@@ -3196,7 +3296,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Best Student Film Award",
         image: projCinemaGoldenSunset,
         tools: ["Cinema Camera", "DaVinci Resolve"],
-        description: "A touching 5-minute drama filmed outdoors during golden sunset with soft warm lighting and gentle camera glides.",
+        description:
+          "A touching 5-minute drama filmed outdoors during golden sunset with soft warm lighting and gentle camera glides.",
         highlight: "Warm natural sunset lighting with deep soft shadows",
       },
       {
@@ -3205,7 +3306,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Commercial Videographer",
         image: projCinemaFashionFilm,
         tools: ["Studio Lights", "Sony FX6"],
-        description: "Stylish clothing brand video using large soft diffused lights and slow-motion camera moves to show fabric texture.",
+        description:
+          "Stylish clothing brand video using large soft diffused lights and slow-motion camera moves to show fabric texture.",
         highlight: "Soft flattering lighting on actors with gentle slow motion",
       },
       {
@@ -3214,7 +3316,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Assistant Camera on Feature Film",
         image: projCinemaNightWalk,
         tools: ["Cinema Lenses", "Gimbal"],
-        description: "Atmospheric night scene filmed under streetlights, capturing glowing reflections and cinematic wide-angle flares.",
+        description:
+          "Atmospheric night scene filmed under streetlights, capturing glowing reflections and cinematic wide-angle flares.",
         highlight: "Clear night lighting using practical street lamps",
       },
     ],
@@ -3228,12 +3331,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Film & Media",
     coverImage: portPhotography,
     tagline: "Studio product photos, portrait shoots, clean lighting, and photo retouching.",
-    overview: "Take stunning commercial photos in our professional photo studio. Students learn how to use studio flash lights, photograph watches and perfumes, pose models, and polish photos in Photoshop.",
+    overview:
+      "Take stunning commercial photos in our professional photo studio. Students learn how to use studio flash lights, photograph watches and perfumes, pose models, and polish photos in Photoshop.",
     tools: ["Photoshop", "Lightroom", "Studio Lights", "DSLR/Mirrorless"],
     studentWorksCount: 3,
     featuredStudent: "Varun Kapoor",
-    featuredQuote: "The studio lighting setups I practiced one-on-one turned my hobby into paid photo shoots for real brands.",
-    keySkills: ["Studio Flash & Softbox Lights", "Product & Jewellery Photography", "Portrait & People Posing", "Photoshop Clean-Up & Retouching", "Camera Manual Settings"],
+    featuredQuote:
+      "The studio lighting setups I practiced one-on-one turned my hobby into paid photo shoots for real brands.",
+    keySkills: [
+      "Studio Flash & Softbox Lights",
+      "Product & Jewellery Photography",
+      "Portrait & People Posing",
+      "Photoshop Clean-Up & Retouching",
+      "Camera Manual Settings",
+    ],
     studentWorks: [
       {
         title: "Luxury Perfume — Studio Product Shoot",
@@ -3241,7 +3352,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Commercial Brand Photographer",
         image: projPhotoPerfumeBottle,
         tools: ["Studio Flashes", "Photoshop"],
-        description: "Sharp macro photograph of a glass perfume bottle on wet dark slate with crisp water droplets and clean glass reflections.",
+        description:
+          "Sharp macro photograph of a glass perfume bottle on wet dark slate with crisp water droplets and clean glass reflections.",
         highlight: "Crystal clear water drops and sharp glass bottle edges",
       },
       {
@@ -3250,7 +3362,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Magazine Feature",
         image: projPhotoHeritagePortrait,
         tools: ["Sony Camera", "Lightroom"],
-        description: "Heartwarming outdoor portrait series capturing local textile weavers at their handlooms in natural sunlight.",
+        description:
+          "Heartwarming outdoor portrait series capturing local textile weavers at their handlooms in natural sunlight.",
         highlight: "Warm gentle sunlight showing honest human expressions",
       },
       {
@@ -3259,7 +3372,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Food & Drink Photographer",
         image: projPhotoWaterSplash,
         tools: ["High-Speed Flash", "Photoshop"],
-        description: "High-speed photo freezing water droplets in mid-air around fresh fruit, captured in a fraction of a second.",
+        description:
+          "High-speed photo freezing water droplets in mid-air around fresh fruit, captured in a fraction of a second.",
         highlight: "Frozen water droplets captured in mid-air",
       },
     ],
@@ -3273,12 +3387,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Creative Design",
     coverImage: portJewellery,
     tagline: "3D gold rings, diamond necklace suites, and casting-ready jewelry files.",
-    overview: "Explore real 3D jewellery models built in MatrixGold and Rhino. Students learn how to place diamonds, calculate gold weight, design comfortable rings, and export 3D files for wax printing and casting.",
+    overview:
+      "Explore real 3D jewellery models built in MatrixGold and Rhino. Students learn how to place diamonds, calculate gold weight, design comfortable rings, and export 3D files for wax printing and casting.",
     tools: ["MatrixGold", "Rhino 3D", "KeyShot"],
     studentWorksCount: 3,
     featuredStudent: "Preeti Menon",
-    featuredQuote: "I designed a bridal necklace that was cast in real 18k gold for a client. My mentor taught me how to keep designs lightweight and strong.",
-    keySkills: ["3D Ring & Pendant Modeling", "Diamond & Gemstone Placement", "Gold & Silver Weight Calculation", "Realistic 3D Jewellery Renders", "3D Printing Files for Casting"],
+    featuredQuote:
+      "I designed a bridal necklace that was cast in real 18k gold for a client. My mentor taught me how to keep designs lightweight and strong.",
+    keySkills: [
+      "3D Ring & Pendant Modeling",
+      "Diamond & Gemstone Placement",
+      "Gold & Silver Weight Calculation",
+      "Realistic 3D Jewellery Renders",
+      "3D Printing Files for Casting",
+    ],
     studentWorks: [
       {
         title: "Bridal Suite — 18K Gold Necklace & Ring",
@@ -3286,7 +3408,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Manufactured for Real Client",
         image: projJewelGoldBridal,
         tools: ["MatrixGold", "KeyShot"],
-        description: "Traditional wedding necklace and ring set modeled with 3D diamond prongs and exact weight calculations for real gold casting.",
+        description:
+          "Traditional wedding necklace and ring set modeled with 3D diamond prongs and exact weight calculations for real gold casting.",
         highlight: "Lightweight design cast in real gold under target weight",
       },
       {
@@ -3295,7 +3418,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "CAD Designer @ Tanishq Partner",
         image: projJewelSolitaireRing,
         tools: ["MatrixGold", "KeyShot"],
-        description: "Classic engagement ring with a sparkling center diamond and small side stones, checked for 3D wax printing.",
+        description:
+          "Classic engagement ring with a sparkling center diamond and small side stones, checked for 3D wax printing.",
         highlight: "Exact stone fit with secure prongs ready for casting",
       },
       {
@@ -3304,7 +3428,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Luxury CAD Studio Lead",
         image: projJewelRoyalChoker,
         tools: ["Rhino 3D", "KeyShot"],
-        description: "Intricate necklace with moving link joints designed to bend comfortably around the neck without pinching.",
+        description:
+          "Intricate necklace with moving link joints designed to bend comfortably around the neck without pinching.",
         highlight: "Comfortable moving hinges that bend naturally on the neck",
       },
     ],
@@ -3318,12 +3443,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Marketing & Digital",
     coverImage: portMarketing,
     tagline: "Instagram & Facebook ads, Google ranking, sales funnels, and marketing growth.",
-    overview: "Real marketing campaigns planned and run by our students. They learn how to run profitable social media ads, rank business websites on Google, write persuasive ad posts, and generate customer leads.",
+    overview:
+      "Real marketing campaigns planned and run by our students. They learn how to run profitable social media ads, rank business websites on Google, write persuasive ad posts, and generate customer leads.",
     tools: ["Meta Ads Manager", "Google Analytics", "SEMrush", "Canva"],
     studentWorksCount: 3,
     featuredStudent: "Tarun Bhardwaj",
-    featuredQuote: "Managing real ad campaigns during my mentorship helped me learn what actually sells. That landed me a growth marketing job.",
-    keySkills: ["Instagram & Facebook Ads", "Google Ads & Keyword Ranking (SEO)", "Writing Persuasive Ad Headlines", "Lead Generation & Sign-Up Pages", "Tracking Website Visitors & Sales"],
+    featuredQuote:
+      "Managing real ad campaigns during my mentorship helped me learn what actually sells. That landed me a growth marketing job.",
+    keySkills: [
+      "Instagram & Facebook Ads",
+      "Google Ads & Keyword Ranking (SEO)",
+      "Writing Persuasive Ad Headlines",
+      "Lead Generation & Sign-Up Pages",
+      "Tracking Website Visitors & Sales",
+    ],
     studentWorks: [
       {
         title: "Online Skincare — 3.8x Sales Return on Ads",
@@ -3331,7 +3464,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Growth Marketer @ D2C Brand",
         image: projMktgSkincareAds,
         tools: ["Meta Ads", "Shopify"],
-        description: "Ran social media ad campaigns testing different video hooks, generating 3.8 times the ad spend in online store sales.",
+        description:
+          "Ran social media ad campaigns testing different video hooks, generating 3.8 times the ad spend in online store sales.",
         highlight: "Generated 3.8x sales returns on money spent on ads",
       },
       {
@@ -3340,7 +3474,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "SEO Specialist @ Tech Agency",
         image: projMktgSeoRankings,
         tools: ["SEMrush", "Google Search"],
-        description: "Rewrote website articles and improved keywords to help a local company appear on Page 1 of Google searches.",
+        description:
+          "Rewrote website articles and improved keywords to help a local company appear on Page 1 of Google searches.",
         highlight: "14 customer search terms reached the top of Google",
       },
       {
@@ -3349,7 +3484,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Marketing Consultant",
         image: projMktgProductLaunch,
         tools: ["Canva", "Meta Ads"],
-        description: "Social media countdown posts and simple sign-up page that gathered 1,200 interested buyers before product launch.",
+        description:
+          "Social media countdown posts and simple sign-up page that gathered 1,200 interested buyers before product launch.",
         highlight: "1,200 excited customers joined the waiting list",
       },
     ],
@@ -3363,20 +3499,29 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Marketing & Digital",
     coverImage: portMultimedia,
     tagline: "Podcast audio, short video reels, poster designs, and social media kits.",
-    overview: "All-in-one creative media projects created by our students. They learn how to record and edit podcast audio, make fast-paced video reels, design banners, and create complete packages for online creators.",
+    overview:
+      "All-in-one creative media projects created by our students. They learn how to record and edit podcast audio, make fast-paced video reels, design banners, and create complete packages for online creators.",
     tools: ["Premiere Pro", "Audition", "Photoshop", "Illustrator"],
     studentWorksCount: 3,
     featuredStudent: "Ritika Sen",
-    featuredQuote: "Being able to handle audio, video, and graphic design made me the go-to creator for marketing agencies.",
-    keySkills: ["Podcast Audio Recording & Editing", "Short Video Reels for Instagram/YouTube", "Social Media Posters & Thumbnails", "Clean Sound Mixing & Music", "All-in-One Content Packages"],
+    featuredQuote:
+      "Being able to handle audio, video, and graphic design made me the go-to creator for marketing agencies.",
+    keySkills: [
+      "Podcast Audio Recording & Editing",
+      "Short Video Reels for Instagram/YouTube",
+      "Social Media Posters & Thumbnails",
+      "Clean Sound Mixing & Music",
+      "All-in-One Content Packages",
+    ],
     studentWorks: [
       {
         title: "Tech Podcast — Complete Audio & Cover Pack",
         student: "Ritika Sen",
         placement: "Multimedia Producer @ MediaNet",
-        image: projMultiPodcastAudio,
+        image: portMultimedia,
         tools: ["Audition", "Premiere", "Photoshop"],
-        description: "Full audio cleanup, intro theme music, video teaser clips, and square cover art for a 10-episode tech podcast series.",
+        description:
+          "Full audio cleanup, intro theme music, video teaser clips, and square cover art for a 10-episode tech podcast series.",
         highlight: "Clear vocal audio with matching video clips and cover art",
       },
       {
@@ -3385,7 +3530,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Creative Technologist",
         image: projMultiMuseumGuide,
         tools: ["Figma", "After Effects"],
-        description: "Simple touch-screen guide for museum visitors with clickable photos, voice narration, and animated folk art.",
+        description:
+          "Simple touch-screen guide for museum visitors with clickable photos, voice narration, and animated folk art.",
         highlight: "Easy touch controls with voiceover and animated pictures",
       },
       {
@@ -3394,7 +3540,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Social Media Lead",
         image: projMultiFestSocial,
         tools: ["Premiere Pro", "Illustrator"],
-        description: "Complete festival media pack including countdown reels, event posters, wristband badges, and winner announcement cards.",
+        description:
+          "Complete festival media pack including countdown reels, event posters, wristband badges, and winner announcement cards.",
         highlight: "Over 350,000 views across student social accounts",
       },
     ],
@@ -3408,20 +3555,29 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Emerging Technology",
     coverImage: portArVr,
     tagline: "VR headset apps, virtual 3D showrooms, and phone augmented reality games.",
-    overview: "Step into virtual reality. Students build interactive 3D apps for VR headsets and phones, design natural hand-tracking controls, and create 3D virtual rooms that run smoothly.",
+    overview:
+      "Step into virtual reality. Students build interactive 3D apps for VR headsets and phones, design natural hand-tracking controls, and create 3D virtual rooms that run smoothly.",
     tools: ["Unity", "Meta XR", "Blender"],
     studentWorksCount: 3,
     featuredStudent: "Rhea Kulkarni",
-    featuredQuote: "My VR showroom app where people can try on jewellery with their own hands is now used as a live sales demo by a retailer.",
-    keySkills: ["VR Headset App Development", "Hand-Tracking & Virtual Touch", "Phone Augmented Reality (AR)", "Smooth 3D Performance & FPS", "3D Menu Design"],
+    featuredQuote:
+      "My VR showroom app where people can try on jewellery with their own hands is now used as a live sales demo by a retailer.",
+    keySkills: [
+      "VR Headset App Development",
+      "Hand-Tracking & Virtual Touch",
+      "Phone Augmented Reality (AR)",
+      "Smooth 3D Performance & FPS",
+      "3D Menu Design",
+    ],
     studentWorks: [
       {
         title: "Virtual Jewellery Store — Hand Try-On in VR",
         student: "Rhea Kulkarni",
         placement: "Live Retail Sales Demo",
-        image: projArvrJewelTryon,
+        image: portArVr,
         tools: ["Unity", "Meta XR", "Blender"],
-        description: "A VR headset app where shoppers can pick up 3D rings and see them on virtual hands using their real fingers without controllers.",
+        description:
+          "A VR headset app where shoppers can pick up 3D rings and see them on virtual hands using their real fingers without controllers.",
         highlight: "Smooth 90 frames per second on Meta Quest headset",
       },
       {
@@ -3430,7 +3586,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Enterprise XR Developer",
         image: projArvrMachineRepair,
         tools: ["Unity", "Blender"],
-        description: "Mobile phone app that points at machine parts and shows 3D floating arrows to teach workers how to fix equipment.",
+        description:
+          "Mobile phone app that points at machine parts and shows 3D floating arrows to teach workers how to fix equipment.",
         highlight: "Floating 3D guidance arrows that stay locked on machines",
       },
       {
@@ -3439,7 +3596,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Spatial 3D Designer",
         image: projArvrOceanRealm,
         tools: ["Blender", "Unity"],
-        description: "A calming virtual beach space with gentle ocean waves and peaceful sounds you can open on any VR headset or phone.",
+        description:
+          "A calming virtual beach space with gentle ocean waves and peaceful sounds you can open on any VR headset or phone.",
         highlight: "Opens instantly in any browser without downloading apps",
       },
     ],
@@ -3453,20 +3611,29 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Architecture & Visualization",
     coverImage: portArchViz,
     tagline: "Realistic 3D house renders, modern interiors, and 360-degree room tours.",
-    overview: "Turn 2D floor plans into realistic 3D homes and buildings. Students learn 3D room modeling, realistic sunlight and cozy lamps, natural materials like wood and marble, and 360 virtual room tours.",
+    overview:
+      "Turn 2D floor plans into realistic 3D homes and buildings. Students learn 3D room modeling, realistic sunlight and cozy lamps, natural materials like wood and marble, and 360 virtual room tours.",
     tools: ["3ds Max", "Corona Renderer", "V-Ray", "Photoshop"],
     studentWorksCount: 3,
     featuredStudent: "Harish Reddy",
-    featuredQuote: "Learning how sunlight interacts with indoor rooms helped me deliver renders that architects and homeowners love.",
-    keySkills: ["3D House & Building Modeling", "Natural Sunlight & Warm Lamps", "Realistic Wood, Marble & Glass", "360 Virtual Room Tours", "Floor Plan to 3D Building"],
+    featuredQuote:
+      "Learning how sunlight interacts with indoor rooms helped me deliver renders that architects and homeowners love.",
+    keySkills: [
+      "3D House & Building Modeling",
+      "Natural Sunlight & Warm Lamps",
+      "Realistic Wood, Marble & Glass",
+      "360 Virtual Room Tours",
+      "Floor Plan to 3D Building",
+    ],
     studentWorks: [
       {
         title: "Modern Sunlit Villa — Day & Evening 3D Views",
         student: "Harish Reddy",
         placement: "Senior 3D Artist @ Studio Arc",
-        image: projArchModernVilla,
+        image: portArchViz,
         tools: ["3ds Max", "Corona", "Photoshop"],
-        description: "Photorealistic luxury home showing sunlight streaming through large glass windows, garden trees, and warm evening patio lamps.",
+        description:
+          "Photorealistic luxury home showing sunlight streaming through large glass windows, garden trees, and warm evening patio lamps.",
         highlight: "Natural sunbeams and cozy evening lighting",
       },
       {
@@ -3475,7 +3642,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "3D Visualizer @ RSP Architects",
         image: projArchOfficeAtrium,
         tools: ["3ds Max", "V-Ray", "Photoshop"],
-        description: "Spacious office entrance lobby with smooth concrete floors, vertical wooden slats, and realistic indoor plants.",
+        description:
+          "Spacious office entrance lobby with smooth concrete floors, vertical wooden slats, and realistic indoor plants.",
         highlight: "Balanced indoor light showing wood and stone textures",
       },
       {
@@ -3484,7 +3652,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Freelance Visualizer",
         image: projArchBrickLoft,
         tools: ["3ds Max", "Corona"],
-        description: "Warm apartment design with red brick walls and large windows, arranged into an interactive 360-degree room tour.",
+        description:
+          "Warm apartment design with red brick walls and large windows, arranged into an interactive 360-degree room tour.",
         highlight: "Interactive 360-degree views you can turn around to look at",
       },
     ],
@@ -3498,12 +3667,20 @@ export const domainPortfolios: DomainPortfolio[] = [
     track: "Creative Design",
     coverImage: portFashion,
     tagline: "3D virtual clothes, modern outfits, realistic cloth folds, and fashion patterns.",
-    overview: "Design modern clothing collections in CLO 3D. Students learn to draw real tailoring patterns, simulate how fabrics fold and move, and present 3D runway fashion on virtual models.",
+    overview:
+      "Design modern clothing collections in CLO 3D. Students learn to draw real tailoring patterns, simulate how fabrics fold and move, and present 3D runway fashion on virtual models.",
     tools: ["CLO 3D", "Photoshop", "Illustrator"],
     studentWorksCount: 3,
     featuredStudent: "Radhika Bose",
-    featuredQuote: "Creating clothes in 3D let me experiment with shapes without wasting real cloth, which helped me get hired as a digital apparel designer.",
-    keySkills: ["3D Digital Clothing Simulation", "Sewing & Tailoring Pattern Drafting", "Fabric Folds & Movement Physics", "Virtual Runway Lighting", "Production Measurement Sheets"],
+    featuredQuote:
+      "Creating clothes in 3D let me experiment with shapes without wasting real cloth, which helped me get hired as a digital apparel designer.",
+    keySkills: [
+      "3D Digital Clothing Simulation",
+      "Sewing & Tailoring Pattern Drafting",
+      "Fabric Folds & Movement Physics",
+      "Virtual Runway Lighting",
+      "Production Measurement Sheets",
+    ],
     studentWorks: [
       {
         title: "Urban Streetwear — 3D Waterproof Jacket & Pants",
@@ -3511,16 +3688,18 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "3D Apparel Designer @ FashionTech",
         image: projFashionStreetwear,
         tools: ["CLO 3D", "Photoshop"],
-        description: "Four-outfit digital streetwear capsule featuring realistic nylon jacket folds, zipper pockets, and layered modern hoodies.",
+        description:
+          "Four-outfit digital streetwear capsule featuring realistic nylon jacket folds, zipper pockets, and layered modern hoodies.",
         highlight: "Realistic fabric folds and moving cloth layers",
       },
       {
         title: "Zero-Waste Kurta — Sustainable Tailoring",
         student: "Ananya Deshmukh",
         placement: "Sustainable Label Founder",
-        image: projFashionKurta,
+        image: portFashion,
         tools: ["CLO 3D", "Illustrator"],
-        description: "Modern Indian everyday outfit planned so that cutting the cloth leaves zero leftover fabric scraps.",
+        description:
+          "Modern Indian everyday outfit planned so that cutting the cloth leaves zero leftover fabric scraps.",
         highlight: "Smart pattern cutting that eliminates cloth wastage",
       },
       {
@@ -3529,7 +3708,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Couture Design Assistant",
         image: projFashionEveningGown,
         tools: ["CLO 3D", "Photoshop"],
-        description: "Graceful full-length formal gown made with thin layered silk fabric that flows naturally when the virtual model walks.",
+        description:
+          "Graceful full-length formal gown made with thin layered silk fabric that flows naturally when the virtual model walks.",
         highlight: "Soft silk fabric that drapes and floats with movement",
       },
     ],
@@ -3542,13 +3722,22 @@ export const domainPortfolios: DomainPortfolio[] = [
     courseSlug: "product-industrial-design",
     track: "Creative Design",
     coverImage: portProduct,
-    tagline: "3D gadget designs, comfortable grips, consumer electronics, and factory-ready models.",
-    overview: "Design physical everyday products people love to hold. Students learn comfortable hand grips, quick sketch ideation, 3D CAD modeling, choosing plastic and metal colors, and preparing models for manufacturing.",
+    tagline:
+      "3D gadget designs, comfortable grips, consumer electronics, and factory-ready models.",
+    overview:
+      "Design physical everyday products people love to hold. Students learn comfortable hand grips, quick sketch ideation, 3D CAD modeling, choosing plastic and metal colors, and preparing models for manufacturing.",
     tools: ["SolidWorks", "Rhino 3D", "KeyShot"],
     studentWorksCount: 3,
     featuredStudent: "Suraj Verma",
-    featuredQuote: "My mentor taught me how to shape products so they feel great in hands and can be easily made in factories.",
-    keySkills: ["3D Product CAD Modeling", "Comfortable Hand Grips & Shapes", "Colors, Materials & Surface Finishes", "Photorealistic Product Renders", "Factory Manufacturing Checks"],
+    featuredQuote:
+      "My mentor taught me how to shape products so they feel great in hands and can be easily made in factories.",
+    keySkills: [
+      "3D Product CAD Modeling",
+      "Comfortable Hand Grips & Shapes",
+      "Colors, Materials & Surface Finishes",
+      "Photorealistic Product Renders",
+      "Factory Manufacturing Checks",
+    ],
     studentWorks: [
       {
         title: "AeroGrip — Lightweight Wireless Gaming Mouse",
@@ -3556,7 +3745,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Hardware Industrial Designer",
         image: projProdGamingMouse,
         tools: ["Rhino", "KeyShot"],
-        description: "Ultra-comfortable 58-gram computer mouse shaped to fit the palm naturally, with non-slip side grips and smooth glides.",
+        description:
+          "Ultra-comfortable 58-gram computer mouse shaped to fit the palm naturally, with non-slip side grips and smooth glides.",
         highlight: "Comfortable curved shape tested to fit any hand size",
       },
       {
@@ -3565,7 +3755,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Consumer Products Studio",
         image: projProdSmartKettle,
         tools: ["SolidWorks", "KeyShot"],
-        description: "Minimalist kitchen electric kettle with a comfortable pour handle and an easy-to-read round temperature dial.",
+        description:
+          "Minimalist kitchen electric kettle with a comfortable pour handle and an easy-to-read round temperature dial.",
         highlight: "Balanced handle for easy, steady pouring",
       },
       {
@@ -3574,7 +3765,8 @@ export const domainPortfolios: DomainPortfolio[] = [
         placement: "Mobility Design Specialist",
         image: projProdBikeHelmet,
         tools: ["Rhino", "KeyShot"],
-        description: "Sleek aerodynamic bicycle helmet with breathable air vents and a rechargeable rear safety light built right in.",
+        description:
+          "Sleek aerodynamic bicycle helmet with breathable air vents and a rechargeable rear safety light built right in.",
         highlight: "Lightweight safety foam with cool air vents",
       },
     ],
@@ -3998,32 +4190,38 @@ export const painPoints = [
   {
     icon: "Repeat",
     title: "Stuck in endless tutorial loops?",
-    description: "Watching endless passive videos without structured feedback leaves your craft unfocused and your progress stalled.",
+    description:
+      "Watching endless passive videos without structured feedback leaves your craft unfocused and your progress stalled.",
   },
   {
     icon: "Layers",
     title: "No real-world studio portfolio?",
-    description: "Generic tutorial copies get ignored by hiring leads. You need production-grade, client-ready case studies to stand out.",
+    description:
+      "Generic tutorial copies get ignored by hiring leads. You need production-grade, client-ready case studies to stand out.",
   },
   {
     icon: "Compass",
     title: "Confused about where to start?",
-    description: "Overwhelmed by too many tools and conflicting advice. Get a personalized roadmap tailored to your specific creative goals.",
+    description:
+      "Overwhelmed by too many tools and conflicting advice. Get a personalized roadmap tailored to your specific creative goals.",
   },
   {
     icon: "UserCheck",
     title: "Lost in crowded classrooms?",
-    description: "Batch lectures leave zero room for individual questions. Get dedicated 1-on-1 live screen-share reviews from active studio leads.",
+    description:
+      "Batch lectures leave zero room for individual questions. Get dedicated 1-on-1 live screen-share reviews from active studio leads.",
   },
   {
     icon: "Cpu",
     title: "Struggling with complex pipelines?",
-    description: "Master modern production tools — Unreal Engine 5, Maya, Blender, Figma, Nuke, Houdini, Premiere Pro, and Generative AI.",
+    description:
+      "Master modern production tools — Unreal Engine 5, Maya, Blender, Figma, Nuke, Houdini, Premiere Pro, and Generative AI.",
   },
   {
     icon: "TrendingUp",
     title: "Unsure how to land studio roles?",
-    description: "From showreel curation and resume tuning to mock studio interviews, get 100% personalized career placement acceleration.",
+    description:
+      "From showreel curation and resume tuning to mock studio interviews, get 100% personalized career placement acceleration.",
   },
 ];
 
@@ -4048,26 +4246,49 @@ export const curriculumHighlights = [
   {
     module: "Week 01 - 04 : Module 01",
     title: "Creative Foundations & Visual Grammar",
-    description: "Master composition, visual hierarchy, lighting principles, anatomy, color theory, and industry design thinking backwards from client briefs.",
-    topics: ["Design Thinking & Problem Deconstruction", "Anatomy, Form, Composition & Light", "Visual Hierarchy & Storyboarding", "Deconstructing Commercial Studio Standards"],
+    description:
+      "Master composition, visual hierarchy, lighting principles, anatomy, color theory, and industry design thinking backwards from client briefs.",
+    topics: [
+      "Design Thinking & Problem Deconstruction",
+      "Anatomy, Form, Composition & Light",
+      "Visual Hierarchy & Storyboarding",
+      "Deconstructing Commercial Studio Standards",
+    ],
   },
   {
     module: "Week 05 - 12 : Module 02",
     title: "Mastering Studio-Grade Tool Pipelines",
-    description: "Dive deep into industry software with 1:1 live hands-on workflows — Figma, Maya, Blender, Unreal Engine 5, Nuke, Houdini, and Substance Painter.",
-    topics: ["Complete Tool Architecture & Shortcuts", "Non-Destructive Workflows & Node Pipelines", "Asset Creation, Shading & Multi-Pass Rendering", "Real-Time Optimization & Engine Integration"],
+    description:
+      "Dive deep into industry software with 1:1 live hands-on workflows — Figma, Maya, Blender, Unreal Engine 5, Nuke, Houdini, and Substance Painter.",
+    topics: [
+      "Complete Tool Architecture & Shortcuts",
+      "Non-Destructive Workflows & Node Pipelines",
+      "Asset Creation, Shading & Multi-Pass Rendering",
+      "Real-Time Optimization & Engine Integration",
+    ],
   },
   {
     module: "Week 13 - 20 : Module 03",
     title: "Live Client Projects & Complex Productions",
-    description: "Execute simulated agency and studio briefs with real-world constraints, iterative client reviews, and direct 1:1 mentor art direction.",
-    topics: ["Real-World Production Scenarios", "Cross-Disciplinary Team Integration", "Advanced Problem Solving & Edge Cases", "Quality Benchmarking Against Global Studios"],
+    description:
+      "Execute simulated agency and studio briefs with real-world constraints, iterative client reviews, and direct 1:1 mentor art direction.",
+    topics: [
+      "Real-World Production Scenarios",
+      "Cross-Disciplinary Team Integration",
+      "Advanced Problem Solving & Edge Cases",
+      "Quality Benchmarking Against Global Studios",
+    ],
   },
   {
     module: "Week 21 - 24 : Module 04",
     title: "Portfolio Showreel & Placement Launchpad",
-    description: "Refine and package your signature case studies, build an interactive showreel, pass mock studio technical interviews, and negotiate offers.",
-    topics: ["1:1 Showreel / Portfolio Art Direction", "Studio Technical Test Preparation", "Resume & LinkedIn Recruiter Optimization", "Mock Interviews & Salary Negotiation"],
+    description:
+      "Refine and package your signature case studies, build an interactive showreel, pass mock studio technical interviews, and negotiate offers.",
+    topics: [
+      "1:1 Showreel / Portfolio Art Direction",
+      "Studio Technical Test Preparation",
+      "Resume & LinkedIn Recruiter Optimization",
+      "Mock Interviews & Salary Negotiation",
+    ],
   },
 ];
-

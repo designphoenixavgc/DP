@@ -119,7 +119,9 @@ const BasicPillLink = forwardRef<
             variant === "red" && "bg-coral-deep",
           )}
         />
-        <span className="relative z-10 flex items-center justify-center gap-2">{children as ReactNode}</span>
+        <span className="relative z-10 flex items-center justify-center gap-2">
+          {children as ReactNode}
+        </span>
       </a>
     </motion.div>
   );
@@ -429,37 +431,6 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
             )}
           </AnimatePresence>
         </div>
-      ))}
-    </div>
-  );
-}
-
-/* ---------------- Track Tabs (program category switcher) ---------------- */
-export function TrackTabs({
-  tracks,
-  active,
-  onSelect,
-}: {
-  tracks: string[];
-  active: string;
-  onSelect: (track: string) => void;
-}) {
-  return (
-    <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-ink-2 p-1.5 border border-line">
-      {tracks.map((t) => (
-        <button
-          key={t}
-          onClick={() => onSelect(t)}
-          data-cursor="hover"
-          className={cn(
-            "relative shrink-0 rounded-full px-5 py-2.5 text-xs font-medium transition-all duration-300",
-            active === t
-              ? "bg-coral text-white shadow-md shadow-coral/20"
-              : "text-bone/60 hover:text-paper hover:bg-white/60",
-          )}
-        >
-          {t}
-        </button>
       ))}
     </div>
   );
