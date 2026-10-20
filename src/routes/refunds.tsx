@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PolicyPage } from "@/components/site/policy-page";
-import { STUDIO } from "@/lib/site-data";
+import { STUDIO } from "@/lib/studio";
 
 // DRAFT — deliberately sets no refund rules of its own. Add your actual refund terms
 // (eligibility window, deductions, processing time) once they're approved.

@@ -13,16 +13,22 @@ import {
   Download,
   UserCheck,
 } from "lucide-react";
-import { caseStudies, courses } from "@/lib/site-data";
+import type { Course } from "@/lib/site-data";
 import { Accent, Eyebrow, PillLink, Reveal, SectionHeading } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 
 export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }) => {
+  // Course content is loaded on demand so it stays out of the main bundle.
+  loader: async ({ params }) => {
+    const { courses, caseStudies } = await import("@/lib/site-data");
     const course = courses.find((c) => c.slug === params.slug);
     if (!course) throw notFound();
-    return { course };
+    const slugPrefix = course.slug.split("-")[0] ?? course.slug;
+    const related = caseStudies.filter(
+      (c) => c.courseSlug === course.slug || (slugPrefix && c.courseSlug.includes(slugPrefix)),
+    );
+    return { course: course as Course, related };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
@@ -37,7 +43,7 @@ export const Route = createFileRoute("/services/$slug")({
         { property: "og:title", content: `${course.name} 1:1 Mentorship — ${course.duration}` },
         { property: "og:description", content: course.promise },
         { property: "og:type", content: "article" },
-        { property: "og:url", url },
+        { property: "og:url", content: url },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -46,11 +52,7 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function CoursePage() {
-  const { course } = Route.useLoaderData();
-  const slugPrefix = course.slug.split("-")[0] ?? course.slug;
-  const related = caseStudies.filter(
-    (c) => c.courseSlug === course.slug || (slugPrefix && c.courseSlug.includes(slugPrefix)),
-  );
+  const { course, related } = Route.useLoaderData();
 
   const [activeSplit, setActiveSplit] = useState<"split1" | "split2">("split1");
   const currentSplit = course.splits ? course.splits[activeSplit] : null;

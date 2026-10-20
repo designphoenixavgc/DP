@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
-import { STUDIO, courses } from "@/lib/site-data";
+import { STUDIO, courseCatalog as courses } from "@/lib/studio";
 import { PillLink } from "./primitives";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
@@ -71,7 +71,7 @@ export function SiteNav() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         style={{ top: "var(--announcement-h, 0px)" }}
         className={cn(
-          "fixed inset-x-0 z-50 mx-auto hidden items-center gap-8 border-b border-line bg-white/80 px-8 py-3.5 backdrop-blur-2xl shadow-[0_4px_24px_rgba(0,0,0,0.04)] lg:flex transition-all duration-300",
+          "fixed inset-x-0 z-50 mx-auto hidden items-center gap-8 border-b border-line bg-white/80 px-8 py-3.5 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.04)] lg:flex transition-all duration-300",
           condensed && "shadow-[0_4px_32px_rgba(0,0,0,0.08)]",
         )}
       >
@@ -186,7 +186,7 @@ export function SiteNav() {
       {/* Mobile nav header */}
       <header
         style={{ top: "var(--announcement-h, 0px)" }}
-        className="fixed inset-x-0 z-50 flex h-16 items-center justify-between border-b border-line bg-white/90 px-5 backdrop-blur-2xl shadow-sm lg:hidden"
+        className="fixed inset-x-0 z-50 flex h-16 items-center justify-between border-b border-line bg-white/90 px-5 backdrop-blur-md shadow-sm lg:hidden"
       >
         <Link
           to="/"

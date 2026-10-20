@@ -1,10 +1,11 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowUpRight, UserCheck, CheckCircle2, ChevronLeft, Quote } from "lucide-react";
-import { domainPortfolios, courses, legacySlugAliases, DomainPortfolio } from "@/lib/site-data";
 import { Accent, Eyebrow, PillLink, Reveal, SectionHeading } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/portfolio/$slug")({
-  loader: ({ params }) => {
+  // Portfolio content is loaded on demand so it stays out of the main bundle.
+  loader: async ({ params }) => {
+    const { domainPortfolios, courses, legacySlugAliases } = await import("@/lib/site-data");
     // Resolve slug or legacy alias
     const targetSlug = legacySlugAliases[params.slug] || params.slug;
     const domain = domainPortfolios.find(
@@ -12,13 +13,14 @@ export const Route = createFileRoute("/portfolio/$slug")({
     );
 
     if (!domain) throw notFound();
-    return { domain };
+    const course = courses.find((c) => c.slug === domain.courseSlug) ?? null;
+    return { domain, course };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Portfolio not found" }, { name: "robots", content: "noindex" }] };
     }
-    const { domain } = loaderData as { domain: DomainPortfolio };
+    const { domain } = loaderData;
     const url = `https://designphoenixavgc.netlify.app/portfolio/${params.slug}`;
     return {
       meta: [
@@ -36,7 +38,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
           content: domain.tagline,
         },
         { property: "og:type", content: "website" },
-        { property: "og:url", url },
+        { property: "og:url", content: url },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -45,8 +47,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
 });
 
 function DomainPortfolioPage() {
-  const { domain } = Route.useLoaderData() as { domain: DomainPortfolio };
-  const course = courses.find((c) => c.slug === domain.courseSlug);
+  const { domain, course } = Route.useLoaderData();
 
   return (
     <main className="pt-24 md:pt-28 bg-ink">

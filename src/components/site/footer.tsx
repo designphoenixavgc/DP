@@ -11,7 +11,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useState } from "react";
-import { courses, STUDIO, accreditations } from "@/lib/site-data";
+import { courseCatalog as courses, STUDIO, accreditations } from "@/lib/studio";
 import { checkEmail } from "@/lib/validation";
 
 export function SiteFooter() {

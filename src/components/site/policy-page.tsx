@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { STUDIO } from "@/lib/site-data";
+import { STUDIO } from "@/lib/studio";
 
 export type PolicySection = { heading: string; body: ReactNode };
 

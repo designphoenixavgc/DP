@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { courses, STUDIO } from "@/lib/site-data";
+import { STUDIO } from "@/lib/studio";
 
 /**
  * Printable syllabus for one course. This page is the source of the downloadable
@@ -7,7 +7,8 @@ import { courses, STUDIO } from "@/lib/site-data";
  * `node scripts/build-syllabus-pdfs.mjs` whenever course content changes.
  */
 export const Route = createFileRoute("/syllabus/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { courses } = await import("@/lib/site-data");
     const course = courses.find((c) => c.slug === params.slug);
     if (!course) throw notFound();
     return { course };

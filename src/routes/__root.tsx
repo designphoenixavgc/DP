@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { SiteNav } from "@/components/site/nav";
 import { SiteFooter } from "@/components/site/footer";
 import { StudioCursor, AnnouncementBar, FloatingWhatsApp } from "@/components/site/primitives";
-import { STUDIO } from "@/lib/site-data";
+import { STUDIO } from "@/lib/studio";
 
 function NotFoundComponent() {
   return (

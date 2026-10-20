@@ -1,4 +1,8 @@
-import logo from "@/assets/logo.webp";
+import { STUDIO, accreditations, tracks, catalogEntry, type Track } from "./studio";
+
+// Contact details, accreditations and the course catalog live in ./studio so the site shell
+// (nav, footer, layout) can use them without loading all of the content below.
+export { STUDIO, accreditations, tracks, type Track };
 
 // Course Banner Assets
 import imgVfx from "@/assets/courses/vfx-visual-effects.webp";
@@ -109,36 +113,8 @@ import projProdBikeHelmet from "@/assets/portfolio/projects/proj-prod-bike-helme
 import projArvrMachineRepair from "@/assets/portfolio/projects/proj-arvr-machine-repair.webp";
 import projArvrOceanRealm from "@/assets/portfolio/projects/proj-arvr-ocean-realm.webp";
 
-export const STUDIO = {
-  name: "DesignPhoenix",
-  tagline: "Leading Creative Education Institute",
-  email: "designphoenixavgc@gmail.com",
-  phone: "+91 8220779312",
-  phoneRaw: "8220779312",
-  whatsappNumber: "918220779312",
-  whatsapp: "https://api.whatsapp.com/send?phone=918220779312",
-  whatsappApiUrl: (message?: string) =>
-    `https://api.whatsapp.com/send?phone=918220779312${message ? `&text=${encodeURIComponent(message)}` : ""}`,
-  address: "Hosur, Tamil Nadu",
-  logo,
-  // Social profiles used by the footer icons. Replace each with your real profile URL.
-  socials: {
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    youtube: "https://youtube.com",
-  },
-};
-
 const STANDARD_CERTIFICATION =
   "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support";
-
-export type Track =
-  | "Creative Design"
-  | "Animation & VFX"
-  | "Gaming & Immersive"
-  | "Film & Media"
-  | "Marketing & Digital"
-  | "Architecture & Visualization";
 
 export type CurriculumModule = {
   week: string;
@@ -181,13 +157,10 @@ export type Course = {
 
 export const courses: Course[] = [
   {
-    slug: "vfx-visual-effects",
-    name: "VFX & Visual Effects",
+    ...catalogEntry("vfx-visual-effects"),
     hook: "Comp, track, and simulate invisible reality.",
     promise:
       "Learn the invisible craft of visual effects with 1:1 dedicated studio mentorship, from advanced compositing to AI rotoscopy and simulation.",
-    track: "Animation & VFX",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹1,05,000",
     image: imgVfx,
@@ -320,13 +293,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "animation-masterclass",
-    name: "Animation",
+    ...catalogEntry("animation-masterclass"),
     hook: "Bring characters to life, frame by frame.",
     promise:
       "Master 2D and 3D character animation with dedicated 1:1 mentorship, from body mechanics to motion capture and acting performance.",
-    track: "Animation & VFX",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹95,000",
     image: imgAnimation,
@@ -459,13 +429,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "game-design-development",
-    name: "Game Design & Development",
+    ...catalogEntry("game-design-development"),
     hook: "Design rules, build worlds, and program fun.",
     promise:
       "From level design to C# scripting in Unity and Unreal Engine 5, build complete games with 1:1 guidance from active game devs.",
-    track: "Gaming & Immersive",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹1,20,000",
     image: imgGameDev,
@@ -598,13 +565,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "3d-modeling-design",
-    name: "3D Modeling & Design",
+    ...catalogEntry("3d-modeling-design"),
     hook: "Sculpt the digital world with precision.",
     promise:
       "Master hard surface and organic modeling, texturing, and rendering with personalized 1:1 mentor coaching.",
-    track: "Creative Design",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹65,000",
     image: imgModeling3d,
@@ -737,13 +701,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "unreal-engine-realtime",
-    name: "Unreal Engine & Real-Time 3D",
+    ...catalogEntry("unreal-engine-realtime"),
     hook: "The engine powering modern real-time media.",
     promise:
       "Harness Unreal Engine 5 for games, cinematics, and virtual production with individual 1:1 expert guidance.",
-    track: "Gaming & Immersive",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹1,10,000",
     image: imgUnreal,
@@ -876,13 +837,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "ui-ux-product-design",
-    name: "UI/UX & Product Design",
+    ...catalogEntry("ui-ux-product-design"),
     hook: "Design human-centered digital products.",
     promise:
       "From research and interaction design to production design systems and Framer publishing, guided 1:1 by lead product designers.",
-    track: "Creative Design",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹85,000",
     image: imgUiUx,
@@ -1015,13 +973,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "graphic-design-visual-comm",
-    name: "Graphic Design & Visual Communication",
+    ...catalogEntry("graphic-design-visual-comm"),
     hook: "Communicate clearly, visually, beautifully.",
     promise:
       "Master typography, branding, and packaging with 1:1 design critiques from practicing art directors.",
-    track: "Creative Design",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹45,000",
     image: imgGraphicDesign,
@@ -1153,13 +1108,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "video-editing-post-production",
-    name: "Video Editing & Post-Production",
+    ...catalogEntry("video-editing-post-production"),
     hook: "The rhythm of storytelling, automated.",
     promise:
       "Professional editing for film, documentary, and commercial media with 1:1 personalized timeline critiques.",
-    track: "Film & Media",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹75,000",
     image: imgVideoEditing,
@@ -1292,13 +1244,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "motion-graphics-design",
-    name: "Motion Graphics & Motion Design",
+    ...catalogEntry("motion-graphics-design"),
     hook: "Kinetic design with narrative intent.",
     promise:
       "Create stunning 2D and 3D motion graphics for broadcast and social, with 1:1 keyframe curve critiques.",
-    track: "Animation & VFX",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹65,000",
     image: imgMotionGraphics,
@@ -1431,13 +1380,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "cinematography-filmmaking",
-    name: "Cinematography & Filmmaking",
+    ...catalogEntry("cinematography-filmmaking"),
     hook: "Command the camera, shape the light.",
     promise:
       "Master the fundamental craft of directing, lighting, and camera work with 1:1 on-set and studio mentorship.",
-    track: "Film & Media",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹95,000",
     image: imgCinematography,
@@ -1570,13 +1516,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "photography-masterclass",
-    name: "Photography",
+    ...catalogEntry("photography-masterclass"),
     hook: "Capture light, craft the moment.",
     promise:
       "Learn professional studio, portrait, and commercial product photography with 1:1 portfolio guidance.",
-    track: "Film & Media",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹42,000",
     image: imgPhotography,
@@ -1709,13 +1652,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "jewellery-cad-design",
-    name: "Jewellery CAD & Design",
+    ...catalogEntry("jewellery-cad-design"),
     hook: "Precision modeling for physical luxury.",
     promise:
       "Manufacturable CAD files and gemstone setting design using Rhino and MatrixGold with 1:1 master bench jeweler mentoring.",
-    track: "Creative Design",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹85,000",
     image: imgJewelleryCad,
@@ -1848,13 +1788,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "digital-marketing",
-    name: "Digital Marketing",
+    ...catalogEntry("digital-marketing"),
     hook: "Growth driven by data, accelerated by AI.",
     promise:
       "Master SEO, performance marketing, and social media management with personalized 1:1 growth strategy reviews.",
-    track: "Marketing & Digital",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹48,000",
     image: imgDigitalMarketing,
@@ -1986,13 +1923,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "multimedia-digital-media",
-    name: "Multimedia & Digital Media",
+    ...catalogEntry("multimedia-digital-media"),
     hook: "Blend platforms, craft experiences.",
     promise:
       "A multidisciplinary approach to interactive digital media and content creation with 1:1 mentor coaching.",
-    track: "Film & Media",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹50,000",
     image: imgMultimedia,
@@ -2125,13 +2059,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "ar-vr-immersive-design",
-    name: "AR/VR & Immersive Design",
+    ...catalogEntry("ar-vr-immersive-design"),
     hook: "Design realities that don't exist yet.",
     promise:
       "Build spatial, mixed reality, and metaverse experiences with 1:1 hardware testing and mentor code reviews.",
-    track: "Gaming & Immersive",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹1,05,000",
     image: imgArVr,
@@ -2264,13 +2195,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "architecture-visualization",
-    name: "Architecture & Visualization",
+    ...catalogEntry("architecture-visualization"),
     hook: "Render spaces before they are built.",
     promise:
       "Create photorealistic interior and exterior visualizations with 1:1 lighting and composition critiques.",
-    track: "Architecture & Visualization",
-    duration: "3 & 6 Months",
     format: "1:1 Live Mentorship",
     price: "₹88,000",
     image: imgArchViz,
@@ -2403,13 +2331,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "fashion-design",
-    name: "Fashion Design & 3D CAD",
+    ...catalogEntry("fashion-design"),
     hook: "Digital threads, real-world style.",
     promise:
       "From traditional apparel design to 3D fashion CAD in Clo3D, with 1:1 portfolio mentorship.",
-    track: "Creative Design",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹80,000",
     image: imgFashion,
@@ -2542,13 +2467,10 @@ export const courses: Course[] = [
     },
   },
   {
-    slug: "product-industrial-design",
-    name: "Product & Industrial Design",
+    ...catalogEntry("product-industrial-design"),
     hook: "Design the physical future.",
     promise:
       "Master CAD, physical prototyping, and design for manufacturing with 1:1 guidance from hardware design engineers.",
-    track: "Creative Design",
-    duration: "6 & 12 Months",
     format: "1:1 Live Mentorship",
     price: "₹92,000",
     image: imgIndustrialDesign,
@@ -2680,16 +2602,6 @@ export const courses: Course[] = [
       certification: STANDARD_CERTIFICATION,
     },
   },
-];
-
-export const tracks: ("All" | Track)[] = [
-  "All",
-  "Creative Design",
-  "Animation & VFX",
-  "Gaming & Immersive",
-  "Film & Media",
-  "Marketing & Digital",
-  "Architecture & Visualization",
 ];
 
 export const tools = [
@@ -3997,12 +3909,6 @@ export const alumniAchievements = [
     company: "JioCinema",
     package: "10 LPA",
   },
-];
-
-export const accreditations = [
-  { name: "ISO 9001:2015 Certified", abbr: "ISO" },
-  { name: "NSDC Approved", abbr: "NSDC" },
-  { name: "Skill India Partner", abbr: "SI" },
 ];
 
 export type SuccessStory = {

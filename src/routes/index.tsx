@@ -63,7 +63,11 @@ export const Route = createFileRoute("/")({
           "1:1 animation mentor, 1 on 1 VFX training, UI/UX design course, game development, creative arts academy, AVGC, design school India",
       },
     ],
-    links: [{ rel: "canonical", href: "https://designphoenixavgc.netlify.app/" }],
+    links: [
+      { rel: "canonical", href: "https://designphoenixavgc.netlify.app/" },
+      // First hero frame, shown instantly while the background video loads
+      { rel: "preload", as: "image", href: "/videos/hero/vfx.webp", fetchPriority: "high" },
+    ],
     scripts: [
       {
         type: "application/ld+json",

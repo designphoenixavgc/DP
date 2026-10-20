@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PolicyPage } from "@/components/site/policy-page";
-import { STUDIO } from "@/lib/site-data";
+import { STUDIO } from "@/lib/studio";
 
 // DRAFT — written from how this website actually works. Have it reviewed before relying on it.
 export const Route = createFileRoute("/privacy")({

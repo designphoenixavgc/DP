@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PolicyPage } from "@/components/site/policy-page";
-import { STUDIO } from "@/lib/site-data";
+import { STUDIO } from "@/lib/studio";
 
 // DRAFT — general website terms. Have them reviewed before relying on them.
 export const Route = createFileRoute("/terms")({

@@ -255,30 +255,40 @@ export function StudioCursor() {
       const hovering = !!target?.closest("a, button, [data-cursor='hover']");
       ring.current?.toggleAttribute("data-active", hovering);
     };
+    // The ring eases toward the pointer; the loop only runs while it is still catching up,
+    // so an idle mouse costs nothing.
     const loop = () => {
       rx += (mx - rx) * 0.16;
       ry += (my - ry) * 0.16;
       if (ring.current) ring.current.style.translate = `${rx}px ${ry}px`;
-      raf = requestAnimationFrame(loop);
+      raf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.5 ? requestAnimationFrame(loop) : 0;
     };
-    window.addEventListener("mousemove", move);
-    raf = requestAnimationFrame(loop);
+    const moveAndAnimate = (e: MouseEvent) => {
+      move(e);
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    window.addEventListener("mousemove", moveAndAnimate, { passive: true });
     return () => {
-      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mousemove", moveAndAnimate);
       cancelAnimationFrame(raf);
     };
   }, []);
 
   if (!enabled) return null;
+  // Each piece blends on its own; a full-screen blended layer would force the browser to
+  // re-composite the whole viewport (including the hero video) on every frame.
   return (
-    <div className="pointer-events-none fixed inset-0 z-[100] hidden md:block mix-blend-difference">
-      <div ref={dot} className="absolute left-0 top-0 size-2 rounded-full bg-white" />
+    <>
+      <div
+        ref={dot}
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-2 rounded-full bg-white mix-blend-difference md:block"
+      />
       <div
         ref={ring}
-        className="absolute left-0 top-0 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white transition-[width,height,background-color,border-color] duration-300 ease-out data-[active]:size-[60px] data-[active]:bg-white"
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white mix-blend-difference transition-[width,height,background-color,border-color] duration-300 ease-out data-[active]:size-[60px] data-[active]:bg-white md:block"
         style={{ marginLeft: "-16px", marginTop: "-16px" }}
       />
-    </div>
+    </>
   );
 }
 

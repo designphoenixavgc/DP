@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { STUDIO, courses } from "@/lib/site-data";
+import { STUDIO, courseCatalog as courses } from "@/lib/studio";
 import { checkEmail, checkName, checkPhone } from "@/lib/validation";
 import { SectionHeading, Eyebrow, PillButton, Accent, Reveal } from "@/components/site/primitives";
 import { Phone, Mail, MapPin, Clock, CheckCircle2, Send, AlertCircle } from "lucide-react";
