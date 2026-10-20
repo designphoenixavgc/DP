@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Sparkles, FolderGit2, Film } from "lucide-react";
-import { domainPortfolios } from "@/lib/site-data";
+import { domainPortfolios, tracks } from "@/lib/site-data";
 import { Accent, Eyebrow, Reveal, SectionHeading } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
@@ -28,16 +28,7 @@ export const Route = createFileRoute("/portfolio/")({
   component: PortfolioPage,
 });
 
-const filterCategories = [
-  "All Domains",
-  "Animation & VFX",
-  "Creative Design",
-  "Gaming & Immersive",
-  "Film & Media",
-  "Marketing & Digital",
-  "Architecture & Visualization",
-  "Emerging Technology",
-];
+const filterCategories = ["All Domains", ...tracks.filter((t) => t !== "All")];
 
 function PortfolioPage() {
   const [active, setActive] = useState("All Domains");

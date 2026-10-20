@@ -5,7 +5,7 @@ import { motion, AnimatePresence, type HTMLMotionProps } from "motion/react";
 import { X, ChevronDown, ChevronUp, MessageCircle } from "lucide-react";
 
 /* ---------------- Reveal ---------------- */
-const motionComponentCache = new Map<React.ElementType, any>();
+const motionComponentCache = new Map<React.ElementType, React.ElementType>();
 
 function getMotionComponent(as: React.ElementType = "div") {
   if (as === "div") return motion.div;
@@ -407,6 +407,8 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
         <div key={i}>
           <button
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            aria-expanded={openIndex === i}
+            aria-controls={`faq-panel-${i}`}
             className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-sm font-medium text-paper hover:bg-ink-2/50 transition-colors"
             data-cursor="hover"
           >
@@ -420,6 +422,7 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
           <AnimatePresence>
             {openIndex === i && (
               <motion.div
+                id={`faq-panel-${i}`}
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}

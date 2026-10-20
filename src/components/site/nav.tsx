@@ -133,7 +133,7 @@ export function SiteNav() {
                       exit={{ opacity: 0, y: 8, scale: 0.97 }}
                       transition={{ duration: 0.2 }}
                       onMouseLeave={() => setCoursesOpen(false)}
-                      className="absolute left-1/2 top-full mt-3 -translate-x-1/2 w-[640px] rounded-2xl border border-line bg-white/95 backdrop-blur-xl p-6 shadow-2xl shadow-black/10"
+                      className="absolute left-1/2 top-full mt-3 -translate-x-1/2 w-[640px] max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-line bg-white p-6 shadow-2xl shadow-black/10"
                     >
                       <div className="grid grid-cols-2 gap-6">
                         {Object.entries(coursesByTrack).map(([track, trackCourses]) => (

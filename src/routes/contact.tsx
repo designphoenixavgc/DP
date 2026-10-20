@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { STUDIO } from "@/lib/site-data";
+import { STUDIO, courses } from "@/lib/site-data";
 import { checkEmail, checkName, checkPhone } from "@/lib/validation";
 import { SectionHeading, Eyebrow, PillButton, Accent, Reveal } from "@/components/site/primitives";
 import { Phone, Mail, MapPin, Clock, CheckCircle2, Send, AlertCircle } from "lucide-react";
@@ -26,7 +26,7 @@ function ContactPage() {
     fullName: "",
     phone: "",
     email: "",
-    program: "3D Animation & VFX Pro",
+    program: courses[0]?.name ?? "",
     message: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -74,7 +74,7 @@ function ContactPage() {
     ];
 
     const encodedText = encodeURIComponent(messageLines.join("\n"));
-    const whatsappUrl = `https://api.whatsapp.com/send?phone=918220779312&text=${encodedText}`;
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${STUDIO.whatsappNumber}&text=${encodedText}`;
 
     setIsSubmitted(true);
     setLastWhatsappUrl(whatsappUrl);
@@ -234,20 +234,12 @@ function ContactPage() {
                     value={formData.program}
                     onChange={(e) => setFormData({ ...formData, program: e.target.value })}
                   >
-                    <option value="3D Animation & VFX Pro">3D Animation & VFX Pro</option>
-                    <option value="VFX Compositing Masterclass">VFX Compositing Masterclass</option>
-                    <option value="UI/UX Design Professional">UI/UX Design Professional</option>
-                    <option value="Video Editing">Video Editing</option>
-                    <option value="Game Development Masterclass">
-                      Game Development Masterclass
-                    </option>
-                    <option value="AR/VR">AR/VR</option>
-                    <option value="Game Design & Dev">Game Design & Dev</option>
-                    <option value="Digital Comics & Illustration">
-                      Digital Comics & Illustration
-                    </option>
-                    <option value="Motion Graphics Online">Motion Graphics Online</option>
-                    <option value="Digital Marketing">Digital Marketing</option>
+                    {courses.map((c) => (
+                      <option key={c.slug} value={c.name}>
+                        {c.name}
+                      </option>
+                    ))}
+                    <option value="Not sure yet">Not sure yet — help me choose</option>
                   </select>
                 </label>
                 <label className="block">

@@ -138,8 +138,7 @@ export type Track =
   | "Gaming & Immersive"
   | "Film & Media"
   | "Marketing & Digital"
-  | "Architecture & Visualization"
-  | "Emerging Technology";
+  | "Architecture & Visualization";
 
 export type CurriculumModule = {
   week: string;
@@ -2691,7 +2690,6 @@ export const tracks: ("All" | Track)[] = [
   "Film & Media",
   "Marketing & Digital",
   "Architecture & Visualization",
-  "Emerging Technology",
 ];
 
 export const tools = [
@@ -2992,7 +2990,7 @@ export const domainPortfolios: DomainPortfolio[] = [
     worksTitle: "Unreal Engine 3D Student Projects",
     discipline: "Realtime 3D",
     courseSlug: "unreal-engine-realtime",
-    track: "Emerging Technology",
+    track: "Gaming & Immersive",
     coverImage: portUnreal,
     tagline: "Realistic 3D environments, natural lighting, and cinematic game cutscenes.",
     overview:
@@ -3496,7 +3494,7 @@ export const domainPortfolios: DomainPortfolio[] = [
     worksTitle: "Multimedia Content Student Projects",
     discipline: "Multimedia",
     courseSlug: "multimedia-digital-media",
-    track: "Marketing & Digital",
+    track: "Film & Media",
     coverImage: portMultimedia,
     tagline: "Podcast audio, short video reels, poster designs, and social media kits.",
     overview:
@@ -3552,7 +3550,7 @@ export const domainPortfolios: DomainPortfolio[] = [
     worksTitle: "AR & VR Interactive Student Projects",
     discipline: "AR/VR",
     courseSlug: "ar-vr-immersive-design",
-    track: "Emerging Technology",
+    track: "Gaming & Immersive",
     coverImage: portArVr,
     tagline: "VR headset apps, virtual 3D showrooms, and phone augmented reality games.",
     overview:
