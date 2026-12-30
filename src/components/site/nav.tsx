@@ -177,7 +177,7 @@ export function SiteNav() {
 
           <div className="flex items-center gap-5">
             <PillLink to="/contact" variant="red" className="!px-5 !py-2.5 text-xs">
-              Apply Now <ArrowUpRight className="size-4" />
+              Book a free demo <ArrowUpRight className="size-4" />
             </PillLink>
           </div>
         </div>
@@ -291,7 +291,7 @@ export function SiteNav() {
 
             <div className="mt-4 pt-4 border-t border-line">
               <PillLink to="/contact" variant="red" className="!w-full !justify-center !py-3.5">
-                Apply Now <ArrowUpRight className="size-4" />
+                Book a free demo <ArrowUpRight className="size-4" />
               </PillLink>
             </div>
           </motion.div>

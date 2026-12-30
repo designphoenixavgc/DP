@@ -14,6 +14,12 @@ import { useState } from "react";
 import { courseCatalog as courses, STUDIO, accreditations } from "@/lib/studio";
 import { checkEmail } from "@/lib/validation";
 
+const socialLinks = [
+  { href: STUDIO.socials.instagram, label: "Instagram", Icon: Instagram },
+  { href: STUDIO.socials.linkedin, label: "LinkedIn", Icon: Linkedin },
+  { href: STUDIO.socials.youtube, label: "YouTube", Icon: Youtube },
+].filter((s) => s.href);
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-paper text-ink px-5 pb-8 pt-16 md:px-10">
@@ -158,24 +164,22 @@ export function SiteFooter() {
             <NewsletterForm />
 
             {/* Social */}
-            <div className="mt-6 flex gap-3">
-              {[
-                { href: STUDIO.socials.instagram, label: "Instagram", Icon: Instagram },
-                { href: STUDIO.socials.linkedin, label: "LinkedIn", Icon: Linkedin },
-                { href: STUDIO.socials.youtube, label: "YouTube", Icon: Youtube },
-              ].map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex items-center justify-center size-9 rounded-full bg-white/10 text-white/60 hover:bg-coral hover:text-paper transition-all duration-300"
-                >
-                  <Icon className="size-4" />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="mt-6 flex gap-3">
+                {socialLinks.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex items-center justify-center size-9 rounded-full bg-white/10 text-white/60 hover:bg-coral hover:text-paper transition-all duration-300"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 

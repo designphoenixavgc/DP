@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/studio";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/services/$slug")({
       return { meta: [{ title: "Program not found" }, { name: "robots", content: "noindex" }] };
     }
     const { course } = loaderData;
-    const url = `https://designphoenixavgc.netlify.app/services/${params.slug}`;
+    const url = `${SITE_URL}/services/${params.slug}`;
     return {
       meta: [
         { title: `${course.name} 1:1 Course — Duration: ${course.duration} | DesignPhoenix` },
@@ -157,7 +158,7 @@ function CoursePage() {
             {/* Action Buttons */}
             <Reveal delay={200} className="mt-8 flex flex-wrap items-center gap-4">
               <PillLink to="/contact" variant="coral" className="px-7 py-3 text-sm font-semibold">
-                Book Free 1:1 Demo <ArrowUpRight className="size-4 ml-1" />
+                Book a free demo <ArrowUpRight className="size-4 ml-1" />
               </PillLink>
               <PillLink to="/contact" variant="ghost" className="px-6 py-3 text-sm">
                 Talk to a Mentor
@@ -361,11 +362,11 @@ function CoursePage() {
                   Career Outcomes
                 </Eyebrow>
                 <SectionHeading className="mx-auto max-w-2xl">
-                  What you graduate with. <Accent>Guaranteed output.</Accent>
+                  What you graduate with. <Accent>Real work to show.</Accent>
                 </SectionHeading>
                 <p className="mt-3 max-w-xl mx-auto text-base text-bone/60 font-light">
                   Our graduates don't leave with just theory — they leave with real shipped client
-                  pieces, recognized certification, and verified job roles.
+                  pieces, recognized certification, and placement support.
                 </p>
               </Reveal>
             </div>
@@ -454,7 +455,7 @@ function CoursePage() {
                       </div>
                       <div className="rounded-xl border border-line bg-white p-3.5">
                         <span className="text-xs font-bold text-coral-text block">
-                          12-Month Studio Placement Pipeline
+                          12-Month Placement Support
                         </span>
                         <span className="text-[11px] text-bone/60 block mt-0.5">
                           Mock technical interviews, portfolio reviews, and hiring partner intros.
@@ -463,7 +464,7 @@ function CoursePage() {
                     </div>
                   </div>
                   <div className="mt-6 pt-4 border-t border-line/60 text-xs text-bone/50">
-                    98% placement rate across 150+ partner studios.
+                    Placement support with introductions to 150+ partner studios.
                   </div>
                 </div>
               </Reveal>
@@ -544,7 +545,7 @@ function CoursePage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <PillLink to="/contact" variant="coral" className="px-8 py-3.5 text-sm font-semibold">
-              Book a Free 1:1 Demo <ArrowUpRight className="size-4 ml-1" />
+              Book a free demo <ArrowUpRight className="size-4 ml-1" />
             </PillLink>
             <PillLink to="/services" variant="ghost" className="px-6 py-3.5 text-sm">
               Explore All Courses

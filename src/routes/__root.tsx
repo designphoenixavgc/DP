@@ -85,7 +85,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "India's Leading Creative Arts & AVGC Academy. 18 creative disciplines — animation, VFX, CAD, UI/UX, game dev, fashion, and more. 98% placement rate.",
+          "India's Leading Creative Arts & AVGC Academy. 18 creative disciplines — animation, VFX, CAD, UI/UX, game dev, fashion, and more, with placement support.",
       },
       { name: "author", content: "DesignPhoenix" },
       { property: "og:site_name", content: "DesignPhoenix" },

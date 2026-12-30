@@ -3741,7 +3741,6 @@ export const testimonials = [
 
 export const stats = [
   { value: 5000, suffix: "+", label: "Students Mentored" },
-  { value: 98, suffix: "%", label: "Placement Rate" },
   { value: 150, suffix: "+", label: "Partner Companies" },
   { value: 15, suffix: "L+", label: "Avg Package (₹)" },
   { value: 500, suffix: "+", label: "Shipped Projects" },
@@ -3799,8 +3798,8 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     category: "Placement",
     items: [
       {
-        q: "Do you guarantee placement support?",
-        a: "Yes. We guarantee dedicated portfolio polishing, mock technical interviews, studio introductions, and direct hiring brief routing for 12 months after graduation.",
+        q: "Do you offer placement support?",
+        a: "Yes. For 12 months after graduation you get portfolio polishing, mock technical interviews, studio introductions, and hiring briefs. This is support, not a guarantee of a job.",
       },
       {
         q: "Who hires from here?",
@@ -3820,7 +3819,7 @@ export const values = [
     body: "Work on cutting-edge skills with hands-on training and live project briefs from industry partners.",
   },
   {
-    title: "Guaranteed Placement Pipeline",
+    title: "Placement Support",
     body: "Get personalized career guidance, interview preparation, and direct connections with 150+ hiring partner studios.",
   },
   {
@@ -3851,7 +3850,10 @@ export const timeline = [
     event: "Studio floor expands with dedicated 1:1 critique suites and render workstations.",
   },
   { year: "2023", event: "AR/VR, Spatial Computing and Game Dev added on live client briefs." },
-  { year: "2026", event: "18 creative disciplines, 50+ industry mentors, 5,000+ placed alumni." },
+  {
+    year: "2026",
+    event: "18 creative disciplines, 50+ industry mentors, 5,000+ students mentored.",
+  },
 ];
 
 export const alumniAchievements = [
@@ -4125,26 +4127,42 @@ export const painPoints = [
     icon: "TrendingUp",
     title: "Unsure how to land studio roles?",
     description:
-      "From showreel curation and resume tuning to mock studio interviews, get 100% personalized career placement acceleration.",
+      "From showreel curation and resume tuning to mock studio interviews, get personalized placement support.",
   },
 ];
 
 export const audienceFit = {
-  notForYou: [
-    "Learners looking for generic mass-classroom theory without hands-on practice",
-    "Those skipping 1:1 live mentor sessions and personalized critique",
-    "People seeking quick shortcuts without dedicating time to build real portfolios",
-    "Anyone expecting pre-recorded passive videos with zero live mentor interaction",
-    "Students not willing to apply iterative feedback to real industry briefs",
-  ],
   forYou: [
-    "Beginners wanting clear, structured 1-on-1 guidance into creative & AVGC industries",
-    "Career switchers aiming for high-paying roles in UI/UX, VFX, 3D, Gaming & Animation",
-    "Working designers & artists wanting to upskill in Unreal Engine 5, AI & 3D workflows",
-    "Creative minds who learn 10x faster with dedicated live studio mentorship",
-    "Ambitious creators determined to graduate with an elite, hireable showreel",
+    "A beginner wanting clear, structured 1-on-1 guidance into creative & AVGC industries",
+    "A career switcher aiming for roles in UI/UX, VFX, 3D, Gaming & Animation",
+    "A working designer or artist wanting to upskill in Unreal Engine 5, AI & 3D workflows",
   ],
 };
+
+/** Rows of the homepage comparison table. */
+export const learningComparison = [
+  {
+    aspect: "Class size",
+    typical: "Large batches, or no live class",
+    ours: "1:1 with a dedicated mentor",
+  },
+  {
+    aspect: "Feedback",
+    typical: "Occasional or general",
+    ours: "Personal critique from a working professional",
+  },
+  { aspect: "Projects", typical: "Mostly set exercises", ours: "3–5 portfolio projects" },
+  {
+    aspect: "Schedule",
+    typical: "Fixed timetable, or on your own",
+    ours: "Planned around you",
+  },
+  {
+    aspect: "Outcome",
+    typical: "Certificate",
+    ours: "Portfolio, certificate and placement support",
+  },
+];
 
 export const curriculumHighlights = [
   {

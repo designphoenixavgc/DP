@@ -2,6 +2,9 @@
 // Keep this file small: page content belongs in ./site-data, which only loads on pages that use it.
 import logo from "@/assets/logo.webp";
 
+/** The site's public address, used for canonical links and social sharing. No trailing slash. */
+export const SITE_URL = "https://designphoenix.netlify.app";
+
 export const STUDIO = {
   name: "DesignPhoenix",
   tagline: "Leading Creative Education Institute",
@@ -14,11 +17,11 @@ export const STUDIO = {
     `https://api.whatsapp.com/send?phone=918220779312${message ? `&text=${encodeURIComponent(message)}` : ""}`,
   address: "Hosur, Tamil Nadu",
   logo,
-  // Social profiles used by the footer icons. Replace each with your real profile URL.
+  // Social profiles for the footer icons. An icon only appears once its URL is filled in.
   socials: {
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    youtube: "https://youtube.com",
+    instagram: "",
+    linkedin: "",
+    youtube: "",
   },
 };
 

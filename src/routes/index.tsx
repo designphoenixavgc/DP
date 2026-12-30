@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/studio";
 import {
   ArrowUpRight,
   GraduationCap,
@@ -7,7 +8,6 @@ import {
   Star,
   UserCheck,
   Check,
-  X,
   Repeat,
   Layers,
   Compass,
@@ -31,6 +31,7 @@ import {
   accreditations,
   painPoints,
   audienceFit,
+  learningComparison,
   STUDIO,
   type Track,
 } from "@/lib/site-data";
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "India's #1 1:1 Creative Arts Academy. 5000+ Alumni. ISO 9001:2015 Certified & NSDC Approved. Animation, VFX, UI/UX, Game Dev, CAD & more. 98% Placement Rate.",
+          "India's #1 1:1 Creative Arts Academy. 5000+ Alumni. ISO 9001:2015 Certified & NSDC Approved. Animation, VFX, UI/UX, Game Dev, CAD & more, with placement support.",
       },
       {
         property: "og:title",
@@ -53,10 +54,10 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: "India's #1 1:1 Creative Arts Academy with 5000+ Alumni & 98% Placement Rate.",
+        content: "India's #1 1:1 Creative Arts Academy with 5000+ Alumni and placement support.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://designphoenixavgc.netlify.app/" },
+      { property: "og:url", content: `${SITE_URL}/` },
       {
         name: "keywords",
         content:
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://designphoenixavgc.netlify.app/" },
+      { rel: "canonical", href: `${SITE_URL}/` },
       // First hero frame, shown instantly while the background video loads
       { rel: "preload", as: "image", href: "/videos/hero/vfx.webp", fetchPriority: "high" },
     ],
@@ -75,22 +76,15 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
           name: "DesignPhoenix",
-          logo: "https://designphoenixavgc.netlify.app/logo.png",
-          image: "https://designphoenixavgc.netlify.app/logo.png",
-          url: "https://designphoenixavgc.netlify.app/",
+          logo: `${SITE_URL}/logo.png`,
+          image: `${SITE_URL}/logo.png`,
+          url: `${SITE_URL}/`,
           description: "India's Leading 1:1 Creative Arts & AVGC Academy",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Hosur",
             addressRegion: "Tamil Nadu",
             addressCountry: "IN",
-          },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.9",
-            reviewCount: "5000",
-            bestRating: "5",
-            worstRating: "1",
           },
         }),
       },
@@ -217,7 +211,9 @@ function Index() {
                   <div className="flex items-center gap-1.5">
                     <Clock className="size-4 text-white/50" />
                     <dt className="text-white/55">Duration:</dt>
-                    <dd className="font-semibold text-white">6 &amp; 12 Months</dd>
+                    <dd className="font-semibold text-white">
+                      3 to 12 months, depending on the course
+                    </dd>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <UserCheck className="size-4 text-white/50" />
@@ -227,7 +223,7 @@ function Index() {
                   <div className="flex items-center gap-1.5">
                     <Award className="size-4 text-white/50" />
                     <dt className="text-white/55">Outcome:</dt>
-                    <dd className="font-semibold text-white">100% Placement</dd>
+                    <dd className="font-semibold text-white">Placement support</dd>
                   </div>
                 </dl>
 
@@ -237,7 +233,7 @@ function Index() {
                     variant="coral"
                     className="justify-center text-center px-7 py-3.5 text-sm font-semibold shadow-xl shadow-coral/30"
                   >
-                    Book Free 1:1 Live Demo <ArrowUpRight className="size-4" />
+                    Book a free demo <ArrowUpRight className="size-4" />
                   </PillLink>
                   <PillLink
                     to="/services"
@@ -262,17 +258,7 @@ function Index() {
                         PS
                       </div>
                     </div>
-                    <div>
-                      <div className="flex items-center gap-1">
-                        <div className="flex gap-0.5">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star key={i} className="size-3 fill-amber-400 text-amber-400" />
-                          ))}
-                        </div>
-                        <span className="text-xs font-bold text-white ml-1">4.9 / 5.0</span>
-                      </div>
-                      <p className="text-[11px] text-white/55">5,000+ Alumni Reviews</p>
-                    </div>
+                    <p className="text-xs text-white/70">5,000+ students mentored</p>
                   </div>
 
                   <div className="hidden sm:flex items-center gap-2 border-l border-white/10 pl-4 text-xs text-white/70">
@@ -290,7 +276,7 @@ function Index() {
           STATS + PARTNERS — the end-credits strip
          ========================================================================= */}
       <section className="bg-cinema text-white">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-2 border-y border-white/10 md:grid-cols-5">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 border-y border-white/10 md:grid-cols-4">
           {stats.map((s, i) => (
             <div
               key={s.label}
@@ -299,7 +285,6 @@ function Index() {
                 i % 2 === 1 && "border-l border-white/10 md:border-l",
                 i > 0 && "md:border-l md:border-white/10",
                 i >= 2 && "border-t border-white/10 md:border-t-0",
-                i === 4 && "col-span-2 md:col-span-1",
               )}
             >
               <span className="font-cine text-5xl font-extrabold tracking-tight sm:text-6xl">
@@ -508,70 +493,52 @@ function Index() {
               The DesignPhoenix Advantage
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-steel">
-              We believe in 100% transparency. Our 1:1 studio mentorship is intensive, personalized,
-              and built for dedicated creators who want real client portfolios and guaranteed career
-              outcomes.
+              Our 1:1 studio mentorship is intensive, personalized, and built for dedicated creators
+              who want real client portfolios and placement support.
             </p>
           </div>
 
-          <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-2">
-            {/* Standard learning */}
-            <div className="flex flex-col rounded-2xl bg-ink-2 p-7 sm:p-10">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <span className="text-sm font-medium text-steel">Standard Learning</span>
-                  <h3 className="mt-1 font-cine text-4xl font-bold text-paper/70">
-                    Colleges &amp; Video Courses
-                  </h3>
-                </div>
-                <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
-                  Not for you if:
-                </span>
-              </div>
-
-              <ul className="mt-8 flex-1 divide-y divide-paper/10 border-y border-paper/10">
-                {audienceFit.notForYou.map((item) => (
-                  <li key={item} className="flex items-start gap-4 py-4">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red-100 text-red-600">
-                      <X className="size-3 stroke-[2.5]" />
-                    </span>
-                    <span className="text-sm leading-relaxed text-steel">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 grid grid-cols-2 gap-6">
-                <div>
-                  <span className="block text-xs text-steel">Mentorship</span>
-                  <span className="mt-1 block font-cine text-2xl font-bold text-paper/70">
-                    50+ Crowded Batches
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-xs text-steel">Outcome</span>
-                  <span className="mt-1 block font-cine text-2xl font-bold text-paper/70">
-                    Certificate Only
-                  </span>
-                </div>
-              </div>
+          <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[3fr_2fr]">
+            <div className="rounded-2xl bg-ink-2 p-4 sm:p-8">
+              <table className="w-full table-fixed text-left text-sm">
+                <caption className="sr-only">
+                  DesignPhoenix compared with typical colleges and video courses
+                </caption>
+                <thead>
+                  <tr className="align-bottom">
+                    <th scope="col" className="w-[24%] pb-4 pr-2">
+                      <span className="sr-only">What you get</span>
+                    </th>
+                    <th scope="col" className="px-2 pb-4 font-medium text-steel sm:px-4">
+                      Typical colleges &amp; video courses
+                    </th>
+                    <th scope="col" className="px-2 pb-4 font-semibold text-paper sm:px-4">
+                      DesignPhoenix
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {learningComparison.map((row) => (
+                    <tr key={row.aspect} className="border-t border-paper/10 align-top">
+                      <th scope="row" className="py-4 pr-2 font-semibold text-paper">
+                        {row.aspect}
+                      </th>
+                      <td className="px-2 py-4 leading-relaxed text-steel sm:px-4">
+                        {row.typical}
+                      </td>
+                      <td className="bg-coral/10 px-2 py-4 font-medium leading-relaxed text-paper sm:px-4">
+                        {row.ours}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
-            {/* DesignPhoenix method */}
             <div className="relative flex flex-col overflow-hidden rounded-2xl bg-night p-7 text-white sm:p-10">
               <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-coral/25 blur-[90px]" />
-              <div className="relative flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <span className="text-sm font-medium text-coral-text">
-                    Dedicated 1:1 Live Studio
-                  </span>
-                  <h3 className="mt-1 font-cine text-4xl font-bold">The DesignPhoenix Method</h3>
-                </div>
-                <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
-                  This is for you if:
-                </span>
-              </div>
-
-              <ul className="relative mt-8 flex-1 divide-y divide-white/10 border-y border-white/10">
+              <h3 className="relative font-cine text-4xl font-bold">This is for you if you are</h3>
+              <ul className="relative mt-6 divide-y divide-white/10 border-y border-white/10">
                 {audienceFit.forYou.map((item) => (
                   <li key={item} className="flex items-start gap-4 py-4">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-500/20 text-emerald-300">
@@ -581,21 +548,6 @@ function Index() {
                   </li>
                 ))}
               </ul>
-
-              <div className="relative mt-8 grid grid-cols-2 gap-6">
-                <div>
-                  <span className="block text-xs text-white/50">Mentorship</span>
-                  <span className="mt-1 block font-cine text-2xl font-bold text-coral-text">
-                    1:1 Dedicated Leads
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-xs text-white/50">Outcome</span>
-                  <span className="mt-1 block font-cine text-2xl font-bold text-emerald-300">
-                    3–5 Shipped Projects
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -612,8 +564,8 @@ function Index() {
               How you learn, build, and ship to industry
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-steel">
-              A structured 24-week progression from creative foundations to an elite portfolio
-              showreel under direct 1:1 studio art direction.
+              Example: our 6-month track. A structured 24-week progression from creative foundations
+              to an elite portfolio showreel under direct 1:1 studio art direction.
             </p>
           </div>
 
@@ -785,7 +737,7 @@ function Index() {
               variant="coral"
               className="px-8 py-4 text-sm font-semibold shadow-xl shadow-coral/30"
             >
-              Book a Free 1:1 Demo
+              Book a free demo
             </PillLink>
             <a
               href={STUDIO.whatsapp}

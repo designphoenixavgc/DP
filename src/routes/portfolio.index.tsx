@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/studio";
 import { useState } from "react";
 import { ArrowUpRight, Sparkles, FolderGit2, Film } from "lucide-react";
 import { domainPortfolios, tracks } from "@/lib/site-data";
@@ -21,9 +22,9 @@ export const Route = createFileRoute("/portfolio/")({
           "Explore real student projects, 3D models, video edits, and designs across all courses.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://designphoenixavgc.netlify.app/portfolio" },
+      { property: "og:url", content: `${SITE_URL}/portfolio` },
     ],
-    links: [{ rel: "canonical", href: "https://designphoenixavgc.netlify.app/portfolio" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/portfolio` }],
   }),
   component: PortfolioPage,
 });

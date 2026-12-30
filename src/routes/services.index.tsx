@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/studio";
 import { useState } from "react";
 import { ArrowUpRight, Clock, UserCheck } from "lucide-react";
 import { courses, tracks, tools, type Track } from "@/lib/site-data";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/services/")({
       {
         name: "description",
         content:
-          "Professional creative programs: animation, VFX, jewellery CAD, UI/UX, motion graphics, game development, and more. 6-month & 12-month tracks with 1:1 dedicated mentorship and guaranteed outcomes.",
+          "Professional creative programs: animation, VFX, jewellery CAD, UI/UX, motion graphics, game development, and more. 3 to 12 months, depending on the course, with 1:1 dedicated mentorship and placement support.",
       },
       { property: "og:title", content: "Courses & 1:1 Creative Programs — DesignPhoenix Academy" },
       {
@@ -20,9 +21,9 @@ export const Route = createFileRoute("/services/")({
         content: "Professional creative programs taught 1:1 by working studio professionals.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://designphoenixavgc.netlify.app/services" },
+      { property: "og:url", content: `${SITE_URL}/services` },
     ],
-    links: [{ rel: "canonical", href: "https://designphoenixavgc.netlify.app/services" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/services` }],
   }),
   component: ServicesPage,
 });

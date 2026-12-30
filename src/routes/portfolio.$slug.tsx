@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/studio";
 import { ArrowUpRight, UserCheck, CheckCircle2, ChevronLeft, Quote } from "lucide-react";
 import { Accent, Eyebrow, PillLink, Reveal, SectionHeading } from "@/components/site/primitives";
 
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
       return { meta: [{ title: "Portfolio not found" }, { name: "robots", content: "noindex" }] };
     }
     const { domain } = loaderData;
-    const url = `https://designphoenixavgc.netlify.app/portfolio/${params.slug}`;
+    const url = `${SITE_URL}/portfolio/${params.slug}`;
     return {
       meta: [
         { title: `${domain.worksTitle} — Student Projects | DesignPhoenix Academy` },
@@ -112,10 +113,10 @@ function DomainPortfolioPage() {
             </div>
             <div className="rounded-xl border border-line bg-white/80 p-4 shadow-sm">
               <div className="text-xs font-medium text-bone/50 uppercase tracking-wider">
-                Results
+                After the course
               </div>
               <div className="mt-1 text-2xl font-bold text-emerald-600 font-poppins">
-                Job Placed
+                Placement support
               </div>
             </div>
           </div>
@@ -295,7 +296,7 @@ function DomainPortfolioPage() {
               </PillLink>
             ) : null}
             <PillLink to="/contact" variant="ghost" className="px-6 py-3.5 text-sm">
-              Book a Free 1:1 Demo
+              Book a free demo
             </PillLink>
             <PillLink to="/portfolio" variant="ghost" className="px-6 py-3.5 text-sm">
               <ChevronLeft className="size-4 mr-1" /> View All Projects

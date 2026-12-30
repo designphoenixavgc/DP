@@ -69,7 +69,7 @@ function AboutPage() {
 
       {/* Stats */}
       <section className="border-y border-line bg-ink-2 py-12">
-        <div className="mx-auto max-w-[1400px] grid grid-cols-2 md:grid-cols-5 gap-8 px-5 md:px-10">
+        <div className="mx-auto max-w-[1400px] grid grid-cols-2 md:grid-cols-4 gap-8 px-5 md:px-10">
           {stats.map((s, i) => (
             <StatCard
               key={s.label}

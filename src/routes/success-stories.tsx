@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/studio";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -8,7 +9,6 @@ import {
   Star,
   Sparkles,
   TrendingUp,
-  Award,
   Clock,
   GraduationCap,
   Building2,
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/success-stories")({
       {
         name: "description",
         content:
-          "Real stories from real students who achieved extraordinary career success. 5000+ Alumni placed in top studios like Ubisoft, Infosys, Red Chillies VFX, Flipkart & Green Gold Animation.",
+          "Real stories from real students who achieved extraordinary career success. Alumni work at studios like Ubisoft, Infosys, Red Chillies VFX, Flipkart & Green Gold Animation.",
       },
       {
         property: "og:title",
@@ -48,13 +48,12 @@ export const Route = createFileRoute("/success-stories")({
       },
       {
         property: "og:description",
-        content:
-          "5000+ Alumni placed in industry. Discover our student career journeys and salary jumps.",
+        content: "Discover our student career journeys and salary jumps.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://designphoenixavgc.netlify.app/success-stories" },
+      { property: "og:url", content: `${SITE_URL}/success-stories` },
     ],
-    links: [{ rel: "canonical", href: "https://designphoenixavgc.netlify.app/success-stories" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/success-stories` }],
   }),
   component: SuccessStoriesPage,
 });
@@ -357,7 +356,7 @@ function SuccessStoriesPage() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-3 gap-6">
             <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-ink-2/30 border border-line">
               <div className="flex items-center justify-center size-12 rounded-xl bg-coral/10 text-coral-text mb-3">
                 <GraduationCap className="size-6" />
@@ -365,17 +364,7 @@ function SuccessStoriesPage() {
               <span className="display text-3xl sm:text-4xl font-extrabold text-paper">
                 <CountUp value={5000} suffix="+" />
               </span>
-              <span className="text-xs font-semibold text-bone/60 mt-1">Graduates Placed</span>
-            </div>
-
-            <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-ink-2/30 border border-line">
-              <div className="flex items-center justify-center size-12 rounded-xl bg-emerald-50 text-emerald-600 mb-3">
-                <Award className="size-6" />
-              </div>
-              <span className="display text-3xl sm:text-4xl font-extrabold text-paper">
-                <CountUp value={98} suffix="%" />
-              </span>
-              <span className="text-xs font-semibold text-bone/60 mt-1">Placement Success</span>
+              <span className="text-xs font-semibold text-bone/60 mt-1">Students Mentored</span>
             </div>
 
             <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-ink-2/30 border border-line">
@@ -493,7 +482,7 @@ function SuccessStoriesPage() {
                 variant="primary"
                 className="!bg-white !text-coral-deep hover:!bg-white/90 font-semibold px-8 py-3.5 shadow-xl"
               >
-                Start Your Journey <ArrowUpRight className="size-4 ml-1" />
+                Book a free demo <ArrowUpRight className="size-4 ml-1" />
               </PillLink>
               <a
                 href={STUDIO.whatsapp}
