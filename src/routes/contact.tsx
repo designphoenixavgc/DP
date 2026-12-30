@@ -88,7 +88,7 @@ function ContactPage() {
           <Eyebrow tone="warm" className="mb-4">
             Contact Us
           </Eyebrow>
-          <SectionHeading>
+          <SectionHeading as="h1">
             Book a <Accent>Free Demo</Accent> Class
           </SectionHeading>
           <p className="mt-4 max-w-lg text-base text-bone/60 font-light">
@@ -116,10 +116,11 @@ function ContactPage() {
                   <CheckCircle2 className="size-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="text-xs space-y-1">
                     <p className="font-semibold text-sm text-emerald-900">
-                      Inquiry forwarded to WhatsApp!
+                      Almost done — press send in WhatsApp
                     </p>
                     <p className="text-emerald-800">
-                      If WhatsApp didn't open automatically,{" "}
+                      Your details are filled in, but we only receive them once you send the
+                      message. If WhatsApp didn't open,{" "}
                       <a
                         href={lastWhatsappUrl}
                         target="_blank"

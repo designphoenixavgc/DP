@@ -44,7 +44,7 @@ function PortfolioPage() {
           <Eyebrow index="02" tone="warm">
             Student Showcase
           </Eyebrow>
-          <SectionHeading className="mt-4 max-w-3xl text-4xl sm:text-5xl">
+          <SectionHeading as="h1" className="mt-4 max-w-3xl text-4xl sm:text-5xl">
             Real projects made by our <Accent>students.</Accent>
           </SectionHeading>
           <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-bone/70 font-light">

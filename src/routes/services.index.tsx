@@ -38,7 +38,7 @@ function ServicesPage() {
           <Eyebrow index="01" tone="warm">
             All Programs
           </Eyebrow>
-          <SectionHeading className="mt-4 max-w-2xl text-4xl sm:text-5xl">
+          <SectionHeading as="h1" className="mt-4 max-w-2xl text-4xl sm:text-5xl">
             18 creative disciplines. <Accent>1:1 studio mentorship.</Accent>
           </SectionHeading>
           <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-bone/70 font-light">

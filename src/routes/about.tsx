@@ -33,7 +33,7 @@ function AboutPage() {
               <Eyebrow tone="warm" className="mb-4">
                 About Us
               </Eyebrow>
-              <SectionHeading className="max-w-2xl">
+              <SectionHeading as="h1" className="max-w-2xl">
                 Building Creative <Accent>Careers Since 2020</Accent>
               </SectionHeading>
               <p className="mt-6 max-w-2xl text-lg text-bone/65 font-light leading-relaxed">

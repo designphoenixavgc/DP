@@ -293,15 +293,19 @@ export function StudioCursor() {
 }
 
 /* ---------------- Section heading ---------------- */
+/** Section title. Pass `as="h1"` for the one heading that titles the page. */
 export function SectionHeading({
   children,
   className,
+  as = "h2",
 }: {
   children: ReactNode;
   className?: string;
+  as?: "h1" | "h2";
 }) {
+  const Heading = as === "h1" ? motion.h1 : motion.h2;
   return (
-    <motion.h2
+    <Heading
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -309,7 +313,7 @@ export function SectionHeading({
       className={cn("display text-[clamp(2.4rem,6vw,5rem)] font-normal text-paper", className)}
     >
       {children}
-    </motion.h2>
+    </Heading>
   );
 }
 
@@ -341,7 +345,7 @@ export function AnnouncementBar() {
       ref={barRef}
       initial={{ y: -40 }}
       animate={{ y: 0 }}
-      className="sticky top-0 z-[60] flex items-center justify-center gap-3 bg-gradient-to-r from-coral to-coral-deep px-4 py-2.5 text-center text-xs sm:text-sm text-paper"
+      className="sticky top-0 z-[60] flex items-center justify-center gap-3 bg-gradient-to-r from-coral to-coral-deep px-10 py-2.5 text-center text-xs sm:text-sm text-paper"
     >
       <span>🎉</span>
       <span className="font-medium">
