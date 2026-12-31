@@ -237,8 +237,8 @@ function Index() {
                   </PillLink>
                   <PillLink
                     to="/services"
-                    variant="ghost"
-                    className="justify-center text-center border border-white/25 bg-white/5 px-6 py-3.5 text-sm text-white backdrop-blur-md hover:bg-white hover:text-black"
+                    variant="ghost-light"
+                    className="justify-center text-center px-6 py-3.5 text-sm"
                   >
                     Explore 18 Disciplines
                   </PillLink>

@@ -86,7 +86,7 @@ const pillBase =
 const BasicPillLink = forwardRef<
   HTMLAnchorElement,
   React.ComponentProps<"a"> & {
-    variant?: "primary" | "ghost" | "coral" | "red";
+    variant?: "primary" | "ghost" | "ghost-light" | "coral" | "red";
     wrapperClassName?: string;
   }
 >(({ children, variant = "primary", className, wrapperClassName, ...props }, ref) => {
@@ -104,6 +104,9 @@ const BasicPillLink = forwardRef<
           pillBase,
           variant === "primary" && "bg-paper text-ink",
           variant === "ghost" && "hairline text-paper hover:text-ink",
+          // For dark backgrounds: fills white and turns the label dark on hover
+          variant === "ghost-light" &&
+            "border border-white/30 bg-white/5 text-white backdrop-blur-md hover:text-paper",
           variant === "coral" && "bg-coral text-paper shadow-lg shadow-coral/25",
           variant === "red" && "bg-coral text-paper shadow-lg shadow-coral/25",
           className,
@@ -115,6 +118,7 @@ const BasicPillLink = forwardRef<
             "absolute inset-0 -z-0 translate-y-full transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0",
             variant === "primary" && "bg-bone",
             variant === "ghost" && "bg-paper",
+            variant === "ghost-light" && "bg-white",
             variant === "coral" && "bg-coral-deep",
             variant === "red" && "bg-coral-deep",
           )}
@@ -134,7 +138,9 @@ export function PillButton({
   variant = "primary",
   className,
   ...props
-}: HTMLMotionProps<"button"> & { variant?: "primary" | "ghost" | "coral" | "red" }) {
+}: HTMLMotionProps<"button"> & {
+  variant?: "primary" | "ghost" | "ghost-light" | "coral" | "red";
+}) {
   return (
     <motion.button
       whileHover={{ scale: 1.02 }}
@@ -144,6 +150,9 @@ export function PillButton({
         pillBase,
         variant === "primary" && "bg-paper text-ink",
         variant === "ghost" && "hairline text-paper hover:text-ink",
+        // For dark backgrounds: fills white and turns the label dark on hover
+        variant === "ghost-light" &&
+          "border border-white/30 bg-white/5 text-white backdrop-blur-md hover:text-paper",
         variant === "coral" && "bg-coral text-paper shadow-lg shadow-coral/25",
         variant === "red" && "bg-coral text-paper shadow-lg shadow-coral/25",
         className,
@@ -155,6 +164,7 @@ export function PillButton({
           "absolute inset-0 -z-0 translate-y-full transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0",
           variant === "primary" && "bg-bone",
           variant === "ghost" && "bg-paper",
+          variant === "ghost-light" && "bg-white",
           variant === "coral" && "bg-coral-deep",
           variant === "red" && "bg-coral-deep",
         )}
@@ -283,10 +293,10 @@ export function StudioCursor() {
         ref={dot}
         className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-2 rounded-full bg-white mix-blend-difference md:block"
       />
+      {/* Stays an outline over links and buttons, so it never covers their labels */}
       <div
         ref={ring}
-        className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white mix-blend-difference transition-[width,height,background-color,border-color] duration-300 ease-out data-[active]:size-[60px] data-[active]:bg-white md:block"
-        style={{ marginLeft: "-16px", marginTop: "-16px" }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] -ml-4 -mt-4 hidden size-8 rounded-full border border-white mix-blend-difference transition-[width,height,margin] duration-300 ease-out data-[active]:-ml-[22px] data-[active]:-mt-[22px] data-[active]:size-11 md:block"
       />
     </>
   );
