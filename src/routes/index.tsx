@@ -142,7 +142,7 @@ function Index() {
                 <span className="absolute inset-0 animate-ping rounded-full bg-tally/70" />
                 <span className="relative size-2 rounded-full bg-tally" />
               </span>
-              <span>1:1 Live Studio • 2026 Admissions Open</span>
+              <span>1:1 Live Studio • 2027 Admissions Open</span>
             </span>
             <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {accreditations.map((a) => (
