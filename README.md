@@ -14,13 +14,14 @@ The site runs at http://localhost:3000.
 
 ## Scripts
 
-| Command           | What it does                                  |
-| ----------------- | --------------------------------------------- |
-| `npm run dev`     | Start the dev server on port 3000             |
-| `npm run build`   | Production build (output in `dist/`)          |
-| `npm run preview` | Serve the production build locally            |
-| `npm run lint`    | Run ESLint                                    |
-| `npm run format`  | Format the codebase with Prettier             |
+| Command           | What it does                         |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the dev server on port 3000    |
+| `npm run build`   | Production build (output in `dist/`) |
+| `npm run preview` | Serve the production build locally   |
+| `npm run deploy`  | Build and deploy to Cloudflare       |
+| `npm run lint`    | Run ESLint                           |
+| `npm run format`  | Format the codebase with Prettier    |
 
 ## Project layout
 
@@ -41,12 +42,17 @@ npm i -D playwright
 node scripts/build-syllabus-pdfs.mjs
 ```
 
-## Deploying to Netlify
+## Deploying to Cloudflare
 
-Deployment is configured in `netlify.toml` and the `@netlify/vite-plugin-tanstack-start` Vite
-plugin. Connect the GitHub repository in Netlify (Add new site → Import an existing project);
-the build command (`npm run build`) and publish directory (`dist/client`) are picked up
-automatically.
+The site runs on Cloudflare Workers, configured in `wrangler.jsonc` and the `@cloudflare/vite-plugin`
+Vite plugin. Caching rules for static files are in `public/_headers`.
+
+- **From GitHub:** in the Cloudflare dashboard, create a Worker from this repository with build
+  command `npm run build` and deploy command `npx wrangler deploy`. The Worker's name must match
+  `name` in `wrangler.jsonc`.
+- **From your computer:** run `npx wrangler login` once, then `npm run deploy`.
+
+After changing the domain, update `SITE_URL` in `src/lib/studio.ts`.
 
 ## Media credits
 

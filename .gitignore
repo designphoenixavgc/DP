@@ -15,8 +15,9 @@ dist-ssr
 .tanstack/**
 *.local
 
-# Netlify
-.netlify/
+# Cloudflare
+.wrangler/
+.dev.vars*
 
 # Editor directories and files
 .vscode/*
