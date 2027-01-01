@@ -14,7 +14,8 @@ import appCss from "../styles.css?url";
 import { SiteNav } from "@/components/site/nav";
 import { SiteFooter } from "@/components/site/footer";
 import { StudioCursor, AnnouncementBar, FloatingWhatsApp } from "@/components/site/primitives";
-import { STUDIO } from "@/lib/studio";
+import { LockedPage } from "@/components/site/locked-page";
+import { STUDIO, isLocked } from "@/lib/studio";
 
 function NotFoundComponent() {
   return (
@@ -77,7 +78,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -94,7 +95,9 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: "/logo.png" },
       {
         name: "robots",
-        content: "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+        content: matches.some((m) => isLocked(m.pathname))
+          ? "noindex"
+          : "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
       },
     ],
     links: [
@@ -151,7 +154,7 @@ function RootComponent() {
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 flex flex-col"
         >
-          <Outlet />
+          {isLocked(routerState.location.pathname) ? <LockedPage /> : <Outlet />}
         </motion.main>
       </AnimatePresence>
       <SiteFooter />

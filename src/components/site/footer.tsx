@@ -9,9 +9,10 @@ import {
   MapPin,
   MessageCircle,
   CheckCircle2,
+  Lock,
 } from "lucide-react";
 import { useState } from "react";
-import { courseCatalog as courses, STUDIO, accreditations } from "@/lib/studio";
+import { courseCatalog as courses, STUDIO, isLocked } from "@/lib/studio";
 import { checkEmail } from "@/lib/validation";
 
 const socialLinks = [
@@ -43,19 +44,6 @@ export function SiteFooter() {
               industry professionals on a working studio floor.
             </p>
 
-            {/* Accreditation badges */}
-            <div className="mt-6 flex flex-wrap gap-3">
-              {accreditations.map((a) => (
-                <div
-                  key={a.abbr}
-                  className="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs text-white/70"
-                >
-                  <span className="font-bold text-coral-text text-[10px]">{a.abbr}</span>
-                  <span className="text-[10px]">{a.name}</span>
-                </div>
-              ))}
-            </div>
-
             {/* Contact info */}
             <div className="mt-6 space-y-2.5">
               <a
@@ -81,10 +69,14 @@ export function SiteFooter() {
                 <Mail className="size-3.5" />
                 {STUDIO.email}
               </a>
-              <p className="flex items-center gap-2 text-sm text-white/60">
-                <MapPin className="size-3.5 shrink-0" />
-                {STUDIO.address}
-              </p>
+              <ul className="space-y-2.5">
+                {STUDIO.locations.map((place) => (
+                  <li key={place} className="flex items-center gap-2 text-sm text-white/60">
+                    <MapPin className="size-3.5 shrink-0" aria-hidden />
+                    {place}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -142,12 +134,20 @@ export function SiteFooter() {
                 { to: "/contact", label: "Contact Us" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link
-                    to={l.to}
-                    className="text-sm text-white/50 hover:text-coral-text transition-colors"
-                  >
-                    {l.label}
-                  </Link>
+                  {isLocked(l.to) ? (
+                    <span className="inline-flex cursor-not-allowed items-center gap-1.5 text-sm text-white/50">
+                      {l.label}
+                      <Lock className="size-3" aria-hidden />
+                      <span className="sr-only">(locked)</span>
+                    </span>
+                  ) : (
+                    <Link
+                      to={l.to}
+                      className="text-sm text-white/50 hover:text-coral-text transition-colors"
+                    >
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

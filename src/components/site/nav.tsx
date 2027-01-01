@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
-import { STUDIO, courseCatalog as courses } from "@/lib/studio";
+import { Menu, X, ArrowUpRight, ChevronDown, Lock } from "lucide-react";
+import { STUDIO, courseCatalog as courses, isLocked } from "@/lib/studio";
 import { PillLink } from "./primitives";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
@@ -117,20 +117,32 @@ export function SiteNav() {
           </Link>
 
           <nav className="flex items-center" onMouseLeave={() => setHovered(null)}>
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onMouseEnter={() => {
-                  setHovered(l.to);
-                  setCoursesOpen(false);
-                }}
-                className={linkClass(l.to)}
-              >
-                {playheadAt === l.to && <Playhead />}
-                <span className="relative">{l.label}</span>
-              </Link>
-            ))}
+            {links.map((l) =>
+              isLocked(l.to) ? (
+                <span
+                  key={l.to}
+                  title="Locked for now"
+                  className="flex cursor-not-allowed items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-white/50 xl:px-4"
+                >
+                  {l.label}
+                  <Lock className="size-3" aria-hidden />
+                  <span className="sr-only">(locked)</span>
+                </span>
+              ) : (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  onMouseEnter={() => {
+                    setHovered(l.to);
+                    setCoursesOpen(false);
+                  }}
+                  className={linkClass(l.to)}
+                >
+                  {playheadAt === l.to && <Playhead />}
+                  <span className="relative">{l.label}</span>
+                </Link>
+              ),
+            )}
             {/* Courses dropdown (positioned against the whole bar, so it never runs off screen) */}
             <div ref={dropdownRef}>
               <button
@@ -256,19 +268,30 @@ export function SiteNav() {
             className="fixed inset-x-3 z-40 max-h-[75vh] overflow-y-auto rounded-2xl bg-night px-4 pb-5 text-white shadow-2xl shadow-black/50 ring-1 ring-white/15 lg:hidden"
           >
             <nav className="flex flex-col gap-1 pt-4">
-              {links.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "rounded-xl px-4 py-3 text-lg font-medium transition-colors hover:bg-white/10",
-                    activeKey === l.to ? "bg-coral/15 text-coral" : "text-white",
-                  )}
-                >
-                  {l.label}
-                </Link>
-              ))}
+              {links.map((l) =>
+                isLocked(l.to) ? (
+                  <span
+                    key={l.to}
+                    className="flex items-center justify-between px-4 py-3 text-lg font-medium text-white/50"
+                  >
+                    {l.label}
+                    <Lock className="size-4" aria-hidden />
+                    <span className="sr-only">(locked)</span>
+                  </span>
+                ) : (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "rounded-xl px-4 py-3 text-lg font-medium transition-colors hover:bg-white/10",
+                      activeKey === l.to ? "bg-coral/15 text-coral" : "text-white",
+                    )}
+                  >
+                    {l.label}
+                  </Link>
+                ),
+              )}
 
               {/* Mobile courses accordion */}
               <button

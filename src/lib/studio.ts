@@ -5,6 +5,17 @@ import logo from "@/assets/logo.webp";
 /** The site's public address, used for canonical links and social sharing. No trailing slash. */
 export const SITE_URL = "https://designphoenix.netlify.app";
 
+/**
+ * Sections visitors can't open for now. Their links show a padlock or are hidden, and their
+ * addresses show a "locked" page. To unlock one, remove it from this list.
+ */
+export const LOCKED_SECTIONS: string[] = ["/portfolio", "/success-stories"];
+
+export function isLocked(path: string) {
+  const p = path.toLowerCase();
+  return LOCKED_SECTIONS.some((s) => p === s || p.startsWith(`${s}/`));
+}
+
 export const STUDIO = {
   name: "DesignPhoenix",
   tagline: "Leading Creative Education Institute",
@@ -16,6 +27,8 @@ export const STUDIO = {
   whatsappApiUrl: (message?: string) =>
     `https://api.whatsapp.com/send?phone=918220779312${message ? `&text=${encodeURIComponent(message)}` : ""}`,
   address: "Hosur, Tamil Nadu",
+  /** Every location, listed in the footer. */
+  locations: ["Hosur, Tamil Nadu", "Chennai, Tamil Nadu", "Salem, Tamil Nadu"],
   logo,
   // Social profiles for the footer icons. An icon only appears once its URL is filled in.
   socials: {
@@ -24,12 +37,6 @@ export const STUDIO = {
     youtube: "",
   },
 };
-
-export const accreditations = [
-  { name: "ISO 9001:2015 Certified", abbr: "ISO" },
-  { name: "NSDC Approved", abbr: "NSDC" },
-  { name: "Skill India Partner", abbr: "SI" },
-];
 
 export type Track =
   | "Creative Design"

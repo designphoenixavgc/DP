@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/studio";
+import { SITE_URL, isLocked } from "@/lib/studio";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -366,7 +366,7 @@ function CoursePage() {
                 </SectionHeading>
                 <p className="mt-3 max-w-xl mx-auto text-base text-bone/60 font-light">
                   Our graduates don't leave with just theory — they leave with real shipped client
-                  pieces, recognized certification, and placement support.
+                  pieces, a course certificate, and placement support.
                 </p>
               </Reveal>
             </div>
@@ -439,18 +439,18 @@ function CoursePage() {
                       <Award className="size-6" />
                     </div>
                     <h4 className="display text-2xl text-paper font-bold mb-2">
-                      Certification &amp; Credentials
+                      Certificate &amp; Career Support
                     </h4>
                     <p className="text-xs text-bone/60 mb-5 leading-relaxed">
-                      Recognized credentials that validate your studio training:
+                      What you receive alongside your portfolio:
                     </p>
                     <div className="space-y-3">
                       <div className="rounded-xl border border-line bg-white p-3.5">
                         <span className="text-xs font-bold text-paper block">
-                          ISO 9001:2015 &amp; NSDC Certified
+                          Course Completion Certificate
                         </span>
                         <span className="text-[11px] text-bone/60 block mt-0.5">
-                          Globally accepted vocational qualification diploma.
+                          Awarded when you finish your course.
                         </span>
                       </div>
                       <div className="rounded-xl border border-line bg-white p-3.5">
@@ -464,7 +464,7 @@ function CoursePage() {
                     </div>
                   </div>
                   <div className="mt-6 pt-4 border-t border-line/60 text-xs text-bone/50">
-                    Placement support with introductions to 150+ partner studios.
+                    Placement support with introductions to 50+ partner studios.
                   </div>
                 </div>
               </Reveal>
@@ -474,7 +474,7 @@ function CoursePage() {
       )}
 
       {/* ---------- Related Student Work from this Discipline ---------- */}
-      {related.length > 0 && (
+      {related.length > 0 && !isLocked("/portfolio") && (
         <section className="border-t border-line bg-ink-2/30 px-5 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-[1400px]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">

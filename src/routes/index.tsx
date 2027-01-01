@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/studio";
+import { SITE_URL, isLocked } from "@/lib/studio";
 import {
   ArrowUpRight,
-  GraduationCap,
   Sparkles,
-  Shield,
   Star,
   UserCheck,
   Check,
@@ -28,7 +26,6 @@ import {
   curriculumHighlights,
   faqs,
   tracks,
-  accreditations,
   painPoints,
   audienceFit,
   learningComparison,
@@ -46,7 +43,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "India's #1 1:1 Creative Arts Academy. 5000+ Alumni. ISO 9001:2015 Certified & NSDC Approved. Animation, VFX, UI/UX, Game Dev, CAD & more, with placement support.",
+          "India's #1 1:1 Creative Arts Academy. 3000+ Alumni. Animation, VFX, UI/UX, Game Dev, CAD & more, with placement support.",
       },
       {
         property: "og:title",
@@ -54,7 +51,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: "India's #1 1:1 Creative Arts Academy with 5000+ Alumni and placement support.",
+        content: "India's #1 1:1 Creative Arts Academy with 3000+ Alumni and placement support.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
@@ -135,7 +132,7 @@ function Index() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-cinema to-transparent" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between px-5 pb-14 pt-24 sm:pt-28 md:px-10 lg:pb-20 lg:pt-[6.5rem]">
-          {/* Top row: live indicator + accreditations */}
+          {/* Top row: live indicator */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/5 py-1 pl-2.5 pr-3.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-md">
               <span className="relative flex size-2">
@@ -144,17 +141,6 @@ function Index() {
               </span>
               <span>1:1 Live Studio • 2027 Admissions Open</span>
             </span>
-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              {accreditations.map((a) => (
-                <li
-                  key={a.abbr}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70"
-                >
-                  <Shield className="size-3.5 text-coral-text" />
-                  {a.name}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="my-auto grid gap-10 py-6 lg:py-10 lg:grid-cols-12 lg:items-center">
@@ -204,7 +190,7 @@ function Index() {
                 <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-white/75 sm:text-lg">
                   Eighteen specialized creative disciplines, taught 1:1 by working studio
                   professionals. Personalized 1-on-1 feedback, tailored pacing, and real-world
-                  client portfolios. Join 5000+ alumni who transformed their careers.
+                  client portfolios. Join 3000+ alumni who transformed their careers.
                 </p>
 
                 <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-l-2 border-coral pl-4 text-xs sm:text-sm">
@@ -258,7 +244,7 @@ function Index() {
                         PS
                       </div>
                     </div>
-                    <p className="text-xs text-white/70">5,000+ students mentored</p>
+                    <p className="text-xs text-white/70">3,000+ students mentored</p>
                   </div>
 
                   <div className="hidden sm:flex items-center gap-2 border-l border-white/10 pl-4 text-xs text-white/70">
@@ -445,7 +431,7 @@ function Index() {
                     `${c.duration} Program`,
                     `1:1 Live Mentorship`,
                     `${c.tools.length}+ Industry Tools`,
-                    `Verified Portfolio & ISO Diploma`,
+                    `Portfolio & Certificate`,
                   ].map((feat) => (
                     <li
                       key={feat}
@@ -609,16 +595,8 @@ function Index() {
 
           <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-paper/10 pt-8 text-sm text-paper/80">
             <span className="flex items-center gap-2 font-medium">
-              <Shield className="size-4 text-emerald-600" />
-              ISO 9001:2015 Quality Certified
-            </span>
-            <span className="flex items-center gap-2 font-medium">
-              <GraduationCap className="size-4 text-coral-text" />
-              NSDC Approved Vocational Diplomas
-            </span>
-            <span className="flex items-center gap-2 font-medium">
               <Sparkles className="size-4 text-coral-text" />
-              150+ Direct Studio Hiring Partners
+              50+ Direct Studio Hiring Partners
             </span>
           </div>
         </div>
@@ -636,13 +614,15 @@ function Index() {
                 What our students say
               </h2>
             </div>
-            <PillLink
-              to="/success-stories"
-              variant="coral"
-              className="self-start px-7 py-3.5 text-sm font-semibold md:self-auto"
-            >
-              Read Full Success Stories &amp; Salary Jumps <ArrowUpRight className="size-4" />
-            </PillLink>
+            {!isLocked("/success-stories") && (
+              <PillLink
+                to="/success-stories"
+                variant="coral"
+                className="self-start px-7 py-3.5 text-sm font-semibold md:self-auto"
+              >
+                Read Full Success Stories &amp; Salary Jumps <ArrowUpRight className="size-4" />
+              </PillLink>
+            )}
           </div>
 
           <div className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
@@ -728,7 +708,7 @@ function Index() {
             creative journey?
           </h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-            Join 5000+ students who transformed their careers with our 1:1 mentorship programs.
+            Join 3000+ students who transformed their careers with our 1:1 mentorship programs.
             Start anytime with personalized scheduling.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">

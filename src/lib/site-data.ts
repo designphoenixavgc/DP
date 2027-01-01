@@ -1,8 +1,8 @@
-import { STUDIO, accreditations, tracks, catalogEntry, type Track } from "./studio";
+import { STUDIO, tracks, catalogEntry, type Track } from "./studio";
 
-// Contact details, accreditations and the course catalog live in ./studio so the site shell
+// Contact details and the course catalog live in ./studio so the site shell
 // (nav, footer, layout) can use them without loading all of the content below.
-export { STUDIO, accreditations, tracks, type Track };
+export { STUDIO, tracks, type Track };
 
 // Course Banner Assets
 import imgVfx from "@/assets/courses/vfx-visual-effects.webp";
@@ -113,8 +113,7 @@ import projProdBikeHelmet from "@/assets/portfolio/projects/proj-prod-bike-helme
 import projArvrMachineRepair from "@/assets/portfolio/projects/proj-arvr-machine-repair.webp";
 import projArvrOceanRealm from "@/assets/portfolio/projects/proj-arvr-ocean-realm.webp";
 
-const STANDARD_CERTIFICATION =
-  "ISO 9001:2015 & NSDC Certified Diploma with 12-Month Placement Support";
+const STANDARD_CERTIFICATION = "Course Completion Certificate with 12-Month Placement Support";
 
 export type CurriculumModule = {
   week: string;
@@ -3740,10 +3739,10 @@ export const testimonials = [
 ];
 
 export const stats = [
-  { value: 5000, suffix: "+", label: "Students Mentored" },
-  { value: 150, suffix: "+", label: "Partner Companies" },
-  { value: 15, suffix: "L+", label: "Avg Package (₹)" },
-  { value: 500, suffix: "+", label: "Shipped Projects" },
+  { value: 3000, suffix: "+", label: "Students Mentored" },
+  { value: 50, suffix: "+", label: "Partnered Companies" },
+  { value: 8, suffix: "L", label: "Avg Package" },
+  { value: 300, suffix: "+", label: "Shipped Projects" },
 ];
 
 export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
@@ -3820,15 +3819,11 @@ export const values = [
   },
   {
     title: "Placement Support",
-    body: "Get personalized career guidance, interview preparation, and direct connections with 150+ hiring partner studios.",
+    body: "Get personalized career guidance, interview preparation, and direct connections with 50+ hiring partner studios.",
   },
   {
     title: "AI-Powered Workflows",
     body: "Next-generation creative toolchains integrating intelligent systems and generative AI directly into your production pipeline.",
-  },
-  {
-    title: "Internationally Recognized",
-    body: "ISO 9001:2015 Certified and NSDC Approved Vocational Qualifications.",
   },
 ];
 
@@ -3852,7 +3847,7 @@ export const timeline = [
   { year: "2023", event: "AR/VR, Spatial Computing and Game Dev added on live client briefs." },
   {
     year: "2026",
-    event: "18 creative disciplines, 50+ industry mentors, 5,000+ students mentored.",
+    event: "18 creative disciplines, 50+ industry mentors, 3,000+ students mentored.",
   },
 ];
 

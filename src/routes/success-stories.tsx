@@ -362,7 +362,7 @@ function SuccessStoriesPage() {
                 <GraduationCap className="size-6" />
               </div>
               <span className="display text-3xl sm:text-4xl font-extrabold text-paper">
-                <CountUp value={5000} suffix="+" />
+                <CountUp value={3000} suffix="+" />
               </span>
               <span className="text-xs font-semibold text-bone/60 mt-1">Students Mentored</span>
             </div>
@@ -382,7 +382,7 @@ function SuccessStoriesPage() {
                 <Building2 className="size-6" />
               </div>
               <span className="display text-3xl sm:text-4xl font-extrabold text-paper">
-                <CountUp value={150} suffix="+" />
+                <CountUp value={50} suffix="+" />
               </span>
               <span className="text-xs font-semibold text-bone/60 mt-1">Partner Studios</span>
             </div>
@@ -473,7 +473,7 @@ function SuccessStoriesPage() {
               Journey Today
             </h2>
             <p className="mx-auto mt-5 max-w-lg text-base sm:text-lg text-paper/80 font-light">
-              Join 5000+ students who accelerated their creative careers. Book your free 1:1 demo
+              Join 3000+ students who accelerated their creative careers. Book your free 1:1 demo
               and portfolio evaluation with a studio mentor.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">

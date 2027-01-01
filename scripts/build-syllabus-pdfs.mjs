@@ -17,12 +17,9 @@ const BASE = process.env.SITE_URL ?? "http://localhost:3000";
 const outDir = path.join(root, "public/downloads/syllabus");
 fs.mkdirSync(outDir, { recursive: true });
 
-const data = fs.readFileSync(path.join(root, "src/lib/site-data.ts"), "utf8");
-const coursesBlock = data.slice(
-  data.indexOf("export const courses"),
-  data.indexOf("export const tracks"),
-);
-const slugs = [...coursesBlock.matchAll(/^    slug: "([^"]+)"/gm)].map((m) => m[1]);
+const catalog = fs.readFileSync(path.join(root, "src/lib/studio.ts"), "utf8");
+const slugs = [...catalog.matchAll(/^    slug: "([^"]+)"/gm)].map((m) => m[1]);
+if (!slugs.length) throw new Error("No course slugs found in src/lib/studio.ts");
 
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { STUDIO, values, timeline, accreditations, stats } from "@/lib/site-data";
+import { STUDIO, values, timeline, stats } from "@/lib/site-data";
 import { SectionHeading, Eyebrow, Accent, Reveal, StatCard } from "@/components/site/primitives";
 import { Shield, Users, Sparkles, Briefcase, GraduationCap } from "lucide-react";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "India's Leading Creative Arts & AVGC Academy. ISO 9001:2015 Certified, NSDC Approved. Building creative careers since 2020.",
+          "India's Leading Creative Arts & AVGC Academy. Building creative careers since 2020.",
       },
       { property: "og:title", content: "About Us — DesignPhoenix Academy" },
       {
@@ -41,21 +41,6 @@ function AboutPage() {
                 happens over the shoulder, not over a forum thread. Eighteen creative disciplines,
                 fifty mentors, and a relentless focus on portfolio-ready output.
               </p>
-            </Reveal>
-
-            {/* Trust badges */}
-            <Reveal delay={100}>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {accreditations.map((a) => (
-                  <span
-                    key={a.abbr}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-coral/8 border border-coral/15 px-4 py-2 text-xs font-medium text-coral-text"
-                  >
-                    <Shield className="size-3.5" />
-                    {a.name}
-                  </span>
-                ))}
-              </div>
             </Reveal>
           </div>
 
@@ -93,7 +78,7 @@ function AboutPage() {
           </SectionHeading>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {values.map((v, i) => {
             const icons = [Briefcase, Users, GraduationCap, Sparkles, Shield];
             const Icon = icons[i] || Briefcase;
