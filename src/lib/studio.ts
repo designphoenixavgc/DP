@@ -27,7 +27,7 @@ export const STUDIO = {
   whatsappApiUrl: (message?: string) =>
     `https://api.whatsapp.com/send?phone=918220779312${message ? `&text=${encodeURIComponent(message)}` : ""}`,
   address: "Hosur, Tamil Nadu",
-  /** Every location, listed in the footer. */
+  /** Every location, listed in the footer and on the contact page. */
   locations: ["Hosur, Tamil Nadu", "Chennai, Tamil Nadu", "Salem, Tamil Nadu"],
   logo,
   // Social profiles for the footer icons. An icon only appears once its URL is filled in.

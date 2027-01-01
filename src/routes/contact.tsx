@@ -302,7 +302,7 @@ function ContactPage() {
                 {
                   Icon: MapPin,
                   label: "Visit Us",
-                  value: STUDIO.address,
+                  value: STUDIO.locations.join("\n"),
                   sub: "Walk-ins welcome during business hours",
                 },
               ].map((item) => (
@@ -327,7 +327,9 @@ function ContactPage() {
                         {item.value}
                       </a>
                     ) : (
-                      <p className="text-sm font-semibold text-paper">{item.value}</p>
+                      <p className="whitespace-pre-line text-sm font-semibold text-paper">
+                        {item.value}
+                      </p>
                     )}
                     <p className="text-xs text-bone/45 mt-0.5">{item.sub}</p>
                   </div>
