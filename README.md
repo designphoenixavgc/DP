@@ -42,17 +42,21 @@ npm i -D playwright
 node scripts/build-syllabus-pdfs.mjs
 ```
 
-## Deploying to Cloudflare
+## Deploying
 
-The site runs on Cloudflare Workers, configured in `wrangler.jsonc` and the `@cloudflare/vite-plugin`
-Vite plugin. Caching rules for static files are in `public/_headers`.
+`npm run build` saves every page as an HTML file in `dist/client`, so any web host can serve the
+site. No server is needed.
 
-- **From GitHub:** in the Cloudflare dashboard, create a Worker from this repository with build
-  command `npm run build` and deploy command `npx wrangler deploy`. The Worker's name must match
-  `name` in `wrangler.jsonc`.
-- **From your computer:** run `npx wrangler login` once, then `npm run deploy`.
+- **Vercel, Cloudflare Workers, Netlify:** connect the GitHub repository. The settings are already in
+  `vercel.json`, `wrangler.jsonc` and `netlify.toml`. Cloudflare also asks for a build command
+  (`npm run build`) and a deploy command (`npx wrangler deploy`).
+- **Hostinger, cPanel and similar:** run `npm run build`, then upload everything inside
+  `dist/client`, including the hidden `.htaccess` file, to the top folder of the domain (usually
+  `public_html`).
 
 After changing the domain, update `SITE_URL` in `src/lib/studio.ts`.
+
+Features that need a server, such as logins or payments, won't work with this setup on their own.
 
 ## Media credits
 

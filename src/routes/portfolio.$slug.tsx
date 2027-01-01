@@ -1,9 +1,11 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/studio";
+import { SITE_URL, isLocked } from "@/lib/studio";
 import { ArrowUpRight, UserCheck, CheckCircle2, ChevronLeft, Quote } from "lucide-react";
 import { Accent, Eyebrow, PillLink, Reveal, SectionHeading } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/portfolio/$slug")({
+  // While the section is locked, keep its content out of the saved HTML.
+  ssr: !isLocked("/portfolio"),
   // Portfolio content is loaded on demand so it stays out of the main bundle.
   loader: async ({ params }) => {
     const { domainPortfolios, courses, legacySlugAliases } = await import("@/lib/site-data");
